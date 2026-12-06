@@ -1,0 +1,56 @@
+{
+  "slug": "demand-forecasting-service",
+  "number": "02",
+  "title": "Demand forecasting service with cost-aware staffing",
+  "decision": "How many labour hours and people should each node schedule per day for the next 28 days when a short hour costs more than an idle hour?",
+  "headline": "On a synthetic M5-schema network, the released dynamic-regression forecast cuts store-level MASE by 21% versus seasonal naive, and staffing to its P75 lowers simulated cost per store-day from 117.9 to 76.8 (difference -41.1, 95% CI -52.1 to -29.8).",
+  "data": [
+    "Synthetic M5-schema snapshot with planted issues, 192 series x 1,100 days (synthetic)",
+    "M5 Forecasting - Accuracy loader, tested on a hand-made fixture (real data optional, not used for results)"
+  ],
+  "methods": [
+    "Seasonal naive baseline",
+    "Damped Holt-Winters ETS (Nelder-Mead)",
+    "Seasonal AR / dynamic regression",
+    "Global histogram GBM (numpy)",
+    "Split-conformal quantiles",
+    "MinT-shrink reconciliation",
+    "Rolling-origin backtest + release gate",
+    "Newsvendor staffing with block bootstrap"
+  ],
+  "metrics": [
+    {
+      "label": "Store MASE, champion vs seasonal naive",
+      "value": "0.743 vs 0.940 (-21.0%)",
+      "note": "rolling-origin backtest, 5 origins x 28 days, 700 store-days; sample run 941c4464c205"
+    },
+    {
+      "label": "Scaled pinball vs baseline",
+      "value": "0.252 vs 0.325 (-22.6%)",
+      "note": "mean over P10/P50/P80/P90, store level"
+    },
+    {
+      "label": "P10-P90 coverage",
+      "value": "81.7% (71.4% on peak days)",
+      "note": "nominal 80%; conformal, calibrated on earlier origins only"
+    },
+    {
+      "label": "Simulated cost per store-day at P75",
+      "value": "76.8 vs 117.9",
+      "note": "vs seasonal-naive point staffing; diff -41.1, 95% CI -52.1 to -29.8; illustrative costs, simulated"
+    },
+    {
+      "label": "Cold-start store WAPE",
+      "value": "23.6% vs 28.4%",
+      "note": "hierarchy-share fallback vs seasonal naive on own 18-day history"
+    }
+  ],
+  "tests": {
+    "passed": 83,
+    "failed": 0,
+    "skipped": 5
+  },
+  "report": "artifacts/sample_run/941c4464c205/report.html",
+  "cli_demo": "demand-forecast demo --out artifacts/sample_run",
+  "status": "built"
+}

@@ -1,0 +1,7 @@
+id,item_id,dept_id,cat_id,store_id,state_id,d_1,d_2,d_3,d_4,d_5,d_6,d_7,d_8,d_9,d_10,d_11,d_13,d_14,d_15,d_16,d_17,d_18,d_19,d_20,d_21,d_22,d_23,d_24,d_25,d_26,d_27,d_28
+FOODS_1_001_CA_1_evaluation,FOODS_1_001,FOODS_1,FOODS,CA_1,CA,3,2,4,3,5,6,4,2,3,3,4,6,5,,3,2,4,5,-2,4,3,2,3,4,5,6,5
+FOODS_1_002_CA_1_evaluation,FOODS_1_002,FOODS_1,FOODS,CA_1,CA,0,0,0,0,0,0,0,1,2,0,1,3,2,1,0,2,1,3,2,1,2,1,0,2,3,1,2
+HOBBIES_1_001_CA_1_evaluation,HOBBIES_1_001,HOBBIES_1,HOBBIES,CA_1,CA,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1
+FOODS_1_001_TX_1_evaluation,FOODS_1_001,FOODS_1,FOODS,TX_1,TX,4,3,5,4,6,7,5,3,4,4,5,6,7,4,3,5,4,6,5,4,0,0,0,0,0,0,0
+HOUSEHOLD_1_001_TX_1_evaluation,HOUSEHOLD_1_001,HOUSEHOLD_1,HOUSEHOLD,TX_1,TX,6,5,7,6,8,9,7,5,6,6,7,8,7,0,0,0,0,0,0,0,0,0,0,8,9,7,6
+FOODS_1_001_TX_1_evaluation,FOODS_1_001,FOODS_1,FOODS,TX_1,TX,4,3,5,4,6,7,5,3,4,4,5,6,7,4,3,5,4,6,5,4,0,0,0,0,0,0,0

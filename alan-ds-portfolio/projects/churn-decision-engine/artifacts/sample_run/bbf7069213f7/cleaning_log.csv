@@ -1,0 +1,13 @@
+step,rule,action,rows_in,rows_affected,rows_out,gross_value_affected,note
+1,unparseable_row,drop,1067371,0,1067371,0.0,Quantity/Price/InvoiceDate/Invoice not parseable
+2,sheet_overlap,drop,1067371,22523,1044848,500216.85,2 source blocks; later-block rows dated inside the previous block's range removed (identical copies: True)
+3,exact_duplicate,drop,1044848,11812,1033036,60734.52,identical on all 8 raw columns; first copy kept
+4,cancellation,move,1033036,19104,1013932,1462797.75,Invoice starts with 'C'; kept separately for return-rate
+5,bad_debt_adjustment,drop,1013932,6,1013926,169738.2,Invoice starts with 'A' (accounting adjustment)
+6,non_product_stockcode,drop,1013926,4624,1009302,821336.77,"codes: POST, DOT, M, m, C2, C3, D, S, B, BANK CHARGES, ADJUST, ADJUST2, AMAZONFEE, PADS, CRUK, GIFT; patterns: ^TEST, ^gift_0001"
+7,non_positive_quantity,drop,1009302,3391,1005911,0.0,Quantity <= 0 on a non-cancellation invoice
+8,non_positive_price,drop,1005911,2571,1003340,0.0,"Price <= 0 (free samples, write-offs)"
+9,extreme_quantity,drop,1003340,7,1003333,252682.8,"Quantity > 10000 on one line (bulk errors, mostly cancelled later)"
+10,missing_customer_id,exclude,1003333,226761,776572,2575278.9,no customer id: cannot be modelled per customer
+11,country_normalized,fix,776572,16503,776572,607364.94,EIRE -> Ireland; RSA -> South Africa; USA -> United States; Unspecified -> Unknown; European Community -> Unknown; Korea -> South Korea
+12,customer_id_pseudonymised,fix,776572,776572,776572,16815899.92,"salted SHA-256, 16 hex chars, salt source: demo; raw id dropped"

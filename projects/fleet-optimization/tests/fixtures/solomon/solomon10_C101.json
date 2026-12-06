@@ -1,0 +1,107 @@
+{
+ "vehicle": {
+  "number": 5,
+  "capacity": 200
+ },
+ "customers": [
+  {
+   "id": 0,
+   "x": 40,
+   "y": 50,
+   "demand": 0,
+   "ready_time": 0,
+   "due_time": 1236,
+   "service_time": 0
+  },
+  {
+   "id": 1,
+   "x": 45,
+   "y": 68,
+   "demand": 10,
+   "ready_time": 912,
+   "due_time": 967,
+   "service_time": 90
+  },
+  {
+   "id": 2,
+   "x": 45,
+   "y": 70,
+   "demand": 30,
+   "ready_time": 825,
+   "due_time": 870,
+   "service_time": 90
+  },
+  {
+   "id": 3,
+   "x": 42,
+   "y": 66,
+   "demand": 10,
+   "ready_time": 65,
+   "due_time": 146,
+   "service_time": 90
+  },
+  {
+   "id": 4,
+   "x": 42,
+   "y": 68,
+   "demand": 10,
+   "ready_time": 727,
+   "due_time": 782,
+   "service_time": 90
+  },
+  {
+   "id": 5,
+   "x": 42,
+   "y": 65,
+   "demand": 10,
+   "ready_time": 15,
+   "due_time": 67,
+   "service_time": 90
+  },
+  {
+   "id": 6,
+   "x": 40,
+   "y": 69,
+   "demand": 20,
+   "ready_time": 621,
+   "due_time": 702,
+   "service_time": 90
+  },
+  {
+   "id": 7,
+   "x": 40,
+   "y": 66,
+   "demand": 20,
+   "ready_time": 170,
+   "due_time": 225,
+   "service_time": 90
+  },
+  {
+   "id": 8,
+   "x": 38,
+   "y": 68,
+   "demand": 20,
+   "ready_time": 255,
+   "due_time": 324,
+   "service_time": 90
+  },
+  {
+   "id": 9,
+   "x": 38,
+   "y": 70,
+   "demand": 10,
+   "ready_time": 534,
+   "due_time": 605,
+   "service_time": 90
+  },
+  {
+   "id": 10,
+   "x": 35,
+   "y": 66,
+   "demand": 10,
+   "ready_time": 357,
+   "due_time": 410,
+   "service_time": 90
+  }
+ ]
+}

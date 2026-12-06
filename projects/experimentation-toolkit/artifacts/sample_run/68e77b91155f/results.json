@@ -1,0 +1,1012 @@
+{
+  "run_id": "68e77b91155f",
+  "created_at": "2026-12-06T05:20:50+00:00",
+  "package_version": "0.1.0",
+  "data": {
+    "source": "Kevin_Hillstrom_MineThatData_E-MailAnalytics_DataMiningChallenge_2008.03.20.csv",
+    "fingerprint": "f57d0ec295edfe413cc5ffe7d32fe7443d839cbfaefb4babacc7f80febe96bae",
+    "rows_raw": 64000,
+    "rows_clean": 64000
+  },
+  "config": {
+    "experiment": {
+      "name": "E-mail campaign test (Hillstrom 2008 public data)",
+      "hypothesis": "Sending a Mens or a Womens merchandise e-mail increases two-week site visits versus no e-mail.",
+      "randomization_unit": "customer",
+      "analysis_unit": "customer",
+      "arms": [
+        "No E-Mail",
+        "Mens E-Mail",
+        "Womens E-Mail"
+      ],
+      "control_arm": "No E-Mail",
+      "allocation": [
+        0.3334,
+        0.3333,
+        0.3333
+      ],
+      "estimand": "ate_absolute",
+      "primary_metric": {
+        "name": "visit",
+        "type": "binary",
+        "baseline_mean": null,
+        "baseline_sd": null,
+        "baseline_rate": 0.106,
+        "heavy_tailed": false,
+        "numerator": null,
+        "denominator": null,
+        "direction": "increase",
+        "guardrail_tolerance": null
+      },
+      "secondary_metrics": [
+        {
+          "name": "conversion",
+          "type": "binary",
+          "baseline_mean": null,
+          "baseline_sd": null,
+          "baseline_rate": 0.0057,
+          "heavy_tailed": false,
+          "numerator": null,
+          "denominator": null,
+          "direction": "increase",
+          "guardrail_tolerance": null
+        },
+        {
+          "name": "spend",
+          "type": "continuous",
+          "baseline_mean": 0.65,
+          "baseline_sd": 11.5,
+          "baseline_rate": null,
+          "heavy_tailed": true,
+          "numerator": null,
+          "denominator": null,
+          "direction": "increase",
+          "guardrail_tolerance": null
+        }
+      ],
+      "guardrails": [
+        {
+          "name": "unsubscribe",
+          "type": "binary",
+          "baseline_mean": null,
+          "baseline_sd": null,
+          "baseline_rate": 0.005,
+          "heavy_tailed": false,
+          "numerator": null,
+          "denominator": null,
+          "direction": "decrease",
+          "guardrail_tolerance": 0.002
+        }
+      ],
+      "planned_analysis": "auto",
+      "paired_design": false,
+      "pre_period_covariate": "history",
+      "stopping_rule": {
+        "type": "fixed_horizon",
+        "looks": 1,
+        "spending": "obf"
+      },
+      "eligibility": "Customers who purchased within the last 12 months; one record per customer; no other campaign.",
+      "alpha": 0.05,
+      "power": 0.8,
+      "mde": 0.01,
+      "multiple_testing": "holm",
+      "daily_eligible_units": 4000,
+      "min_runtime_days": 14,
+      "max_runtime_days": 28,
+      "expected_cluster_size": null,
+      "icc": null,
+      "expected_n_clusters": null
+    },
+    "analysis": {
+      "arm_column": "segment",
+      "control_arm": "No E-Mail",
+      "treatment_arms": [
+        "Mens E-Mail",
+        "Womens E-Mail"
+      ],
+      "expected_shares": [
+        0.3334,
+        0.3333,
+        0.3333
+      ],
+      "metrics": [
+        {
+          "name": "visit",
+          "type": "binary",
+          "heavy_tailed": false
+        },
+        {
+          "name": "conversion",
+          "type": "binary",
+          "heavy_tailed": false
+        },
+        {
+          "name": "spend",
+          "type": "continuous",
+          "heavy_tailed": true
+        }
+      ],
+      "pre_covariate": "history",
+      "pre_covariate_is_pre_treatment": true,
+      "segment_column": "purchase_history",
+      "segment_metrics": [
+        "visit",
+        "conversion"
+      ],
+      "multiple_testing": "holm",
+      "alpha": 0.05,
+      "srm_p_threshold": 0.001,
+      "n_boot": 2000,
+      "trim": 0.1,
+      "cap_quantile": 0.95,
+      "seed": 2026,
+      "min_rows": 100
+    },
+    "validation": {
+      "seed": 20261205,
+      "reps": 2000,
+      "n_per_arm": 200,
+      "power_reps": 1000,
+      "effect_size_d": 0.25,
+      "cluster_count": 40,
+      "cluster_size": 25,
+      "icc": 0.05,
+      "cuped_rho": 0.7,
+      "peeking_reps": 10000,
+      "peeking_looks": [
+        1,
+        2,
+        5,
+        10,
+        20
+      ],
+      "n_per_look": 50,
+      "permutation_reps": 300,
+      "alpha": 0.05
+    }
+  },
+  "cleaning_log": [
+    {
+      "rule": "input rows",
+      "rows": 64000,
+      "action": "-",
+      "detail": ""
+    },
+    {
+      "rule": "arm label whitespace",
+      "rows": 0,
+      "action": "fixed",
+      "detail": ""
+    },
+    {
+      "rule": "arm missing or not in config",
+      "rows": 0,
+      "action": "dropped",
+      "detail": "allowed: No E-Mail, Mens E-Mail, Womens E-Mail"
+    },
+    {
+      "rule": "missing or non-numeric outcome",
+      "rows": 0,
+      "action": "dropped",
+      "detail": "complete-case; per-arm missing rates are checked by the contract"
+    },
+    {
+      "rule": "visit not in {0, 1}",
+      "rows": 0,
+      "action": "dropped",
+      "detail": ""
+    },
+    {
+      "rule": "conversion not in {0, 1}",
+      "rows": 0,
+      "action": "dropped",
+      "detail": ""
+    },
+    {
+      "rule": "spend negative",
+      "rows": 0,
+      "action": "dropped",
+      "detail": ""
+    },
+    {
+      "rule": "conversion without visit",
+      "rows": 0,
+      "action": "dropped",
+      "detail": "funnel inconsistency"
+    },
+    {
+      "rule": "spend > 0 without conversion",
+      "rows": 0,
+      "action": "dropped",
+      "detail": "funnel inconsistency"
+    },
+    {
+      "rule": "conversion with zero spend",
+      "rows": 0,
+      "action": "flagged",
+      "detail": "kept; plausible (free item/credit)"
+    },
+    {
+      "rule": "history missing or negative",
+      "rows": 0,
+      "action": "dropped",
+      "detail": "pre-treatment covariate"
+    },
+    {
+      "rule": "identical rows",
+      "rows": 6562,
+      "action": "kept",
+      "detail": "no customer key in the data, so identical rows are plausibly distinct customers"
+    },
+    {
+      "rule": "purchase_history derived from mens/womens",
+      "rows": 64000,
+      "action": "derived",
+      "detail": "pre-treatment purchase history (past 12 months)"
+    },
+    {
+      "rule": "output rows",
+      "rows": 64000,
+      "action": "-",
+      "detail": ""
+    }
+  ],
+  "contract": {
+    "n_rows": 64000,
+    "arms": {
+      "No E-Mail": 21306,
+      "Mens E-Mail": 21307,
+      "Womens E-Mail": 21387
+    },
+    "missing_outcome_rate_by_arm": {
+      "No E-Mail": 0.0,
+      "Mens E-Mail": 0.0,
+      "Womens E-Mail": 0.0
+    },
+    "warnings": []
+  },
+  "srm": {
+    "chi2": 0.22021923248113007,
+    "df": 2,
+    "p_value": 0.8957359427082967,
+    "srm_detected": false,
+    "threshold": 0.001,
+    "observed": [
+      21306,
+      21307,
+      21387
+    ],
+    "expected": [
+      21337.6,
+      21331.2,
+      21331.2
+    ],
+    "observed_share": [
+      0.33290625,
+      0.332921875,
+      0.334171875
+    ],
+    "expected_share": [
+      0.3334,
+      0.3333,
+      0.3333
+    ],
+    "arms": [
+      "No E-Mail",
+      "Mens E-Mail",
+      "Womens E-Mail"
+    ]
+  },
+  "effects": [
+    {
+      "arm": "Mens E-Mail",
+      "metric": "visit",
+      "metric_type": "binary",
+      "test": "two_proportion_z",
+      "estimate": 0.07658956365153125,
+      "ci_low": 0.06995350121810838,
+      "ci_high": 0.08322562608495411,
+      "p_value": 5.6851654828026455e-112,
+      "relative_lift": 0.721404616781399,
+      "relative_ci_low": 0.6384162289820483,
+      "relative_ci_high": 0.8043930045807497,
+      "mean_treatment": 0.18275684047496127,
+      "mean_control": 0.10616727682343002,
+      "n_treatment": 21307,
+      "n_control": 21306,
+      "warnings": [],
+      "p_adjusted": 3.411099289681587e-111,
+      "p_bh": 3.411099289681587e-111,
+      "significant_adjusted": true
+    },
+    {
+      "arm": "Womens E-Mail",
+      "metric": "visit",
+      "metric_type": "binary",
+      "test": "two_proportion_z",
+      "estimate": 0.045233106587052985,
+      "ci_low": 0.03889382581264261,
+      "ci_high": 0.05157238736146336,
+      "p_value": 3.182403159334924e-44,
+      "relative_lift": 0.42605507026691014,
+      "relative_ci_low": 0.35440081214298985,
+      "relative_ci_high": 0.49770932839083043,
+      "mean_treatment": 0.151400383410483,
+      "mean_control": 0.10616727682343002,
+      "n_treatment": 21387,
+      "n_control": 21306,
+      "warnings": [],
+      "p_adjusted": 1.5912015796674618e-43,
+      "p_bh": 9.547209478004773e-44,
+      "significant_adjusted": true
+    },
+    {
+      "arm": "Mens E-Mail",
+      "metric": "conversion",
+      "metric_type": "binary",
+      "test": "two_proportion_z",
+      "estimate": 0.006805006519615695,
+      "ci_low": 0.005000171380452313,
+      "ci_high": 0.008609841658779076,
+      "p_value": 1.5232235005955584e-13,
+      "relative_lift": 1.188421876286328,
+      "relative_ci_low": 0.7215423751106975,
+      "relative_ci_high": 1.6553013774619583,
+      "mean_treatment": 0.01253109306800582,
+      "mean_control": 0.005726086548390125,
+      "n_treatment": 21307,
+      "n_control": 21306,
+      "warnings": [],
+      "p_adjusted": 6.092894002382234e-13,
+      "p_bh": 3.046447001191117e-13,
+      "significant_adjusted": true
+    },
+    {
+      "arm": "Womens E-Mail",
+      "metric": "conversion",
+      "metric_type": "binary",
+      "test": "two_proportion_z",
+      "estimate": 0.003111057511085258,
+      "ci_low": 0.0014986778214022348,
+      "ci_high": 0.004723437200768281,
+      "p_value": 0.00015710512910668492,
+      "relative_lift": 0.5433130436982172,
+      "relative_ci_low": 0.19324068739890893,
+      "relative_ci_high": 0.8933853999975254,
+      "mean_treatment": 0.008837144059475383,
+      "mean_control": 0.005726086548390125,
+      "n_treatment": 21387,
+      "n_control": 21306,
+      "warnings": [],
+      "p_adjusted": 0.00031421025821336984,
+      "p_bh": 0.0001885261549280219,
+      "significant_adjusted": true
+    },
+    {
+      "arm": "Mens E-Mail",
+      "metric": "spend",
+      "metric_type": "continuous",
+      "test": "welch_t",
+      "estimate": 0.7698271558945368,
+      "ci_low": 0.4851397325680338,
+      "ci_high": 1.0545145792210397,
+      "p_value": 1.163814968232799e-07,
+      "relative_lift": 1.1792887703620063,
+      "relative_ci_low": 0.5443057195987829,
+      "relative_ci_high": 1.8142718211252298,
+      "mean_treatment": 1.422616511005773,
+      "mean_control": 0.6527893551112361,
+      "n_treatment": 21307,
+      "n_control": 21306,
+      "warnings": [],
+      "p_adjusted": 3.491444904698397e-07,
+      "p_bh": 1.7457224523491985e-07,
+      "significant_adjusted": true
+    },
+    {
+      "arm": "Womens E-Mail",
+      "metric": "spend",
+      "metric_type": "continuous",
+      "test": "welch_t",
+      "estimate": 0.4244122159365967,
+      "ci_low": 0.1689567898854637,
+      "ci_high": 0.6798676419877298,
+      "p_value": 0.0011293971023312547,
+      "relative_lift": 0.6501518638646862,
+      "relative_ci_low": 0.14912759730109282,
+      "relative_ci_high": 1.1511761304282795,
+      "mean_treatment": 1.0772015710478329,
+      "mean_control": 0.6527893551112361,
+      "n_treatment": 21387,
+      "n_control": 21306,
+      "warnings": [],
+      "p_adjusted": 0.0011293971023312547,
+      "p_bh": 0.0011293971023312547,
+      "significant_adjusted": true
+    }
+  ],
+  "cuped": [
+    {
+      "arm": "Mens E-Mail",
+      "metric": "visit",
+      "estimate": 0.07641114745941804,
+      "ci_low": 0.06978948517741441,
+      "ci_high": 0.08303280974142167,
+      "p_value": 1.4398592970146083e-112,
+      "unadjusted_estimate": 0.07658956365153125,
+      "unadjusted_se": 0.0033858878117283653,
+      "adjusted_se": 0.0033783604804229414,
+      "se_ratio": 0.9977768515308304,
+      "variance_reduction": 0.004443884764390171,
+      "theta": 9.134195036168929e-05,
+      "ols_hc1_estimate": 0.07641225462721941,
+      "ols_hc1_se": 0.003378363299753331,
+      "balance_ok": true
+    },
+    {
+      "arm": "Womens E-Mail",
+      "metric": "visit",
+      "estimate": 0.04509494235220496,
+      "ci_low": 0.038768032801224005,
+      "ci_high": 0.05142185190318591,
+      "p_value": 2.9885306571063797e-44,
+      "unadjusted_estimate": 0.045233106587052985,
+      "unadjusted_se": 0.003234462099090751,
+      "adjusted_se": 0.0032279809009645444,
+      "se_ratio": 0.9979962052645389,
+      "variance_reduction": 0.004012499801281932,
+      "theta": 8.353439339856919e-05,
+      "ols_hc1_estimate": 0.04509542025170862,
+      "ols_hc1_se": 0.0032280422476734286,
+      "balance_ok": true
+    },
+    {
+      "arm": "Mens E-Mail",
+      "metric": "conversion",
+      "estimate": 0.006783432860043895,
+      "ci_low": 0.004979292173119152,
+      "ci_high": 0.008587573546968638,
+      "p_value": 1.7472135755862587e-13,
+      "unadjusted_estimate": 0.006805006519615695,
+      "unadjusted_se": 0.0009208727857351216,
+      "adjusted_se": 0.000920467142482419,
+      "se_ratio": 0.9995595013133342,
+      "variance_reduction": 0.0008877945289156308,
+      "theta": 1.1044850348990344e-05,
+      "ols_hc1_estimate": 0.006783531149347176,
+      "ols_hc1_se": 0.0009200753249468827,
+      "balance_ok": true
+    },
+    {
+      "arm": "Womens E-Mail",
+      "metric": "conversion",
+      "estimate": 0.003096639832124352,
+      "ci_low": 0.0014847187321681,
+      "ci_high": 0.004708560932080604,
+      "p_value": 0.0001665340412262141,
+      "unadjusted_estimate": 0.003111057511085258,
+      "unadjusted_se": 0.0008226770775551195,
+      "adjusted_se": 0.0008223995081154022,
+      "se_ratio": 0.9996626021955757,
+      "variance_reduction": 0.000678104328392326,
+      "theta": 8.716959693215482e-06,
+      "ols_hc1_estimate": 0.0030966726491668296,
+      "ols_hc1_se": 0.000822244501993543,
+      "balance_ok": true
+    },
+    {
+      "arm": "Mens E-Mail",
+      "metric": "spend",
+      "estimate": 0.7674384994278022,
+      "ci_low": 0.48281285379714517,
+      "ci_high": 1.0520641450584591,
+      "p_value": 1.2653144672178649e-07,
+      "unadjusted_estimate": 0.7698271558945368,
+      "unadjusted_se": 0.14524656024868676,
+      "adjusted_se": 0.14521504219411457,
+      "se_ratio": 0.9997830030913075,
+      "variance_reduction": 0.00043775297112880196,
+      "theta": 0.0012228965198244426,
+      "ols_hc1_estimate": 0.7674496193131161,
+      "ols_hc1_se": 0.1451434729798556,
+      "balance_ok": true
+    },
+    {
+      "arm": "Womens E-Mail",
+      "metric": "spend",
+      "estimate": 0.42270092315649777,
+      "ci_low": 0.16729379164145664,
+      "ci_high": 0.6781080546715389,
+      "p_value": 0.0011802047342314424,
+      "unadjusted_estimate": 0.4244122159365967,
+      "unadjusted_se": 0.13033285852919116,
+      "adjusted_se": 0.13030821906506285,
+      "se_ratio": 0.9998109497143977,
+      "variance_reduction": 0.00038059634284703936,
+      "theta": 0.001034651293586205,
+      "ols_hc1_estimate": 0.4227054027843859,
+      "ols_hc1_se": 0.13022193883259242,
+      "balance_ok": true
+    }
+  ],
+  "heavy_tail": [
+    {
+      "arm": "Mens E-Mail",
+      "metric": "spend",
+      "cap": 362.2,
+      "share_nonzero": 0.00903125,
+      "top_0_1pct_share_of_total": 0.3486185238870007,
+      "methods": [
+        {
+          "method": "Welch t, raw mean",
+          "test": "welch_t",
+          "estimate": 0.7698271558945368,
+          "ci_low": 0.4851397325680338,
+          "ci_high": 1.0545145792210397,
+          "p_value": 1.163814968232799e-07,
+          "warnings": []
+        },
+        {
+          "method": "Bootstrap mean (B=2000)",
+          "test": "bootstrap_mean_diff",
+          "estimate": 0.7698271558945368,
+          "ci_low": 0.4927037472967581,
+          "ci_high": 1.0567629406801604,
+          "p_value": 0.0004997501249375312,
+          "warnings": []
+        },
+        {
+          "method": "Welch t, capped at pooled p95 of positive values ($362)",
+          "test": "welch_t",
+          "estimate": 0.7374464047868928,
+          "ci_low": 0.47448867894269675,
+          "ci_high": 1.000404130631089,
+          "p_value": 3.893966613383539e-08,
+          "warnings": []
+        },
+        {
+          "method": "Yuen 10% trimmed mean",
+          "test": "yuen_trimmed",
+          "estimate": 0.0,
+          "ci_low": null,
+          "ci_high": null,
+          "p_value": null,
+          "warnings": [
+            "trimmed mean is degenerate: one value covers > 80% of each arm (zero-inflated outcome); the trimmed comparison carries no information - use the bootstrap or a capped mean instead"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Womens E-Mail",
+      "metric": "spend",
+      "cap": 362.2,
+      "share_nonzero": 0.00903125,
+      "top_0_1pct_share_of_total": 0.3486185238870007,
+      "methods": [
+        {
+          "method": "Welch t, raw mean",
+          "test": "welch_t",
+          "estimate": 0.4244122159365967,
+          "ci_low": 0.1689567898854637,
+          "ci_high": 0.6798676419877298,
+          "p_value": 0.0011293971023312547,
+          "warnings": []
+        },
+        {
+          "method": "Bootstrap mean (B=2000)",
+          "test": "bootstrap_mean_diff",
+          "estimate": 0.4244122159365967,
+          "ci_low": 0.16470291977296742,
+          "ci_high": 0.6847167874546892,
+          "p_value": 0.0009995002498750624,
+          "warnings": []
+        },
+        {
+          "method": "Welch t, capped at pooled p95 of positive values ($362)",
+          "test": "welch_t",
+          "estimate": 0.4134892360004089,
+          "ci_low": 0.17562877654098824,
+          "ci_high": 0.6513496954598295,
+          "p_value": 0.0006568722831299891,
+          "warnings": []
+        },
+        {
+          "method": "Yuen 10% trimmed mean",
+          "test": "yuen_trimmed",
+          "estimate": 0.0,
+          "ci_low": null,
+          "ci_high": null,
+          "p_value": null,
+          "warnings": [
+            "trimmed mean is degenerate: one value covers > 80% of each arm (zero-inflated outcome); the trimmed comparison carries no information - use the bootstrap or a capped mean instead"
+          ]
+        }
+      ]
+    }
+  ],
+  "segments": {
+    "column": "purchase_history",
+    "levels": [
+      "both",
+      "mens_only",
+      "womens_only"
+    ],
+    "effects": [
+      {
+        "segment": "both",
+        "arm": "Mens E-Mail",
+        "metric": "visit",
+        "estimate": 0.13444402981969797,
+        "ci_low": 0.10905668483811255,
+        "ci_high": 0.1598313748012834,
+        "p_value": 1.3278605258361766e-24,
+        "n_treatment": 2181,
+        "n_control": 2149,
+        "warnings": [],
+        "q_bh": 3.98358157750853e-24
+      },
+      {
+        "segment": "both",
+        "arm": "Mens E-Mail",
+        "metric": "conversion",
+        "estimate": 0.014994125201169455,
+        "ci_low": 0.007362421625964603,
+        "ci_high": 0.022625828776374306,
+        "p_value": 0.00012723179857531626,
+        "n_treatment": 2181,
+        "n_control": 2149,
+        "warnings": [],
+        "q_bh": 0.00016964239810042167
+      },
+      {
+        "segment": "both",
+        "arm": "Womens E-Mail",
+        "metric": "visit",
+        "estimate": 0.07110340975950782,
+        "ci_low": 0.04648558900771753,
+        "ci_high": 0.09572123051129812,
+        "p_value": 1.6547844965387488e-08,
+        "n_treatment": 2118,
+        "n_control": 2149,
+        "warnings": [],
+        "q_bh": 3.971482791692998e-08
+      },
+      {
+        "segment": "both",
+        "arm": "Womens E-Mail",
+        "metric": "conversion",
+        "estimate": 0.005329795222847792,
+        "ci_low": -0.0012000759595144862,
+        "ci_high": 0.011859666405210072,
+        "p_value": 0.10919221343017618,
+        "n_treatment": 2118,
+        "n_control": 2149,
+        "warnings": [],
+        "q_bh": 0.11911877828746494
+      },
+      {
+        "segment": "mens_only",
+        "arm": "Mens E-Mail",
+        "metric": "visit",
+        "estimate": 0.06915516417042274,
+        "ci_low": 0.059550602958412975,
+        "ci_high": 0.0787597253824325,
+        "p_value": 7.457575738217117e-45,
+        "n_treatment": 9558,
+        "n_control": 9638,
+        "warnings": [],
+        "q_bh": 2.983030295286847e-44
+      },
+      {
+        "segment": "mens_only",
+        "arm": "Mens E-Mail",
+        "metric": "conversion",
+        "estimate": 0.006009617628761718,
+        "ci_low": 0.003411164366648567,
+        "ci_high": 0.00860807089087487,
+        "p_value": 5.702344411960426e-06,
+        "n_treatment": 9558,
+        "n_control": 9638,
+        "warnings": [],
+        "q_bh": 1.1404688823920852e-05
+      },
+      {
+        "segment": "mens_only",
+        "arm": "Womens E-Mail",
+        "metric": "visit",
+        "estimate": 0.011078467244666393,
+        "ci_low": 0.0024081275284129084,
+        "ci_high": 0.01974880696091988,
+        "p_value": 0.012279129583740974,
+        "n_treatment": 9622,
+        "n_control": 9638,
+        "warnings": [],
+        "q_bh": 0.014734955500489168
+      },
+      {
+        "segment": "mens_only",
+        "arm": "Womens E-Mail",
+        "metric": "conversion",
+        "estimate": 0.0006327151381356165,
+        "ci_low": -0.0015150178419414593,
+        "ci_high": 0.0027804481182126923,
+        "p_value": 0.5636558018878807,
+        "n_treatment": 9622,
+        "n_control": 9638,
+        "warnings": [],
+        "q_bh": 0.5636558018878807
+      },
+      {
+        "segment": "womens_only",
+        "arm": "Mens E-Mail",
+        "metric": "visit",
+        "estimate": 0.0705795766326878,
+        "ci_low": 0.06105866813456056,
+        "ci_high": 0.08010048513081502,
+        "p_value": 2.8454580675481903e-47,
+        "n_treatment": 9568,
+        "n_control": 9519,
+        "warnings": [],
+        "q_bh": 1.7072748405289142e-46
+      },
+      {
+        "segment": "womens_only",
+        "arm": "Mens E-Mail",
+        "metric": "conversion",
+        "estimate": 0.005721965679624732,
+        "ci_low": 0.0031954570509521623,
+        "ci_high": 0.008248474308297303,
+        "p_value": 9.312603645383282e-06,
+        "n_treatment": 9568,
+        "n_control": 9519,
+        "warnings": [],
+        "q_bh": 1.5964463392085627e-05
+      },
+      {
+        "segment": "womens_only",
+        "arm": "Womens E-Mail",
+        "metric": "visit",
+        "estimate": 0.07398533502084667,
+        "ci_low": 0.06444112608597538,
+        "ci_high": 0.08352954395571796,
+        "p_value": 2.2292951552303127e-51,
+        "n_treatment": 9647,
+        "n_control": 9519,
+        "warnings": [],
+        "q_bh": 2.6751541862763753e-50
+      },
+      {
+        "segment": "womens_only",
+        "arm": "Womens E-Mail",
+        "metric": "conversion",
+        "estimate": 0.005114658158926701,
+        "ci_low": 0.0026425788750146276,
+        "ci_high": 0.007586737442838774,
+        "p_value": 5.244316578211261e-05,
+        "n_treatment": 9647,
+        "n_control": 9519,
+        "warnings": [],
+        "q_bh": 7.866474867316892e-05
+      }
+    ],
+    "interactions": [
+      {
+        "arm": "Mens E-Mail",
+        "metric": "visit",
+        "segments": [
+          "both",
+          "mens_only",
+          "womens_only"
+        ],
+        "wald_chi2": 23.24345178858802,
+        "df": 2,
+        "p_value": 8.969093964529234e-06
+      },
+      {
+        "arm": "Mens E-Mail",
+        "metric": "conversion",
+        "segments": [
+          "both",
+          "mens_only",
+          "womens_only"
+        ],
+        "wald_chi2": 5.230825705192354,
+        "df": 2,
+        "p_value": 0.07313758741922931
+      },
+      {
+        "arm": "Womens E-Mail",
+        "metric": "visit",
+        "segments": [
+          "both",
+          "mens_only",
+          "womens_only"
+        ],
+        "wald_chi2": 97.33618741661108,
+        "df": 2,
+        "p_value": 7.30660210635409e-22
+      },
+      {
+        "arm": "Womens E-Mail",
+        "metric": "conversion",
+        "segments": [
+          "both",
+          "mens_only",
+          "womens_only"
+        ],
+        "wald_chi2": 7.845391610028176,
+        "df": 2,
+        "p_value": 0.019787679053166776
+      }
+    ],
+    "caveat": "12 exploratory segment comparisons, not in the confirmatory family: BH q-values control the false discovery rate within this family only; treat any segment finding as a hypothesis for a new test"
+  },
+  "business_impact": [
+    {
+      "arm": "Mens E-Mail",
+      "metric": "visit",
+      "per_1000_customers": 76.58956365153125,
+      "ci_low": 69.95350121810839,
+      "ci_high": 83.22562608495411
+    },
+    {
+      "arm": "Womens E-Mail",
+      "metric": "visit",
+      "per_1000_customers": 45.23310658705299,
+      "ci_low": 38.89382581264261,
+      "ci_high": 51.572387361463356
+    },
+    {
+      "arm": "Mens E-Mail",
+      "metric": "conversion",
+      "per_1000_customers": 6.805006519615695,
+      "ci_low": 5.000171380452313,
+      "ci_high": 8.609841658779077
+    },
+    {
+      "arm": "Womens E-Mail",
+      "metric": "conversion",
+      "per_1000_customers": 3.111057511085258,
+      "ci_low": 1.4986778214022347,
+      "ci_high": 4.723437200768281
+    },
+    {
+      "arm": "Mens E-Mail",
+      "metric": "spend",
+      "per_1000_customers": 769.8271558945368,
+      "ci_low": 485.13973256803376,
+      "ci_high": 1054.5145792210396
+    },
+    {
+      "arm": "Womens E-Mail",
+      "metric": "spend",
+      "per_1000_customers": 424.41221593659674,
+      "ci_low": 168.9567898854637,
+      "ci_high": 679.8676419877297
+    }
+  ],
+  "selector": [
+    {
+      "arm": "Mens E-Mail",
+      "metric": "visit",
+      "status": "ok",
+      "test": "two_proportion_z",
+      "planned": "auto",
+      "rationale": [
+        "binary outcome, adequate expected cells -> two-proportion z-test",
+        "6 arm x metric comparisons in the confirmatory family -> holm adjustment"
+      ],
+      "warnings": [],
+      "refusals": [],
+      "robustness_checks": [
+        "cuped(history)"
+      ]
+    },
+    {
+      "arm": "Womens E-Mail",
+      "metric": "visit",
+      "status": "ok",
+      "test": "two_proportion_z",
+      "planned": "auto",
+      "rationale": [
+        "binary outcome, adequate expected cells -> two-proportion z-test",
+        "6 arm x metric comparisons in the confirmatory family -> holm adjustment"
+      ],
+      "warnings": [],
+      "refusals": [],
+      "robustness_checks": [
+        "cuped(history)"
+      ]
+    },
+    {
+      "arm": "Mens E-Mail",
+      "metric": "conversion",
+      "status": "ok",
+      "test": "two_proportion_z",
+      "planned": "auto",
+      "rationale": [
+        "binary outcome, adequate expected cells -> two-proportion z-test",
+        "6 arm x metric comparisons in the confirmatory family -> holm adjustment"
+      ],
+      "warnings": [],
+      "refusals": [],
+      "robustness_checks": [
+        "cuped(history)"
+      ]
+    },
+    {
+      "arm": "Womens E-Mail",
+      "metric": "conversion",
+      "status": "ok",
+      "test": "two_proportion_z",
+      "planned": "auto",
+      "rationale": [
+        "binary outcome, adequate expected cells -> two-proportion z-test",
+        "6 arm x metric comparisons in the confirmatory family -> holm adjustment"
+      ],
+      "warnings": [],
+      "refusals": [],
+      "robustness_checks": [
+        "cuped(history)"
+      ]
+    },
+    {
+      "arm": "Mens E-Mail",
+      "metric": "spend",
+      "status": "warn",
+      "test": "welch_t",
+      "planned": "auto",
+      "rationale": [
+        "continuous outcome -> Welch t (no equal-variance assumption)",
+        "6 arm x metric comparisons in the confirmatory family -> holm adjustment"
+      ],
+      "warnings": [
+        "heavy-tailed outcome: report the Welch mean effect with bootstrap and capped-mean sensitivity checks; a few large values can dominate"
+      ],
+      "refusals": [],
+      "robustness_checks": [
+        "bootstrap_mean_diff",
+        "capped_mean_welch",
+        "yuen_trimmed",
+        "cuped(history)"
+      ]
+    },
+    {
+      "arm": "Womens E-Mail",
+      "metric": "spend",
+      "status": "warn",
+      "test": "welch_t",
+      "planned": "auto",
+      "rationale": [
+        "continuous outcome -> Welch t (no equal-variance assumption)",
+        "6 arm x metric comparisons in the confirmatory family -> holm adjustment"
+      ],
+      "warnings": [
+        "heavy-tailed outcome: report the Welch mean effect with bootstrap and capped-mean sensitivity checks; a few large values can dominate"
+      ],
+      "refusals": [],
+      "robustness_checks": [
+        "bootstrap_mean_diff",
+        "capped_mean_welch",
+        "yuen_trimmed",
+        "cuped(history)"
+      ]
+    }
+  ],
+  "warnings": [
+    "guardrail 'unsubscribe' is in the plan but not recorded in the data: it cannot be assessed, so a ship decision must not assume it is safe"
+  ],
+  "interpretation": [
+    "No sample ratio mismatch (chi-square p = 0.90); arm sizes match the planned allocation.",
+    "Mens E-Mail changed visit by +7.66 pp (95% CI +7.00 pp to +8.32 pp; holm-adjusted p = 3.4e-111).",
+    "Womens E-Mail changed visit by +4.52 pp (95% CI +3.89 pp to +5.16 pp; holm-adjusted p = 1.6e-43).",
+    "Mens E-Mail changed conversion by +0.68 pp (95% CI +0.50 pp to +0.86 pp; holm-adjusted p = 6.1e-13).",
+    "Womens E-Mail changed conversion by +0.31 pp (95% CI +0.15 pp to +0.47 pp; holm-adjusted p = 0.00031).",
+    "Mens E-Mail changed spend by +0.770 (95% CI +0.485 to +1.055; holm-adjusted p = 3.5e-07).",
+    "Womens E-Mail changed spend by +0.424 (95% CI +0.169 to +0.680; holm-adjusted p = 0.0011).",
+    "CUPED with the pre-period covariate 'history' cut variance by 0.0% to 0.4% across arm x metric pairs; the largest shift in a point estimate was 0.05 unadjusted standard errors (randomization balanced the covariate, so adjustment changes precision, not the estimand).",
+    "Segment heterogeneity: 3 of 4 interaction tests have p < 0.05 (exploratory, unadjusted across this family)."
+  ]
+}

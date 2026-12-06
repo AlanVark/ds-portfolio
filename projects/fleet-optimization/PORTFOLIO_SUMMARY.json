@@ -1,0 +1,55 @@
+{
+  "slug": "fleet-optimization",
+  "number": "03",
+  "title": "Fleet mix optimisation and scenario simulator",
+  "decision": "How many vehicles of each type should be based in each delivery zone tomorrow when demand is only known as a P50/P90 forecast and chargers and drivers are limited?",
+  "headline": "On 20,000 held-out demand scenarios, sizing the fleet to the median forecast costs $1,303/day (+15%) more than the scenario-based MILP plan, while a P90 plan is within $27/day (synthetic network, simulated costs).",
+  "data": [
+    "Synthetic last-mile network: 4 vehicle types x 6 zones (synthetic)",
+    "Solomon VRPTW benchmark C101/R101/RC101 25-customer and C101/R101 100-customer (real, public benchmark)"
+  ],
+  "methods": [
+    "Own two-phase simplex (Bland anti-cycling)",
+    "Branch-and-bound with node/time limits",
+    "Two-stage SAA, Benders branch-and-cut",
+    "Greedy and deterministic P50/P90 baselines",
+    "Brute-force enumeration proof",
+    "Solomon I1 + local search + ruin-and-recreate",
+    "Independent plan and route validators"
+  ],
+  "metrics": [
+    {
+      "label": "Cost of planning to P50",
+      "value": "+$1,303/day (SE 15)",
+      "note": "deterministic P50 plan vs stochastic plan, paired, 20,000 held-out scenarios, sample run 38a1ec205210"
+    },
+    {
+      "label": "Stochastic plan service level",
+      "value": "97.99%",
+      "note": "21 vehicles (8 EV), expected $8,509/day, held-out scenarios"
+    },
+    {
+      "label": "Solver status",
+      "value": "OPTIMAL, gap 0.0, 3.2 s",
+      "note": "Benders on 500 scenarios; equals extensive-form B&B on 8 scenarios and brute force on a toy"
+    },
+    {
+      "label": "Solomon gap to literature",
+      "value": "0.00% on 4 of 5, 0.43% on R101-100",
+      "note": "same vehicle counts as the references; conventions matched (trunc1 optima / double best-known)"
+    },
+    {
+      "label": "Service under 25% charger downtime",
+      "value": "91.5%",
+      "note": "stress test of the recommended plan, vs 98.0% baseline"
+    }
+  ],
+  "tests": {
+    "passed": 72,
+    "failed": 0,
+    "skipped": 5
+  },
+  "report": "artifacts/sample_run/38a1ec205210/report.html",
+  "cli_demo": "python scripts/download_data.py && fleet-opt demo --out artifacts/sample_run",
+  "status": "built"
+}

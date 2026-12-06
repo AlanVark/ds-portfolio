@@ -1,0 +1,33 @@
+{
+  "slug": "causal-impact-platform",
+  "number": "01",
+  "title": "Causal impact platform for operational policy rollouts",
+  "decision": "Should a station scheduling policy roll out to more stations, and to which cohorts and station sizes?",
+  "headline": "Cohort-time DiD estimates the policy cuts cost by $0.185 per unit (95% CI 0.169 to 0.202; simulated truth 0.179), and on the real Hillstrom experiment doubly robust weighting removed 77% of the naive bias in visit rate.",
+  "data": [
+    "Synthetic station-week panel with known true effect (120 stations x 78 weeks, staggered adoption)",
+    "Hillstrom MineThatData e-mail experiment 2008 (real, public; 64,000 randomized customers)"
+  ],
+  "methods": [
+    "Explicit counted data cleaning",
+    "Cohort-time difference-in-differences (Callaway-Sant'Anna style) with cluster bootstrap",
+    "Two-way fixed effects with CR1 SEs",
+    "Regression adjustment, IPW and AIPW with IRLS logistic propensity",
+    "Pre-trend, placebo, overlap and balance gates",
+    "E-value and omitted-confounder sensitivity",
+    "LaLonde-style RCT benchmark validation",
+    "Monte Carlo bias / coverage study"
+  ],
+  "metrics": [
+    {"label": "Primary ATT (DiD)", "value": "-0.185 $/unit [-0.202, -0.169]", "note": "sample run 40df442fb660; simulated truth -0.179"},
+    {"label": "Pre-trend test p", "value": "0.646", "note": "joint bootstrap Wald test, 11 pre-period coefficients; all gates pass, decision ROLL_OUT"},
+    {"label": "DiD CI coverage", "value": "94.0% (MC SE 1.7%)", "note": "Monte Carlo, 200 replicates, nominal 95%; bias -0.0004"},
+    {"label": "TWFE bias", "value": "+0.0103 $/unit", "note": "Monte Carlo, 200 replicates; biased towards zero under staggered growing effects"},
+    {"label": "Naive bias removed by AIPW", "value": "77% / 79% / 64%", "note": "real Hillstrom data, deliberately confounded; visit / conversion / spend"},
+    {"label": "Rows removed by cleaning", "value": "30 of 9,372", "note": "exactly 6 injected bad rows per each of 5 rules"}
+  ],
+  "tests": {"passed": 77, "failed": 0, "skipped": 4},
+  "report": "artifacts/sample_run/40df442fb660/report.html",
+  "cli_demo": "causal-impact demo --dirty 6 --hillstrom data/raw/hillstrom.csv --out artifacts/sample_run",
+  "status": "built"
+}

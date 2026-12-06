@@ -1,0 +1,77 @@
+# Default configuration. Every key is validated by demand_forecast.config (unknown keys are rejected).
+data:
+  sales_file: sales_train_evaluation.csv
+  calendar_file: calendar.csv
+  prices_file: sell_prices.csv
+  stores: null              # e.g. [CA_1, TX_1] to subset real M5
+  max_items_per_store: null
+  as_of: null               # run date for the freshness check; null = last sales day
+
+simulation:
+  start_date: "2013-01-01"
+  n_days: 1100
+  future_days: 28           # calendar + price rows beyond the last sales day (as in M5)
+  stores: [CA_1, CA_2, TX_1, TX_2, WI_1]
+  items_per_dept: 8
+  intermittent_share: 0.3
+  launch_share: 0.1
+  discontinue_share: 0.05
+  promo_rate: 0.04
+  promo_discount: 0.25
+  elasticity: 1.5
+  unexpected_peak: {store: TX_1, days_before_end: 105, length: 4, multiplier: 2.5}
+  cold_start: {store: WI_2, launch_days_before_end: 49, ramp_days: 21}
+  inject_issues: true
+  seed: 11
+
+cleaning:
+  impute_weeks: 4
+  stockout_min_run: 7
+  stockout_min_rate: 2.0
+  item_outlier_k: 10.0
+  node_outlier_k: 4.0
+  outlier_window: 28
+  promo_threshold: 0.9
+
+backtest:
+  horizon: 28
+  n_origins: 8
+  step: 28
+  min_calib_origins: 3
+  min_history_days: 56
+
+models:
+  candidates: [ets, dynreg, gbm]
+  season: 7
+  ets: {fit_window: 365, max_iter: 250}
+  dynreg: {fit_window: 730, weekly_k: 3, yearly_k: 4, ar_order: 7, ridge: 0.01}
+  gbm: {n_trees: 200, max_depth: 4, learning_rate: 0.08, min_leaf: 30, l2: 1.0, n_bins: 32,
+        subsample: 0.8, train_window: 365, lags: [28, 35, 42, 49], seed: 5}
+
+hierarchy:
+  reconciliation: mint_shrink   # none | bottom_up | ols | wls_struct | mint_shrink
+
+probabilistic:
+  quantiles: [0.1, 0.5, 0.8, 0.9]
+  bucket_days: 7
+
+gate:
+  level: store
+  min_improvement: 0.02
+
+capacity:
+  cost_under_per_hour: 75.0   # illustrative: overtime/agency premium + backlog penalty per short hour
+  cost_over_per_hour: 25.0    # illustrative: cost of an idle scheduled hour
+  units_per_hour: 10.0
+  shift_hours: 8.0
+  n_boot: 999
+  seed: 3
+
+monitoring:
+  max_staleness_days: 2
+  psi_warn: 0.10
+  psi_alert: 0.25
+  psi_bins: 10
+  reference_days: 364
+  current_days: 28
+  max_alerts: 5

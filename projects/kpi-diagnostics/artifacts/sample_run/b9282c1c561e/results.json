@@ -1,0 +1,1633 @@
+{
+  "run_id": "b9282c1c561e",
+  "created_at": "2026-12-06T04:46:22+00:00",
+  "package_version": "0.1.0",
+  "config": {
+    "data": {
+      "snapshot_ts": "2026-11-14T00:00:00Z",
+      "early_snapshot_ts": "2026-11-08T14:00:00Z",
+      "base_period": [
+        "2026-09-13",
+        "2026-10-10"
+      ],
+      "comparison_period": [
+        "2026-10-11",
+        "2026-11-07"
+      ],
+      "min_site_coverage": 0.95,
+      "metrics_file": "metrics.yml",
+      "metric": "cost_per_package",
+      "metric_version": null
+    },
+    "diagnostics": {
+      "simpson_grain": "route_type",
+      "n_boot": 300,
+      "seed": 2026,
+      "alpha": 0.05,
+      "top_n_segments": 10,
+      "materiality": 0.01,
+      "did_min_controls": 3,
+      "recovery_tol": 0.01
+    },
+    "anomaly": {
+      "seasonal_weeks": 4,
+      "window_days": 28,
+      "z_threshold": 4.5,
+      "false_alert_budget": 0.01,
+      "reclass_z": 4.0,
+      "reclass_net_ratio_max": 0.25,
+      "recent_days": 7,
+      "calibrate_on_clean_sim": true,
+      "calibration_days": 140
+    },
+    "alerting": {
+      "change_threshold_pct": 0.02
+    },
+    "simulation": {
+      "seed": 7,
+      "n_sites": 12,
+      "start_date": "2026-07-19",
+      "n_days": 112,
+      "scenario": "planted",
+      "growth_per_day": 0.0015,
+      "route_shift": {
+        "urban": 0.9,
+        "suburban": 0.98,
+        "rural": 1.18,
+        "same_day": 1.5
+      },
+      "labor_efficiency": -0.06,
+      "fuel_reprice": 0.05,
+      "policy_sites": [
+        "S03",
+        "S08"
+      ],
+      "policy_labor_effect": 0.12,
+      "reclass_site": "S05",
+      "reclass_share": 0.4,
+      "reclass_days": 7,
+      "outage_site": "S12",
+      "outage_days": 6,
+      "zero_volume_site": "S06",
+      "zero_volume_days": 3,
+      "duplicate_rate": 0.015,
+      "restatement_rate": 0.01,
+      "late_rate": 0.03,
+      "n_spikes": 3,
+      "noise_volume": 0.05,
+      "noise_cost": 0.03
+    }
+  },
+  "metric": {
+    "name": "cost_per_package",
+    "version": "2.0.0",
+    "label": "Cost per package (all buckets)",
+    "numerator": "labor_cost + fuel_cost + fleet_cost + other_cost",
+    "denominator": "packages",
+    "grain": [
+      "site_id",
+      "business_date",
+      "route_type"
+    ],
+    "filters": [
+      "included"
+    ],
+    "definition_hash": "bc3e9bc5b72f",
+    "components": {
+      "labor": "labor_cost",
+      "fuel": "fuel_cost",
+      "fleet": "fleet_cost",
+      "other": "other_cost"
+    }
+  },
+  "snapshot": {
+    "snapshot_ts": "2026-11-14T00:00:00+00:00",
+    "snapshot_id": "c87216969e63",
+    "rows_visible": 10968,
+    "rows_raw": 10968
+  },
+  "periods": {
+    "base": [
+      "2026-09-13",
+      "2026-10-10"
+    ],
+    "comparison": [
+      "2026-10-11",
+      "2026-11-07"
+    ]
+  },
+  "contract": {
+    "n_rows": 10968,
+    "n_sites_master": 12,
+    "n_sites_in_facts": 12,
+    "n_events": 2,
+    "min_event_ts": "2026-07-19 18:15:00+00:00",
+    "max_event_ts": "2026-11-08 07:50:00+00:00",
+    "warnings": []
+  },
+  "data_quality": {
+    "cleaning_log": [
+      {
+        "rule": "loaded after snapshot (as-of)",
+        "rows_in": 10968,
+        "rows_affected": 0,
+        "action": "excluded; picked up by a later snapshot"
+      },
+      {
+        "rule": "exact duplicate rows",
+        "rows_in": 10968,
+        "rows_affected": 162,
+        "action": "dropped"
+      },
+      {
+        "rule": "superseded versions (restatements)",
+        "rows_in": 10806,
+        "rows_affected": 102,
+        "action": "latest version as of snapshot kept"
+      },
+      {
+        "rule": "UTC date differs from local business date",
+        "rows_in": 10704,
+        "rows_affected": 5353,
+        "action": "re-dated to site-local business date"
+      },
+      {
+        "rule": "zero-package segment-days",
+        "rows_in": 5352,
+        "rows_affected": 3,
+        "action": "kept in cost totals; daily rate set to null, not 0 or inf"
+      },
+      {
+        "rule": "site coverage < 95% in a period",
+        "rows_in": 5352,
+        "rows_affected": 424,
+        "action": "site excluded from both periods: ['S12']"
+      }
+    ],
+    "flags": {
+      "excluded_sites": [
+        "S12"
+      ],
+      "absent_sites": [],
+      "site_coverage": {
+        "S01": {
+          "base": 1.0,
+          "comparison": 1.0
+        },
+        "S02": {
+          "base": 1.0,
+          "comparison": 1.0
+        },
+        "S03": {
+          "base": 1.0,
+          "comparison": 1.0
+        },
+        "S04": {
+          "base": 1.0,
+          "comparison": 1.0
+        },
+        "S05": {
+          "base": 1.0,
+          "comparison": 1.0
+        },
+        "S06": {
+          "base": 1.0,
+          "comparison": 1.0
+        },
+        "S07": {
+          "base": 1.0,
+          "comparison": 1.0
+        },
+        "S08": {
+          "base": 1.0,
+          "comparison": 1.0
+        },
+        "S09": {
+          "base": 1.0,
+          "comparison": 1.0
+        },
+        "S10": {
+          "base": 1.0,
+          "comparison": 1.0
+        },
+        "S11": {
+          "base": 1.0,
+          "comparison": 1.0
+        },
+        "S12": {
+          "base": 1.0,
+          "comparison": 0.7857
+        }
+      },
+      "zero_denominator_segment_days": 3,
+      "cost_without_volume_segment_days": 3,
+      "missing_segment_days_in_periods": 0,
+      "late_rows_excluded": 0,
+      "duplicates_dropped": 162,
+      "restatements_resolved": 102,
+      "utc_date_differs": 5353
+    }
+  },
+  "sql_checks": {
+    "grain": {
+      "grain": "site_id x business_date x route_type",
+      "duplicate_keys": 0,
+      "passed": true
+    },
+    "reconciliation": {
+      "checks": [
+        {
+          "period": "history",
+          "segments_sum_to_total_numerator": true,
+          "segments_sum_to_total_denominator": true,
+          "total_is_ratio_of_sums": true,
+          "ratio_of_sums": 2.359330216070104,
+          "mean_of_segment_ratios": 3.2180957884316475
+        },
+        {
+          "period": "base",
+          "segments_sum_to_total_numerator": true,
+          "segments_sum_to_total_denominator": true,
+          "total_is_ratio_of_sums": true,
+          "ratio_of_sums": 2.3536720578815857,
+          "mean_of_segment_ratios": 3.2091580499268857
+        },
+        {
+          "period": "comparison",
+          "segments_sum_to_total_numerator": true,
+          "segments_sum_to_total_denominator": true,
+          "total_is_ratio_of_sums": true,
+          "ratio_of_sums": 2.4671718260207025,
+          "mean_of_segment_ratios": 3.174621280027049
+        }
+      ],
+      "passed": true,
+      "components_sum_to_numerator": true
+    }
+  },
+  "headline": {
+    "value_base": 2.3536720578815857,
+    "value_comparison": 2.4671718260207025,
+    "change": 0.11349976813911677,
+    "change_pct": 0.04822242238847485,
+    "change_ci": [
+      0.10436103660516963,
+      0.12401096922978357
+    ],
+    "packages_base": 3390746.0,
+    "packages_comparison": 3525328.0
+  },
+  "shapley": {
+    "factors": {
+      "site_mix": 0.0003747317816701419,
+      "route_mix": 0.139444558580413,
+      "rate_labor": -0.0437772364865157,
+      "rate_fuel": 0.01950738321984231,
+      "rate_fleet": -0.006615941601426253,
+      "rate_other": 0.004566272645131497,
+      "zero_volume": 0.0
+    },
+    "total_change": 0.113499768139115,
+    "efficiency_gap": -1.3877787807814457e-17,
+    "value_none": 2.3536720578815866,
+    "value_all": 2.4671718260207016
+  },
+  "bridges": {
+    "base_weighted_rate": {
+      "mix": 0.13903685492674392,
+      "rate": -0.0255370867876288,
+      "interaction": 0.0,
+      "zero_volume": 0.0,
+      "sum_check": 1.249000902703301e-16
+    },
+    "comparison_weighted_rate": {
+      "mix": 0.14060132220375107,
+      "rate": -0.02710155406463598,
+      "interaction": 0.0,
+      "zero_volume": 0.0,
+      "sum_check": 9.71445146547012e-17
+    },
+    "three_term": {
+      "mix": 0.14060132220375107,
+      "rate": -0.0255370867876288,
+      "interaction": -0.001564467277007178,
+      "zero_volume": 0.0,
+      "sum_check": 9.71445146547012e-17
+    },
+    "midpoint_shapley": {
+      "mix": 0.1398190885652475,
+      "rate": -0.026319320426132397,
+      "interaction": 0.0,
+      "zero_volume": 0.0,
+      "sum_check": 9.71445146547012e-17
+    }
+  },
+  "rate_at_constant_mix": {
+    "usd_per_package": -0.02553708678762856,
+    "pct": -0.010849891641494525
+  },
+  "waterfall": [
+    {
+      "label": "base",
+      "value": 2.353672057881587,
+      "cumulative": 2.353672057881587,
+      "kind": "total"
+    },
+    {
+      "label": "site_mix",
+      "value": 0.0003747317816701419,
+      "cumulative": 2.3540467896632573,
+      "kind": "step"
+    },
+    {
+      "label": "route_mix",
+      "value": 0.139444558580413,
+      "cumulative": 2.4934913482436705,
+      "kind": "step"
+    },
+    {
+      "label": "rate_labor",
+      "value": -0.0437772364865157,
+      "cumulative": 2.449714111757155,
+      "kind": "step"
+    },
+    {
+      "label": "rate_fuel",
+      "value": 0.01950738321984231,
+      "cumulative": 2.4692214949769973,
+      "kind": "step"
+    },
+    {
+      "label": "rate_fleet",
+      "value": -0.006615941601426253,
+      "cumulative": 2.462605553375571,
+      "kind": "step"
+    },
+    {
+      "label": "rate_other",
+      "value": 0.004566272645131497,
+      "cumulative": 2.4671718260207025,
+      "kind": "step"
+    },
+    {
+      "label": "zero_volume",
+      "value": 0.0,
+      "cumulative": 2.4671718260207025,
+      "kind": "step"
+    },
+    {
+      "label": "comparison",
+      "value": 2.467171826020702,
+      "cumulative": 2.467171826020702,
+      "kind": "total"
+    }
+  ],
+  "total_cost_bridge": {
+    "volume": 324399.4057916689,
+    "site_mix": 1295.8363660912726,
+    "route_mix": 482204.4430197356,
+    "rate_labor": -151383.3035281213,
+    "rate_fuel": 67457.25294739385,
+    "rate_fleet": -22878.170847571233,
+    "rate_other": 15790.339758952588,
+    "zero_volume": 0.0,
+    "total_change_usd": 716885.8035081495,
+    "sum_check": 2.3283064365386963e-10
+  },
+  "drilldown_top": [
+    {
+      "site_id": "S03",
+      "route_type": "same_day",
+      "share_base": 0.004090545266439893,
+      "share_comparison": 0.00619062963786632,
+      "rate_base": 5.448909836825574,
+      "rate_comparison": 5.681370702388354,
+      "mix_contribution": 0.006624353277842988,
+      "rate_contribution": 0.0011949854086286784,
+      "rate_labor": 0.0011744105800534238,
+      "rate_fuel": 0.0002061588933154011,
+      "rate_fleet": -0.00018940929305244386,
+      "rate_other": 3.8252283122953354e-06,
+      "total_contribution": 0.007819338686471666
+    },
+    {
+      "site_id": "S08",
+      "route_type": "same_day",
+      "share_base": 0.004175187407136955,
+      "share_comparison": 0.006355720659184053,
+      "rate_base": 5.237731205391382,
+      "rate_comparison": 5.449159812206456,
+      "mix_contribution": 0.006394702573319543,
+      "rate_contribution": 0.001113267610479935,
+      "rate_labor": 0.0010226607278246826,
+      "rate_fuel": 0.0002315211370870547,
+      "rate_fleet": -0.00014805195642558322,
+      "rate_other": 7.137701993783936e-06,
+      "total_contribution": 0.007507970183799478
+    },
+    {
+      "site_id": "S03",
+      "route_type": "rural",
+      "share_base": 0.012207933003533736,
+      "share_comparison": 0.014470993904680643,
+      "rate_base": 4.181140008969825,
+      "rate_comparison": 4.415789084184696,
+      "mix_contribution": 0.0042718702770475,
+      "rate_contribution": 0.0031300927633688192,
+      "rate_labor": 0.0026152306099338344,
+      "rate_fuel": 0.0005738528931780076,
+      "rate_fleet": -5.8036017233695026e-05,
+      "rate_other": -9.54722509328881e-07,
+      "total_contribution": 0.007401963040416319
+    },
+    {
+      "site_id": "S08",
+      "route_type": "rural",
+      "share_base": 0.01266800875087665,
+      "share_comparison": 0.015149512329065551,
+      "rate_base": 4.0235103261026595,
+      "rate_comparison": 4.213756584927584,
+      "mix_contribution": 0.004237962425426023,
+      "rate_contribution": 0.002646089657621236,
+      "rate_labor": 0.0022278786148507584,
+      "rate_fuel": 0.0004459265587317694,
+      "rate_fleet": -3.532061273134324e-06,
+      "rate_other": -2.41834546881612e-05,
+      "total_contribution": 0.006884052083047259
+    },
+    {
+      "site_id": "S08",
+      "route_type": "urban",
+      "share_base": 0.039142123886601946,
+      "share_comparison": 0.033905213926193535,
+      "rate_base": 1.6605205125439797,
+      "rate_comparison": 1.7300225827325613,
+      "mix_contribution": 0.003747226466733517,
+      "rate_contribution": 0.0025384705998769703,
+      "rate_labor": 0.0018883627400935617,
+      "rate_fuel": 0.0005315416561835811,
+      "rate_fleet": 9.469352150066094e-05,
+      "rate_other": 2.387268209916477e-05,
+      "total_contribution": 0.006285697066610488
+    },
+    {
+      "site_id": "S04",
+      "route_type": "same_day",
+      "share_base": 0.00542623953548865,
+      "share_comparison": 0.008051449397049012,
+      "rate_base": 4.971138554227453,
+      "rate_comparison": 4.886319291052687,
+      "mix_contribution": 0.006610057556409946,
+      "rate_contribution": -0.0005715838222782713,
+      "rate_labor": -0.0007906887023549956,
+      "rate_fuel": 0.0002996691685242458,
+      "rate_fleet": -3.958236096791939e-05,
+      "rate_other": -4.0981927479601e-05,
+      "total_contribution": 0.006038473734131675
+    },
+    {
+      "site_id": "S02",
+      "route_type": "same_day",
+      "share_base": 0.005921705724934867,
+      "share_comparison": 0.008990369123100035,
+      "rate_base": 4.669657382482947,
+      "rate_comparison": 4.536607552804009,
+      "mix_contribution": 0.006727490327095924,
+      "rate_contribution": -0.0009920245093453077,
+      "rate_labor": -0.0011477815971511084,
+      "rate_fuel": 0.000314607604328172,
+      "rate_fleet": -0.0001908631627213059,
+      "rate_other": 3.201264619893472e-05,
+      "total_contribution": 0.005735465817750617
+    },
+    {
+      "site_id": "S05",
+      "route_type": "same_day",
+      "share_base": 0.005526217534430476,
+      "share_comparison": 0.008429002918310013,
+      "rate_base": 4.777381626255956,
+      "rate_comparison": 4.621696848023066,
+      "mix_contribution": 0.006643680898272335,
+      "rate_contribution": -0.0010863077006879943,
+      "rate_labor": -0.0011267139145298521,
+      "rate_fuel": 0.0002294323846610246,
+      "rate_fleet": -0.0007720937171805662,
+      "rate_other": 0.000583067546361393,
+      "total_contribution": 0.00555737319758434
+    },
+    {
+      "site_id": "S03",
+      "route_type": "urban",
+      "share_base": 0.037181493394079064,
+      "share_comparison": 0.03350156354245619,
+      "rate_base": 1.7194465882628487,
+      "rate_comparison": 1.7935764498242848,
+      "mix_contribution": 0.002407783768003572,
+      "rate_contribution": 0.0026198626127222316,
+      "rate_labor": 0.0019666129268833313,
+      "rate_fuel": 0.0005268377417015316,
+      "rate_fleet": 7.088215340918698e-05,
+      "rate_other": 5.5529790728186226e-05,
+      "total_contribution": 0.0050276463807258035
+    },
+    {
+      "site_id": "S07",
+      "route_type": "same_day",
+      "share_base": 0.004472762041155545,
+      "share_comparison": 0.006662926116378391,
+      "rate_base": 5.1866981889323815,
+      "rate_comparison": 5.028328896279427,
+      "mix_contribution": 0.005906216521332595,
+      "rate_contribution": -0.0008817755283562671,
+      "rate_labor": -0.0010662009059482947,
+      "rate_fuel": 0.0002650919581569085,
+      "rate_fleet": -9.615990800724501e-05,
+      "rate_other": 1.549332744236413e-05,
+      "total_contribution": 0.005024440992976328
+    }
+  ],
+  "rollup_site": [
+    {
+      "site_id": "S08",
+      "mix_contribution": 0.014365263451492702,
+      "rate_contribution": 0.010426561457166469,
+      "rate_labor": 0.00859625907889528,
+      "rate_fuel": 0.0017954036036525911,
+      "rate_fleet": 7.2224853872821e-05,
+      "rate_other": -3.732607925423108e-05,
+      "total_contribution": 0.024791824908659173
+    },
+    {
+      "site_id": "S03",
+      "mix_contribution": 0.013319179582443028,
+      "rate_contribution": 0.010590491663724857,
+      "rate_labor": 0.008754623516248228,
+      "rate_fuel": 0.001776729639137262,
+      "rate_fleet": -7.605943658478309e-06,
+      "rate_other": 6.67444519978419e-05,
+      "total_contribution": 0.023909671246167885
+    },
+    {
+      "site_id": "S04",
+      "mix_contribution": 0.014802230576815742,
+      "rate_contribution": -0.003210687460280824,
+      "rate_labor": -0.00519643388125713,
+      "rate_fuel": 0.0021795405954670786,
+      "rate_fleet": -0.00018871292574810887,
+      "rate_other": -5.081248742655326e-06,
+      "total_contribution": 0.011591543116534918
+    },
+    {
+      "site_id": "S05",
+      "mix_contribution": 0.015877743307869202,
+      "rate_contribution": -0.006345422098075758,
+      "rate_labor": -0.008654361417603798,
+      "rate_fuel": 0.002190505983919665,
+      "rate_fleet": -0.004358916655025913,
+      "rate_other": 0.004477349990634293,
+      "total_contribution": 0.009532321209793443
+    },
+    {
+      "site_id": "S10",
+      "mix_contribution": 0.01181813913704505,
+      "rate_contribution": -0.003069067921666046,
+      "rate_labor": -0.004635148604928906,
+      "rate_fuel": 0.0017033365631618285,
+      "rate_fleet": -0.00015713011981152952,
+      "rate_other": 1.987423991256922e-05,
+      "total_contribution": 0.008749071215379003
+    },
+    {
+      "site_id": "S02",
+      "mix_contribution": 0.01591868636654485,
+      "rate_contribution": -0.00803782161708179,
+      "rate_labor": -0.009800905170683865,
+      "rate_fuel": 0.002305198632125919,
+      "rate_fleet": -0.000529802357850656,
+      "rate_other": -1.2312720673160393e-05,
+      "total_contribution": 0.007880864749463059
+    },
+    {
+      "site_id": "S11",
+      "mix_contribution": 0.010369307182798498,
+      "rate_contribution": -0.0033244697197322487,
+      "rate_labor": -0.004389793090556576,
+      "rate_fuel": 0.001534078996709858,
+      "rate_fleet": -0.000506679128726543,
+      "rate_other": 3.792350284101628e-05,
+      "total_contribution": 0.007044837463066249
+    },
+    {
+      "site_id": "S07",
+      "mix_contribution": 0.01238290261355223,
+      "rate_contribution": -0.007073525123670694,
+      "rate_labor": -0.00830755137580171,
+      "rate_fuel": 0.0015550994710458797,
+      "rate_fleet": -0.00035078284087213646,
+      "rate_other": 2.9709621957250157e-05,
+      "total_contribution": 0.005309377489881535
+    },
+    {
+      "site_id": "S09",
+      "mix_contribution": 0.010592907119298191,
+      "rate_contribution": -0.005329744424320503,
+      "rate_labor": -0.006291174379744177,
+      "rate_fuel": 0.0012898251456644895,
+      "rate_fleet": -0.0003495146813106974,
+      "rate_other": 2.1119491069874176e-05,
+      "total_contribution": 0.005263162694977688
+    },
+    {
+      "site_id": "S01",
+      "mix_contribution": 0.010312615651751882,
+      "rate_contribution": -0.005224383232934425,
+      "rate_labor": -0.00659632575927969,
+      "rate_fuel": 0.0015886674813694835,
+      "rate_fleet": -0.00022269770078767897,
+      "rate_other": 5.972745763470885e-06,
+      "total_contribution": 0.005088232418817457
+    },
+    {
+      "site_id": "S06",
+      "mix_contribution": 0.010060113575636073,
+      "rate_contribution": -0.0057212519492614265,
+      "rate_labor": -0.007256282451528327,
+      "rate_fuel": 0.001588969623086446,
+      "rate_fleet": -1.5914605511799403e-05,
+      "rate_other": -3.8024515307750186e-05,
+      "total_contribution": 0.004338861626374646
+    }
+  ],
+  "rollup_route": [
+    {
+      "route_type": "same_day",
+      "mix_contribution": 0.06122467874535035,
+      "rate_contribution": -0.004527562278572186,
+      "rate_labor": -0.005476424385913717,
+      "rate_fuel": 0.002440798718208243,
+      "rate_fleet": -0.0020512184053664336,
+      "rate_other": 0.0005592817944997159,
+      "total_contribution": 0.056697116466778164
+    },
+    {
+      "route_type": "rural",
+      "mix_contribution": 0.03964156557111103,
+      "rate_contribution": -0.0056155222203848375,
+      "rate_labor": -0.009948366544236363,
+      "rate_fuel": 0.005673869437775795,
+      "rate_fleet": -0.0026097200937220248,
+      "rate_other": 0.0012686949797977537,
+      "total_contribution": 0.0340260433507262
+    },
+    {
+      "route_type": "urban",
+      "mix_contribution": 0.03786475125870285,
+      "rate_contribution": -0.007992523487178937,
+      "rate_labor": -0.013655514265917799,
+      "rate_fuel": 0.00516255039695505,
+      "rate_fleet": -0.0006310503220566398,
+      "rate_other": 0.00113149070384046,
+      "total_contribution": 0.02987222777152392
+    },
+    {
+      "route_type": "suburban",
+      "mix_contribution": 0.0010880929900832141,
+      "rate_contribution": -0.008183712439996433,
+      "rate_labor": -0.014696788340172793,
+      "rate_fuel": 0.0062301371824014145,
+      "rate_fleet": -0.0013235432842856215,
+      "rate_other": 0.0016064820020605885,
+      "total_contribution": -0.007095619449913217
+    }
+  ],
+  "simpson": {
+    "grain": "route_type",
+    "reversal": true,
+    "total_change": 0.113499768139115,
+    "groups": [
+      {
+        "group": "rural",
+        "rate_base": 3.8492952544388235,
+        "rate_comparison": 3.8153470674357406,
+        "change": -0.033948187003082886,
+        "share_base": 0.14971926531801558,
+        "share_comparison": 0.1775639032736812
+      },
+      {
+        "group": "same_day",
+        "rate_base": 5.002433053469305,
+        "rate_comparison": 4.928169831706419,
+        "change": -0.07426322176288647,
+        "share_base": 0.050179518017568994,
+        "share_comparison": 0.0741823172198445
+      },
+      {
+        "group": "suburban",
+        "rate_base": 2.3321865305853504,
+        "rate_comparison": 2.309936836886827,
+        "change": -0.022249693698523476,
+        "share_base": 0.34969089398026276,
+        "share_comparison": 0.3429014264771959
+      },
+      {
+        "group": "urban",
+        "rate_base": 1.5781039915152177,
+        "rate_comparison": 1.5592365739338365,
+        "change": -0.01886741758138122,
+        "share_base": 0.4504103226841527,
+        "share_comparison": 0.4053523530292784
+      }
+    ],
+    "mix_effect": 0.13945085788949554,
+    "rate_effect": -0.025951089750380754,
+    "explanation": "every route_type improved (within-group rate effect -0.0260) but volume moved toward costlier groups (mix effect +0.1395), so the total moved +0.1135"
+  },
+  "simpson_other_grain": {
+    "grain": "site_id",
+    "reversal": false,
+    "total_change": 0.113499768139115,
+    "groups": [
+      {
+        "group": "S01",
+        "rate_base": 2.205493097094497,
+        "rate_comparison": 2.2666409066421425,
+        "change": 0.061147809547645426,
+        "share_base": 0.08228867629719241,
+        "share_comparison": 0.08189706035863897
+      },
+      {
+        "group": "S02",
+        "rate_base": 2.2208488232003094,
+        "rate_comparison": 2.2881152078209284,
+        "change": 0.06726638462061896,
+        "share_base": 0.1181896255278337,
+        "share_comparison": 0.11875462368324309
+      },
+      {
+        "group": "S03",
+        "rate_base": 2.5571380768354,
+        "rate_comparison": 2.8454606320201834,
+        "change": 0.28832255518478345,
+        "share_base": 0.0817781691698523,
+        "share_comparison": 0.08254012108944189
+      },
+      {
+        "group": "S04",
+        "rate_base": 2.340132962756649,
+        "rate_comparison": 2.447863082529531,
+        "change": 0.10773011977288194,
+        "share_base": 0.10768692199297736,
+        "share_comparison": 0.10742830170696173
+      },
+      {
+        "group": "S05",
+        "rate_base": 2.231031256090227,
+        "rate_comparison": 2.3146575843833825,
+        "change": 0.08362632829315553,
+        "share_base": 0.11303205843197928,
+        "share_comparison": 0.11220147458619453
+      },
+      {
+        "group": "S06",
+        "rate_base": 2.4483466120849418,
+        "rate_comparison": 2.4987335073983914,
+        "change": 0.05038689531344964,
+        "share_base": 0.0853971367952657,
+        "share_comparison": 0.0858062001606659
+      },
+      {
+        "group": "S07",
+        "rate_base": 2.4561503512625973,
+        "rate_comparison": 2.515735873246887,
+        "change": 0.05958552198428979,
+        "share_base": 0.0875211531621655,
+        "share_comparison": 0.08842070865462731
+      },
+      {
+        "group": "S08",
+        "rate_base": 2.4505993166055298,
+        "rate_comparison": 2.7437048439717047,
+        "change": 0.2931055273661749,
+        "share_base": 0.08542397454719404,
+        "share_comparison": 0.08468375141263451
+      },
+      {
+        "group": "S09",
+        "rate_base": 2.621076716746707,
+        "rate_comparison": 2.6965169507264313,
+        "change": 0.07544023397972444,
+        "share_base": 0.07029249610557677,
+        "share_comparison": 0.07015347224428478
+      },
+      {
+        "group": "S10",
+        "rate_base": 2.1856134491855537,
+        "rate_comparison": 2.28033678453604,
+        "change": 0.09472333535048616,
+        "share_base": 0.0911348122212634,
+        "share_comparison": 0.09024209945854683
+      },
+      {
+        "group": "S11",
+        "rate_base": 2.3246591563737615,
+        "rate_comparison": 2.415808678381453,
+        "change": 0.09114952200769144,
+        "share_base": 0.07725497574869955,
+        "share_comparison": 0.07787218664476044
+      }
+    ],
+    "mix_effect": 0.0003749335785058862,
+    "rate_effect": 0.11312483456060937,
+    "explanation": "no reversal at this grain"
+  },
+  "reclass": {
+    "episodes": [
+      {
+        "site_id": "S05",
+        "from_bucket": "fleet",
+        "to_bucket": "other",
+        "dates": [
+          "2026-10-21",
+          "2026-10-22",
+          "2026-10-23",
+          "2026-10-24",
+          "2026-10-25",
+          "2026-10-26",
+          "2026-10-27"
+        ],
+        "amount_usd": 15637.609331373986,
+        "net_usd": 2310.7285645995607,
+        "gross_usd": 31275.21866274797,
+        "net_ratio": 0.07388369013553463,
+        "zero_sum": true
+      }
+    ],
+    "n_flagged_site_days": 7
+  },
+  "anomalies": {
+    "alerts": [
+      {
+        "site_id": "S03",
+        "business_date": "2026-10-11",
+        "value": 2.935167583292659,
+        "baseline": 2.654845178045562,
+        "z": 6.484618254965608
+      },
+      {
+        "site_id": "S03",
+        "business_date": "2026-10-12",
+        "value": 2.7819530323372583,
+        "baseline": 2.545787455453262,
+        "z": 5.726177574330494
+      },
+      {
+        "site_id": "S03",
+        "business_date": "2026-10-13",
+        "value": 2.839316844825313,
+        "baseline": 2.544619695631393,
+        "z": 6.923355562533409
+      },
+      {
+        "site_id": "S03",
+        "business_date": "2026-10-14",
+        "value": 2.8594215325582013,
+        "baseline": 2.6007955348161875,
+        "z": 5.8307109390673775
+      },
+      {
+        "site_id": "S04",
+        "business_date": "2026-11-02",
+        "value": 3.2731235958623737,
+        "baseline": 2.3763600430057568,
+        "z": 19.010160848852973
+      },
+      {
+        "site_id": "S10",
+        "business_date": "2026-10-31",
+        "value": 3.1455685167199974,
+        "baseline": 2.316474312300964,
+        "z": 22.85152820827009
+      },
+      {
+        "site_id": "S11",
+        "business_date": "2026-11-04",
+        "value": 3.201672297898878,
+        "baseline": 2.378838075821017,
+        "z": 11.249140858766301
+      }
+    ],
+    "n_alerts_comparison": 7,
+    "observed_rate": {
+      "scored_site_days": 880,
+      "alerts": 9,
+      "rate": 0.010227272727272727,
+      "se": 0.0033916132558245637
+    },
+    "calibration": {
+      "seasonally_adjusted": {
+        "scored_site_days": 1296,
+        "alerts": 1,
+        "rate": 0.0007716049382716049,
+        "se": 0.00077130719373485
+      },
+      "seasonal_naive": {
+        "scored_site_days": 1344,
+        "alerts": 3,
+        "rate": 0.002232142857142857,
+        "se": 0.0012872891631022913
+      },
+      "unadjusted": {
+        "scored_site_days": 1512,
+        "alerts": 2,
+        "rate": 0.0013227513227513227,
+        "se": 0.000934707623304995
+      },
+      "budget": 0.01,
+      "injected_spike_recall": [
+        {
+          "lift": 0.08,
+          "n_spikes": 16,
+          "recall_adjusted": 0.5625,
+          "recall_seasonal_naive": 0.4375,
+          "recall_unadjusted": 0.0625
+        },
+        {
+          "lift": 0.12,
+          "n_spikes": 16,
+          "recall_adjusted": 1.0,
+          "recall_seasonal_naive": 1.0,
+          "recall_unadjusted": 0.5625
+        },
+        {
+          "lift": 0.2,
+          "n_spikes": 16,
+          "recall_adjusted": 1.0,
+          "recall_seasonal_naive": 1.0,
+          "recall_unadjusted": 1.0
+        }
+      ],
+      "within_budget": true,
+      "reclass_false_flags": 0
+    }
+  },
+  "events": [
+    {
+      "event_id": "EV1",
+      "event_name": "new_sort_process",
+      "sites": [
+        "S03",
+        "S08"
+      ],
+      "controls": [
+        "S01",
+        "S02",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S09",
+        "S10",
+        "S11"
+      ],
+      "start_date": "2026-10-11",
+      "design": true,
+      "design_reason": "treated and comparison sites, pre (base) and post (comparison) periods"
+    },
+    {
+      "event_id": "EV2",
+      "event_name": "fuel_contract_reprice",
+      "sites": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11"
+      ],
+      "controls": [],
+      "start_date": "2026-10-11",
+      "design": false,
+      "design_reason": "no comparison group (0 untreated sites)"
+    }
+  ],
+  "did": {
+    "EV1": {
+      "permutation": {
+        "observed": 0.03226553209404923,
+        "n_permutations": 55,
+        "p_value": 0.01818181818181818
+      },
+      "att_metric": -1.5092146373278392e-05,
+      "ci": [
+        -0.0019139866367922666,
+        0.0015453227075441834
+      ],
+      "placebo_covers_zero": true,
+      "window": [
+        "2026-08-16",
+        "2026-09-12"
+      ],
+      "placebo": {
+        "att_metric": -1.5092146373278392e-05,
+        "ci": [
+          -0.0019139866367922666,
+          0.0015453227075441834
+        ]
+      },
+      "estimate": {
+        "estimate": 0.03226553209404923,
+        "ci_low": 0.02967786889432787,
+        "ci_high": 0.03476812683468407,
+        "se": 0.0013457787238164729
+      },
+      "att_pct_on_treated": 0.07418278586961433
+    }
+  },
+  "regression_check": {
+    "pooled_no_fe": {
+      "coef_log": 0.03735662117923134,
+      "se": 0.00907119605499425,
+      "pct": 0.038063150140980016,
+      "ci_pct": [
+        0.019770297713100623,
+        0.05668414357345485
+      ]
+    },
+    "segment_fe": {
+      "coef_log": -0.01266511185674768,
+      "se": 0.008478927450271616,
+      "pct": -0.012585246849545685,
+      "ci_pct": [
+        -0.0288588972303923,
+        0.003961105094403091
+      ]
+    },
+    "n_rows": 2461,
+    "n_clusters": 11,
+    "agrees_with_decomposition": true
+  },
+  "bootstrap": {
+    "total_change": {
+      "estimate": 0.113499768139115,
+      "ci_low": 0.10436103660516963,
+      "ci_high": 0.12401096922978357,
+      "se": 0.005201460411464901
+    },
+    "shapley_site_mix": {
+      "estimate": 0.0003747317816701419,
+      "ci_low": -0.00018661981255905602,
+      "ci_high": 0.0009323732794129663,
+      "se": 0.0002974106222400431
+    },
+    "shapley_route_mix": {
+      "estimate": 0.139444558580413,
+      "ci_low": 0.13536035700320415,
+      "ci_high": 0.14309891830409732,
+      "se": 0.0020864815002933548
+    },
+    "shapley_rate_labor": {
+      "estimate": -0.0437772364865157,
+      "ci_low": -0.05157957015042391,
+      "ci_high": -0.03407732874084998,
+      "se": 0.004674072307878048
+    },
+    "shapley_rate_fuel": {
+      "estimate": 0.01950738321984231,
+      "ci_low": 0.01864170520613437,
+      "ci_high": 0.020314740208882336,
+      "se": 0.0004119179352050273
+    },
+    "shapley_rate_fleet": {
+      "estimate": -0.006615941601426253,
+      "ci_low": -0.009668726819110563,
+      "ci_high": -0.004176400378905589,
+      "se": 0.0014413120086722174
+    },
+    "shapley_rate_other": {
+      "estimate": 0.004566272645131497,
+      "ci_low": 0.0019442535299354282,
+      "ci_high": 0.007788909334786926,
+      "se": 0.001494144910653253
+    },
+    "shapley_zero_volume": {
+      "estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "se": 0.0
+    },
+    "mix": {
+      "estimate": 0.13981929036208313,
+      "ci_low": 0.13597886717382182,
+      "ci_high": 0.14347602845705085,
+      "se": 0.002015714343490183
+    },
+    "rate": {
+      "estimate": -0.026319522222968145,
+      "ci_low": -0.033659784537021044,
+      "ci_high": -0.016824997216013857,
+      "se": 0.004640351246394445
+    },
+    "rate_constant_mix": {
+      "estimate": -0.02553708678762856,
+      "ci_low": -0.03283807746374362,
+      "ci_high": -0.01622530149675967,
+      "se": 0.004540522386873488
+    },
+    "ctrl_rate_labor": {
+      "estimate": -0.06112797613138418,
+      "ci_low": -0.0691455675997065,
+      "ci_high": -0.05159208700581338,
+      "se": 0.00461259565603875
+    },
+    "ctrl_rate_fuel": {
+      "estimate": 0.01593522249255065,
+      "ci_low": 0.015062564715430478,
+      "ci_high": 0.016782262126300903,
+      "se": 0.00043156953180782805
+    },
+    "ctrl_rate_fleet": {
+      "estimate": -0.006680151015645065,
+      "ci_low": -0.009832163005811924,
+      "ci_high": -0.004105527550214086,
+      "se": 0.0014865339875483386
+    },
+    "ctrl_rate_other": {
+      "estimate": 0.004536531107454907,
+      "ci_low": 0.0019519027393304935,
+      "ci_high": 0.007626336133479673,
+      "se": 0.0014798592537635152
+    },
+    "route_change_rural": {
+      "estimate": -0.033948187003082886,
+      "ci_low": -0.049180119110799704,
+      "ci_high": -0.016375966594457024,
+      "se": 0.008833677050515167
+    },
+    "route_change_same_day": {
+      "estimate": -0.07426322176288647,
+      "ci_low": -0.09444911739014279,
+      "ci_high": -0.053262538458806824,
+      "se": 0.01026445650937727
+    },
+    "route_change_suburban": {
+      "estimate": -0.022249693698523476,
+      "ci_low": -0.03218466312933286,
+      "ci_high": -0.010862376395613545,
+      "se": 0.005433693842170761
+    },
+    "route_change_urban": {
+      "estimate": -0.01886741758138122,
+      "ci_low": -0.02545548536161159,
+      "ci_high": -0.011422871347222916,
+      "se": 0.0036728500683204587
+    },
+    "did_EV1": {
+      "estimate": 0.03226553209404923,
+      "ci_low": 0.02967786889432787,
+      "ci_high": 0.03476812683468407,
+      "se": 0.0013457787238164729
+    }
+  },
+  "n_boot": 300,
+  "naive_change": 0.10811122353377112,
+  "volume_test": {
+    "verdict": "inconclusive",
+    "spread": 0.007773379419676431,
+    "reason": "site volume growth barely varies (sd 0.8% < 2%); a scale effect cannot be separated from the common change"
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "hypothesis": "Mix shifted toward costlier route types / sites",
+      "prediction": "site + route mix contribution > 0",
+      "falsification": "mix CI below materiality would refute it",
+      "estimate": 0.13981929036208313,
+      "ci": [
+        0.13597886717382182,
+        0.14347602845705085
+      ],
+      "verdict": "supported",
+      "label": "accounting contribution (not causal)",
+      "rank": 1
+    },
+    {
+      "id": "H6",
+      "hypothesis": "Labor productivity improved at sites without a site-level event",
+      "prediction": "labor rate contribution at untreated sites < 0",
+      "falsification": "CI at or above zero refutes it",
+      "estimate": -0.06112797613138418,
+      "ci": [
+        -0.0691455675997065,
+        -0.05159208700581338
+      ],
+      "verdict": "supported",
+      "label": "accounting contribution (not causal) - no design (no event explains it)",
+      "rank": 2
+    },
+    {
+      "id": "H4_EV1",
+      "hypothesis": "Event new_sort_process raised cost at its sites (S03, S08)",
+      "prediction": "DiD ATT > 0; placebo on earlier weeks ~ 0; permutation p <= alpha",
+      "falsification": "ATT CI below materiality, or a non-zero placebo, refutes the causal reading",
+      "estimate": 0.03226553209404923,
+      "ci": [
+        0.02967786889432787,
+        0.03476812683468407
+      ],
+      "verdict": "supported",
+      "label": "causal estimate (DiD; assumes parallel trends)",
+      "evidence": "placebo -0.0000; permutation p = 0.018",
+      "rank": 3
+    },
+    {
+      "id": "H5_EV2",
+      "hypothesis": "Event fuel_contract_reprice moved the fuel rate",
+      "prediction": "fuel rate contribution > 0",
+      "falsification": "fuel rate CI below materiality refutes it",
+      "estimate": 0.01950738321984231,
+      "ci": [
+        0.01864170520613437,
+        0.020314740208882336
+      ],
+      "verdict": "supported",
+      "label": "accounting contribution (not causal) - no comparison group (0 untreated sites)",
+      "rank": 4
+    },
+    {
+      "id": "H9",
+      "hypothesis": "Volume growth changed unit cost (scale effect)",
+      "prediction": "sites with more volume growth show different like-for-like rate change",
+      "falsification": "needs spread in site growth; a slope CI excluding zero would support it",
+      "estimate": NaN,
+      "ci": [
+        NaN,
+        NaN
+      ],
+      "verdict": "inconclusive",
+      "label": "accounting contribution (not causal)",
+      "evidence": "site volume growth barely varies (sd 0.8% < 2%); a scale effect cannot be separated from the common change",
+      "rank": 5
+    },
+    {
+      "id": "H8",
+      "hypothesis": "The rise is a data artefact (duplicates, late data, time zone, missing site)",
+      "prediction": "after cleaning, the change would be ~0",
+      "falsification": "cleaned change CI above materiality refutes it",
+      "estimate": 0.113499768139115,
+      "ci": [
+        0.10436103660516963,
+        0.12401096922978357
+      ],
+      "verdict": "refuted",
+      "label": "data quality",
+      "evidence": "naive pipeline change +0.1081 vs cleaned +0.1135 (artefact bias -0.0054 $/pkg)",
+      "rank": 6
+    },
+    {
+      "id": "H2",
+      "hypothesis": "Like-for-like rates rose (rates, not mix, drove the increase)",
+      "prediction": "rate at constant (base) mix > 0; fixed-effects period coefficient > 0",
+      "falsification": "if rates did not rise, rate-at-constant-mix CI is at or below zero",
+      "estimate": -0.02553708678762856,
+      "ci": [
+        -0.03283807746374362,
+        -0.01622530149675967
+      ],
+      "verdict": "refuted",
+      "label": "accounting contribution (not causal)",
+      "evidence": "segment-FE regression: -1.26% [-2.89%, +0.40%]",
+      "rank": 7
+    },
+    {
+      "id": "H3",
+      "hypothesis": "Mix alone explains the change",
+      "prediction": "if it were only mix, rate at constant mix would be flat (|CI| within +/-0.010 $/pkg)",
+      "falsification": "rate-at-constant-mix CI entirely outside the flat band refutes it",
+      "estimate": -0.02553708678762856,
+      "ci": [
+        -0.03283807746374362,
+        -0.01622530149675967
+      ],
+      "verdict": "refuted",
+      "label": "accounting contribution (not causal)",
+      "rank": 8
+    },
+    {
+      "id": "H7",
+      "hypothesis": "Fleet cost really fell",
+      "prediction": "fleet contribution < 0 and not offset by another bucket",
+      "falsification": "a zero-sum fleet -> other movement on the same site-days refutes it",
+      "estimate": -0.006615941601426253,
+      "ci": [
+        -0.009668726819110563,
+        -0.004176400378905589
+      ],
+      "verdict": "refuted",
+      "label": "accounting contribution (not causal)",
+      "evidence": "reclass episodes: 1; fleet booked elsewhere = 0.0044 $/pkg; fleet contribution without it = -0.0022",
+      "rank": 9
+    }
+  ],
+  "verification_plan": [
+    {
+      "priority": 0,
+      "hypothesis": "H4_EV1",
+      "action": "Switchback test of new_sort_process: alternate the old and new process by week at S03, S08 for 4 weeks, comparison sites unchanged",
+      "why_first": "the only driver with a causal design; reversible and controllable",
+      "expected_effect_usd_per_package": 0.03226553209404923,
+      "success_metric": "labor cost per package at constant route mix",
+      "stop_rule": "keep the new process only if its cost CI excludes the old cost",
+      "order": 1
+    },
+    {
+      "priority": 1,
+      "hypothesis": "H6",
+      "action": "Find what improved labor productivity at untreated sites before crediting it; if a practice is identified, roll it out in a staggered order so it has a comparison group",
+      "why_first": "large saving with no design: currently unexplained",
+      "expected_effect_usd_per_package": -0.06112797613138418,
+      "success_metric": "packages per labor hour by site and week",
+      "stop_rule": "stagger at least 3 waves so a DiD is possible",
+      "order": 2
+    },
+    {
+      "priority": 2,
+      "hypothesis": "H1",
+      "action": "Treat the mix shift as demand, not inefficiency: re-forecast cost per package at the new route mix and review pricing / surcharges for costlier route types",
+      "why_first": "largest contribution, but not a cost-efficiency problem",
+      "expected_effect_usd_per_package": 0.13981929036208313,
+      "success_metric": "forecast error of cost per package at the new mix",
+      "stop_rule": "n/a (planning change, not an intervention test)",
+      "order": 3
+    },
+    {
+      "priority": 3,
+      "hypothesis": "H5_EV2",
+      "action": "Confirm the fuel repricing against contract invoices (price x volume); no comparison group exists, so only an invoice audit can verify it",
+      "why_first": "accounting contribution with no design",
+      "expected_effect_usd_per_package": 0.01950738321984231,
+      "success_metric": "invoice fuel price change vs fuel rate change",
+      "stop_rule": "flag if the two differ by more than materiality",
+      "order": 4
+    }
+  ],
+  "metric_versions": {
+    "2.0.0": {
+      "status": "active",
+      "definition_hash": "bc3e9bc5b72f",
+      "total_change": 0.113499768139115,
+      "site_mix": 0.0003747317816701419,
+      "route_mix": 0.139444558580413,
+      "rate_labor": -0.0437772364865157,
+      "rate_fuel": 0.01950738321984231,
+      "rate_fleet": -0.006615941601426253,
+      "rate_other": 0.004566272645131497,
+      "zero_volume": 0.0
+    },
+    "1.0.0": {
+      "status": "deprecated",
+      "definition_hash": "458bc59f8892",
+      "total_change": 0.10027961675949015,
+      "site_mix": 0.0003697974557120842,
+      "route_mix": 0.1307956141718779,
+      "rate_labor": -0.04377723648651577,
+      "rate_fuel": 0.019507383219842172,
+      "rate_fleet": -0.006615941601426237,
+      "zero_volume": 0.0
+    }
+  },
+  "snapshot_sensitivity": {
+    "snapshot": {
+      "snapshot_ts": "2026-11-08T14:00:00+00:00",
+      "snapshot_id": "2e264fbf8e55",
+      "rows_visible": 10946,
+      "rows_raw": 10968
+    },
+    "late_rows_excluded": 22,
+    "excluded_sites": [
+      "S12"
+    ],
+    "missing_segment_days": 0,
+    "total_change": 0.11117574628416005,
+    "mix": 0.13791560541728226,
+    "rate": -0.026739859133121338
+  },
+  "alert": {
+    "alert_id": "b9282c1c561e-cost_per_package",
+    "severity": "high",
+    "metric": "cost_per_package",
+    "metric_version": "2.0.0",
+    "snapshot_id": "c87216969e63",
+    "period": {
+      "base": [
+        "2026-09-13",
+        "2026-10-10"
+      ],
+      "comparison": [
+        "2026-10-11",
+        "2026-11-07"
+      ]
+    },
+    "value_base": 2.3536720578815857,
+    "value_comparison": 2.4671718260207025,
+    "change": 0.11349976813911677,
+    "change_pct": 0.04822242238847485,
+    "change_ci": [
+      0.10436103660516963,
+      0.12401096922978357
+    ],
+    "top_contributors": [
+      {
+        "factor": "route_mix",
+        "usd_per_package": 0.139444558580413
+      },
+      {
+        "factor": "rate_labor",
+        "usd_per_package": -0.0437772364865157
+      },
+      {
+        "factor": "rate_fuel",
+        "usd_per_package": 0.01950738321984231
+      }
+    ],
+    "top_segments": [
+      {
+        "site_id": "S03",
+        "route_type": "same_day",
+        "total_contribution": 0.007819338686471666
+      },
+      {
+        "site_id": "S08",
+        "route_type": "same_day",
+        "total_contribution": 0.007507970183799478
+      },
+      {
+        "site_id": "S03",
+        "route_type": "rural",
+        "total_contribution": 0.007401963040416319
+      },
+      {
+        "site_id": "S08",
+        "route_type": "rural",
+        "total_contribution": 0.006884052083047259
+      },
+      {
+        "site_id": "S08",
+        "route_type": "urban",
+        "total_contribution": 0.006285697066610488
+      }
+    ],
+    "leading_explanation": "Mix shifted toward costlier route types / sites",
+    "recent_site_day_anomalies": [
+      {
+        "site_id": "S04",
+        "business_date": "2026-11-02",
+        "z": 19.01
+      },
+      {
+        "site_id": "S11",
+        "business_date": "2026-11-04",
+        "z": 11.25
+      }
+    ],
+    "data_quality": {
+      "excluded_sites": [
+        "S12"
+      ],
+      "absent_sites": [],
+      "late_rows_excluded": 0,
+      "duplicates_dropped": 162,
+      "zero_denominator_segment_days": 3
+    },
+    "causal_claims": [
+      "H4_EV1"
+    ],
+    "note": "Contributions are accounting splits unless labelled causal. Verify before acting."
+  },
+  "sql": [
+    "CREATE OR REPLACE VIEW v_cost_per_package_v2_0_0_base AS SELECT site_id, business_date, route_type, period, (labor_cost + fuel_cost + fleet_cost + other_cost) AS num, (packages) AS den, (labor_cost) AS comp_labor, (fuel_cost) AS comp_fuel, (fleet_cost) AS comp_fleet, (other_cost) AS comp_other FROM fact_daily WHERE (included)",
+    "CREATE OR REPLACE VIEW v_cost_per_package_v2_0_0_segment_period AS SELECT period, site_id, route_type, SUM(num) AS num, SUM(den) AS den, SUM(num) / NULLIF(SUM(den), 0) AS value, SUM(comp_labor) AS comp_labor, SUM(comp_fuel) AS comp_fuel, SUM(comp_fleet) AS comp_fleet, SUM(comp_other) AS comp_other FROM v_cost_per_package_v2_0_0_base GROUP BY period, site_id, route_type",
+    "CREATE OR REPLACE VIEW v_cost_per_package_v2_0_0_total_period AS SELECT period, SUM(num) AS num, SUM(den) AS den, SUM(num) / NULLIF(SUM(den), 0) AS value, SUM(comp_labor) AS comp_labor, SUM(comp_fuel) AS comp_fuel, SUM(comp_fleet) AS comp_fleet, SUM(comp_other) AS comp_other FROM v_cost_per_package_v2_0_0_base GROUP BY period",
+    "CREATE OR REPLACE VIEW v_cost_per_package_v2_0_0_daily_site AS SELECT site_id, business_date, period, SUM(num) AS num, SUM(den) AS den, SUM(num) / NULLIF(SUM(den), 0) AS value, SUM(comp_labor) AS comp_labor, SUM(comp_fuel) AS comp_fuel, SUM(comp_fleet) AS comp_fleet, SUM(comp_other) AS comp_other FROM v_cost_per_package_v2_0_0_base GROUP BY site_id, business_date, period"
+  ],
+  "validation": {
+    "checks": [
+      {
+        "quantity": "total change",
+        "estimate": 0.113499768139115,
+        "truth": 0.10591475370944137,
+        "error": 0.007585014429673631,
+        "tolerance": 0.010402920822929802,
+        "passed": true
+      },
+      {
+        "quantity": "mix (site + route)",
+        "estimate": 0.13981929036208313,
+        "truth": 0.13890006477047037,
+        "error": 0.0009192255916127545,
+        "tolerance": 0.01,
+        "passed": true
+      },
+      {
+        "quantity": "rate_labor",
+        "estimate": -0.0437772364865157,
+        "truth": -0.04901847919195985,
+        "error": 0.005241242705444148,
+        "tolerance": 0.01,
+        "passed": true
+      },
+      {
+        "quantity": "rate_fuel",
+        "estimate": 0.01950738321984231,
+        "truth": 0.019240591116260676,
+        "error": 0.00026679210358163466,
+        "tolerance": 0.01,
+        "passed": true
+      },
+      {
+        "quantity": "rate_fleet",
+        "estimate": -0.006615941601426253,
+        "truth": -0.007577284925955522,
+        "error": 0.0009613433245292697,
+        "tolerance": 0.01,
+        "passed": true
+      },
+      {
+        "quantity": "rate_other",
+        "estimate": 0.004566272645131497,
+        "truth": 0.004369861940624808,
+        "error": 0.00019641070450668926,
+        "tolerance": 0.01,
+        "passed": true
+      },
+      {
+        "quantity": "rate at constant mix",
+        "estimate": -0.02553708678762856,
+        "truth": -0.03180067009652543,
+        "error": 0.0062635833088968695,
+        "tolerance": 0.01,
+        "passed": true
+      },
+      {
+        "quantity": "policy ATT on metric (DiD)",
+        "estimate": 0.03226553209404923,
+        "truth": 0.032855555499554434,
+        "error": -0.0005900234055052009,
+        "tolerance": 0.01,
+        "passed": true
+      }
+    ],
+    "events": {
+      "reclass_site_found": true,
+      "reclass_date_recall": 1.0,
+      "reclass_amount_rel_error": -0.015329361386738257,
+      "reclass_zero_sum": true,
+      "other_sites_flagged": [],
+      "simpson_reversal_detected": true,
+      "excluded_sites_match_outage": true,
+      "spike_recall": 1.0
+    },
+    "drivers": [
+      {
+        "driver": "mix_shift",
+        "planted_contribution": 0.13848366433279924,
+        "estimate": 0.13981929036208313,
+        "estimated_by": "site + route mix",
+        "error": 0.0013356260292838873
+      },
+      {
+        "driver": "fuel_reprice",
+        "planted_contribution": 0.01923529442976747,
+        "estimate": 0.01950738321984231,
+        "estimated_by": "fuel rate",
+        "error": 0.0002720887900748391
+      },
+      {
+        "driver": "site_policy",
+        "planted_contribution": 0.031974494252412715,
+        "estimate": 0.03226553209404923,
+        "estimated_by": "DiD ATT",
+        "error": 0.00029103784163651836
+      },
+      {
+        "driver": "labor_efficiency + labor_spikes",
+        "planted_contribution": -0.08099231112045757,
+        "estimate": -0.07604276858056494,
+        "estimated_by": "labor rate - DiD ATT",
+        "error": 0.004949542539892632
+      },
+      {
+        "driver": "reclass + baseline drift",
+        "planted_contribution": -0.0027863881850813677,
+        "estimate": -0.0020496689562947553,
+        "estimated_by": "fleet + other + zero-volume",
+        "error": 0.0007367192287866123
+      }
+    ],
+    "passed": true
+  }
+}

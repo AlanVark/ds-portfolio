@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+.ruff_cache/
+projects/*/artifacts/runs/
+projects/*/data/*
+!projects/*/data/README.md
+.env
+*.pem
+
+**/.versions/
+**/.metadata/
+projects/*/data/raw/
+tmp/

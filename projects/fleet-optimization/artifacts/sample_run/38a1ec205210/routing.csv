@@ -1,0 +1,6 @@
+instance,customers,i1_vehicles,i1_distance,ls_vehicles,ls_distance,vehicles,distance_double,distance_trunc1,feasible_double,feasible_trunc1,runtime_s,ref_vehicles,ref_distance,ref_convention,ref_kind,ref_source,gap_pct,vehicle_diff,comparable,validator,gap_vs_optimal_trunc1_pct
+solomon25_C101,25,3,211.58,3,191.81,3,191.81,191.3,True,True,1.84,3,191.3,trunc1,optimal,Solomon optimal table (KDMSS),0.0,0,True,True,
+solomon25_R101,25,8,667.07,8,618.33,8,618.33,617.1,True,True,2.69,8,617.1,trunc1,optimal,Solomon optimal table (KDMSS),0.0,0,True,True,
+solomon25_RC101,25,4,482.3,4,462.16,4,462.16,461.1,True,True,3.17,4,461.1,trunc1,optimal,Solomon optimal table (KDMSS),0.0,0,True,True,
+solomon100_C101,100,10,852.95,10,828.94,10,828.94,827.3,True,True,33.26,10,828.94,double,best_known,SINTEF TOP (RT),0.0,0,True,True,0.0
+solomon100_R101,100,20,1825.93,20,1669.27,19,1657.98,1652.8,True,True,64.07,19,1650.8,double,best_known,SINTEF TOP (H),0.43,0,True,True,0.92

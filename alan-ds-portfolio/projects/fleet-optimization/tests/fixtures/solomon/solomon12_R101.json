@@ -1,0 +1,125 @@
+{
+ "vehicle": {
+  "number": 10,
+  "capacity": 200
+ },
+ "customers": [
+  {
+   "id": 0,
+   "x": 35,
+   "y": 35,
+   "demand": 0,
+   "ready_time": 0,
+   "due_time": 230,
+   "service_time": 0
+  },
+  {
+   "id": 1,
+   "x": 41,
+   "y": 49,
+   "demand": 10,
+   "ready_time": 161,
+   "due_time": 171,
+   "service_time": 10
+  },
+  {
+   "id": 2,
+   "x": 35,
+   "y": 17,
+   "demand": 7,
+   "ready_time": 50,
+   "due_time": 60,
+   "service_time": 10
+  },
+  {
+   "id": 3,
+   "x": 55,
+   "y": 45,
+   "demand": 13,
+   "ready_time": 116,
+   "due_time": 126,
+   "service_time": 10
+  },
+  {
+   "id": 4,
+   "x": 55,
+   "y": 20,
+   "demand": 19,
+   "ready_time": 149,
+   "due_time": 159,
+   "service_time": 10
+  },
+  {
+   "id": 5,
+   "x": 15,
+   "y": 30,
+   "demand": 26,
+   "ready_time": 34,
+   "due_time": 44,
+   "service_time": 10
+  },
+  {
+   "id": 6,
+   "x": 25,
+   "y": 30,
+   "demand": 3,
+   "ready_time": 99,
+   "due_time": 109,
+   "service_time": 10
+  },
+  {
+   "id": 7,
+   "x": 20,
+   "y": 50,
+   "demand": 5,
+   "ready_time": 81,
+   "due_time": 91,
+   "service_time": 10
+  },
+  {
+   "id": 8,
+   "x": 10,
+   "y": 43,
+   "demand": 9,
+   "ready_time": 95,
+   "due_time": 105,
+   "service_time": 10
+  },
+  {
+   "id": 9,
+   "x": 55,
+   "y": 60,
+   "demand": 16,
+   "ready_time": 97,
+   "due_time": 107,
+   "service_time": 10
+  },
+  {
+   "id": 10,
+   "x": 30,
+   "y": 60,
+   "demand": 16,
+   "ready_time": 124,
+   "due_time": 134,
+   "service_time": 10
+  },
+  {
+   "id": 11,
+   "x": 20,
+   "y": 65,
+   "demand": 12,
+   "ready_time": 67,
+   "due_time": 77,
+   "service_time": 10
+  },
+  {
+   "id": 12,
+   "x": 50,
+   "y": 35,
+   "demand": 19,
+   "ready_time": 63,
+   "due_time": 73,
+   "service_time": 10
+  }
+ ]
+}

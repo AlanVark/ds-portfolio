@@ -1,0 +1,27 @@
+# Cluster-randomized design: stores are randomized, orders are analysed. Valid plan: CR1 SEs + design effect,
+# three interim looks with O'Brien-Fleming alpha spending.
+experiment:
+  name: "Pick-path change, store-level rollout (illustrative)"
+  hypothesis: "The new pick path lowers minutes per order."
+  randomization_unit: store
+  analysis_unit: order
+  arms: [control, new_path]
+  control_arm: control
+  allocation: [0.5, 0.5]
+  estimand: ate_absolute
+  primary_metric: {name: minutes_per_order, type: continuous, baseline_mean: 12.0, baseline_sd: 4.0,
+                   direction: decrease}
+  guardrails:
+    - {name: order_defect, type: binary, baseline_rate: 0.01, direction: decrease, guardrail_tolerance: 0.002}
+  planned_analysis: ols_cr1
+  stopping_rule: {type: group_sequential, looks: 3, spending: obf}
+  eligibility: "Stores open the whole test window; orders placed in eligible stores."
+  alpha: 0.05
+  power: 0.8
+  mde: 0.4
+  daily_eligible_units: 6000
+  min_runtime_days: 14
+  max_runtime_days: 42
+  expected_cluster_size: 150
+  icc: 0.02
+  expected_n_clusters: 80

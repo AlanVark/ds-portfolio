@@ -1,0 +1,16 @@
+# REFUSED by design: daily peeking at a fixed-horizon test, and a paired test on independent samples.
+experiment:
+  name: "Checkout copy test with daily peeking (invalid)"
+  hypothesis: "New copy raises checkout completion."
+  randomization_unit: user
+  analysis_unit: user
+  arms: [control, new_copy]
+  control_arm: control
+  allocation: [0.5, 0.5]
+  primary_metric: {name: completed, type: binary, baseline_rate: 0.3}
+  planned_analysis: mcnemar
+  paired_design: false
+  stopping_rule: {type: continuous_monitoring, looks: 14}
+  eligibility: "Users reaching checkout."
+  mde: 0.02
+  daily_eligible_units: 2000

@@ -1,0 +1,59 @@
+{
+  "slug": "churn-decision-engine",
+  "number": "06",
+  "title": "Churn decision engine: risk is not response",
+  "decision": "Which customers should get a retention offer under a fixed monthly budget, given that likely-to-churn and likely-to-respond are different questions?",
+  "headline": "On held-out months a calibrated random forest ranks 90-day churners at ROC-AUC 0.784 vs 0.728 for the recency rule, but in a randomized email test targeting the highest-risk 20% gave 51 extra visits per 1,000 contacts versus 84 for random and 95 for an X-learner uplift ranking.",
+  "data": [
+    "UCI Online Retail II, 1,067,371 transactions 2009-2011 (real, CC BY 4.0)",
+    "Hillstrom MineThatData randomized email experiment, 64,000 customers (real; uplift only, never churn labels)",
+    "Seeded synthetic retail transactions and Hillstrom-style experiment with known effects (synthetic; tests and demo)"
+  ],
+  "methods": [
+    "Counted 12-rule cleaning log incl. sheet-overlap dedupe",
+    "As-of snapshots with label maturity and purged temporal split",
+    "Logistic regression (IRLS, L2)",
+    "Random forest and histogram GBM in numpy",
+    "Platt and isotonic (PAV) calibration",
+    "Customer-cluster bootstrap CIs",
+    "Linear and permutation-sampling SHAP",
+    "T-learner and X-learner uplift, Qini curves",
+    "Two-proportion power / MDE, SRM check",
+    "PSI drift monitoring, json+npz model registry, approval-gated offers"
+  ],
+  "metrics": [
+    {
+      "label": "Test ROC-AUC, champion vs recency rule",
+      "value": "0.784 vs 0.728",
+      "note": "Jun-Sep 2011 snapshots, 17,285 rows; difference +0.057 [0.048, 0.065], customer-cluster bootstrap"
+    },
+    {
+      "label": "Top-10% precision",
+      "value": "87.6% vs 79.5%",
+      "note": "share of flagged customers who did not order in 90 days; base rate 58.0%"
+    },
+    {
+      "label": "Calibration error (ECE)",
+      "value": "0.101 -> 0.058",
+      "note": "class-weighted random forest before/after Platt scaling, test snapshots"
+    },
+    {
+      "label": "Incremental visits per 1,000 emails",
+      "value": "51 risk / 84 random / 95 uplift",
+      "note": "Hillstrom randomized holdout, 20% budget; uplift minus risk +42 [16, 71]"
+    },
+    {
+      "label": "Holdout test size for 10% relative churn reduction",
+      "value": "8,096 customers",
+      "note": "selected-group churn 37.1%, 80/20 offer/holdout; one 500-customer wave has 11% power"
+    }
+  ],
+  "tests": {
+    "passed": 83,
+    "failed": 0,
+    "skipped": 5
+  },
+  "report": "artifacts/sample_run/bbf7069213f7/report.html",
+  "cli_demo": "churn-engine run --data data/raw/online_retail_II.csv.gz --hillstrom data/raw/hillstrom.csv --out artifacts/sample_run",
+  "status": "built"
+}

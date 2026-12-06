@@ -1,0 +1,47 @@
+# Versioned metric definitions (dbt-semantic-layer style). The pipeline compiles these into duckdb views.
+# Expressions may only reference whitelisted columns and arithmetic; anything else is rejected at load time.
+# Changing a definition means adding a new version, never editing an old one: results.json records the
+# version and a hash of the definition that produced every number.
+semantic_version: 1
+metrics:
+  - name: cost_per_package
+    version: "2.0.0"
+    status: active
+    label: Cost per package (all buckets)
+    description: Total operating cost divided by packages delivered; a ratio of sums, never a mean of ratios.
+    type: ratio
+    numerator: labor_cost + fuel_cost + fleet_cost + other_cost
+    denominator: packages
+    components: {labor: labor_cost, fuel: fuel_cost, fleet: fleet_cost, other: other_cost}
+    grain: [site_id, business_date, route_type]
+    filters: [included]
+    owner: ops-analytics
+    changelog: "2.0.0 adds other_cost so cost reclassified between buckets cannot change the total."
+
+  - name: cost_per_package
+    version: "1.0.0"
+    status: deprecated
+    label: Cost per package (labor, fuel, fleet)
+    description: Original definition without the 'other' bucket. Kept for reproducing old reports.
+    type: ratio
+    numerator: labor_cost + fuel_cost + fleet_cost
+    denominator: packages
+    components: {labor: labor_cost, fuel: fuel_cost, fleet: fleet_cost}
+    grain: [site_id, business_date, route_type]
+    filters: [included]
+    owner: ops-analytics
+    changelog: "1.0.0 initial definition."
+
+  - name: packages_per_labor_hour
+    version: "1.0.0"
+    status: active
+    label: Packages per labor hour
+    description: Labor productivity; a ratio of sums across segments.
+    type: ratio
+    numerator: packages
+    denominator: labor_hours
+    components: {}
+    grain: [site_id, business_date, route_type]
+    filters: [included]
+    owner: ops-analytics
+    changelog: "1.0.0 initial definition."

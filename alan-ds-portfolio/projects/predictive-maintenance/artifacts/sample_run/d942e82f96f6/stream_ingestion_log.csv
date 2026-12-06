@@ -1,0 +1,10 @@
+rule,rows,action
+duplicate_event_id,378,dropped
+unit_conversion_C_to_K,3360,converted
+bad_timestamp_or_unit,0,quarantined
+late_beyond_skew,272,quarantined
+out_of_order_within_skew,433,re-sorted by event time
+range_check,178,set missing
+missing_sensor,877,forward-filled from same device
+missing_without_history,5,quarantined
+rows_accepted,35723,of 36378

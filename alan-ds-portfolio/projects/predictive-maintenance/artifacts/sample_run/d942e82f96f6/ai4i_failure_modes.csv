@@ -1,0 +1,7 @@
+mode,test_failures,caught_at_threshold,caught_in_top_k,mean_p
+TWF,10,4,1,0.1409
+HDF,0,0,0,
+PWF,10,10,7,0.565
+OSF,21,21,21,0.8783
+RNF,0,0,0,
+no_mode_flag,2,0,0,0.0172

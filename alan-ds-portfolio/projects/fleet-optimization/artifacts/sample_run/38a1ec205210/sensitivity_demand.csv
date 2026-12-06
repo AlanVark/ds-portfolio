@@ -1,0 +1,3 @@
+demand_multiplier,status,expected_total_cost,fixed_cost,service_level,vehicles,ev_vehicles
+1.0,OPTIMAL,8509.164472208085,3772.0,0.9799343377150977,21,8
+1.2,OPTIMAL,10136.423399363477,4605.0,0.9847902450915058,25,4

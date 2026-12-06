@@ -1,0 +1,14 @@
+pipeline,failure,count
+template,missed_refusal,3
+template,over_abstention,7
+template,retrieval_miss,6
+lexical,over_abstention,5
+lexical,retrieval_miss,2
+vector,over_abstention,5
+vector,retrieval_miss,2
+hybrid,over_abstention,5
+hybrid,retrieval_miss,1
+hybrid_unguarded,missed_refusal,3
+hybrid_unguarded,over_abstention,4
+hybrid_unguarded,stale_citation,25
+hybrid_unguarded,retrieval_miss,1

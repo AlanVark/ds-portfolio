@@ -1,0 +1,6 @@
+rule,rows_before,rows_dropped,description
+out_of_range_week,9372,6,"week missing, non-integer or outside [1, 520]"
+duplicate_station_week,9366,6,repeated station-week key; first record kept
+missing_outcome,9360,6,'cost_per_unit' is null
+nonpositive_eligible_units,9354,6,"eligible units missing, zero or negative"
+impossible_labor_hours,9348,6,"hours < 0, hours/unit > 0.1, or within-station robust |z| of log(hours/unit) > 8.0"

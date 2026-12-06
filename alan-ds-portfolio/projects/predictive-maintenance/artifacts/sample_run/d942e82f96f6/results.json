@@ -1,0 +1,1470 @@
+{
+  "run_id": "d942e82f96f6",
+  "created_at": "2026-12-06T04:44:09+00:00",
+  "package_version": "0.1.0",
+  "data_source": "real",
+  "data_hashes": {
+    "ai4i": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+    "cmapss_train": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8",
+    "cmapss_test": "3cda7109ce17bafb5443f2ac926cfcf88154b941b8c4cf95eb55d1ddd6f52851",
+    "cmapss_RUL": "a19c8ec94931949d0485bdc35118206e9c81c4547b422efb9cf86f4ceddbceca"
+  },
+  "config": {
+    "seed": 2026,
+    "n_boot": 500,
+    "ai4i": {
+      "label": "machine_failure",
+      "forbidden_features": [
+        "twf",
+        "hdf",
+        "pwf",
+        "osf",
+        "rnf"
+      ],
+      "features": [
+        "air_temp_c",
+        "process_temp_c",
+        "temp_diff_c",
+        "rpm",
+        "torque_nm",
+        "tool_wear_min",
+        "power_w",
+        "wear_torque",
+        "type_l",
+        "type_m"
+      ],
+      "ranges": {
+        "air_temp_k": {
+          "lo": 285.0,
+          "hi": 315.0
+        },
+        "process_temp_k": {
+          "lo": 295.0,
+          "hi": 325.0
+        },
+        "rpm": {
+          "lo": 1000.0,
+          "hi": 3000.0
+        },
+        "torque_nm": {
+          "lo": 0.0,
+          "hi": 100.0
+        },
+        "tool_wear_min": {
+          "lo": 0.0,
+          "hi": 300.0
+        }
+      },
+      "train_frac": 0.6,
+      "calib_frac": 0.2,
+      "min_positives_per_split": 10,
+      "logistic_l2": 1.0,
+      "gbm_trees": 300,
+      "gbm_lr": 0.05,
+      "gbm_depth": 3,
+      "gbm_min_leaf": 20,
+      "gbm_l2": 1.0,
+      "gbm_bins": 64,
+      "calibration": "isotonic",
+      "n_calib_bins": 10,
+      "rule_tool_wear_min": 200.0,
+      "rule_power_band_w": [
+        3500.0,
+        9000.0
+      ]
+    },
+    "cmapss": {
+      "rul_cap": 125,
+      "windows": [
+        5,
+        20
+      ],
+      "nzv_freq_ratio": 19.0,
+      "nzv_unique_pct": 10.0,
+      "range_margin": 0.5,
+      "range_mad_k": 8.0,
+      "drop_settings": true,
+      "val_frac": 0.2,
+      "ridge_alpha": 1.0,
+      "gbm_trees": 300,
+      "gbm_lr": 0.05,
+      "gbm_depth": 4,
+      "gbm_min_leaf": 30,
+      "gbm_l2": 1.0,
+      "gbm_bins": 64,
+      "alert_rul": 30,
+      "lead_time": 10,
+      "false_alarm_rul": 80
+    },
+    "survival": {
+      "censor_frac": 1.0,
+      "cox_covariates": [
+        "s4",
+        "s11",
+        "s15"
+      ],
+      "baseline_cycles": 10,
+      "cox_l2": 0.0
+    },
+    "costs": {
+      "missed_failure": 5000.0,
+      "inspection": 250.0,
+      "alert_budget_frac": 0.02
+    },
+    "stream": {
+      "n_devices": 150,
+      "n_steps": 240,
+      "label_window": 0,
+      "label_delay": 5,
+      "alert_horizon": 10,
+      "window": 5,
+      "score_every": 1,
+      "budget_per_step": 3,
+      "p_missing": 0.02,
+      "p_out_of_order": 0.02,
+      "p_duplicate": 0.01,
+      "p_celsius_device": 0.1,
+      "drift_step": 160,
+      "drift_torque_nm": 6.0,
+      "max_clock_skew": 3,
+      "seed": 11
+    },
+    "monitoring": {
+      "psi_warn": 0.1,
+      "psi_alert": 0.25,
+      "ece_alert": 0.05,
+      "false_alarm_rate_max": 0.9,
+      "min_resolved": 200
+    }
+  },
+  "ai4i": {
+    "contract": {
+      "rows": 10000,
+      "failures": 339,
+      "failure_rate": 0.0339
+    },
+    "cleaning_log": [
+      {
+        "table": "ai4i",
+        "rule": "missing_values",
+        "rows": 0,
+        "action": "dropped",
+        "detail": "row lacks a sensor reading, type, id or label"
+      },
+      {
+        "table": "ai4i",
+        "rule": "duplicate_rows",
+        "rows": 0,
+        "action": "dropped",
+        "detail": "exact duplicate rows"
+      },
+      {
+        "table": "ai4i",
+        "rule": "duplicate_udi",
+        "rows": 0,
+        "action": "dropped (kept first)",
+        "detail": "same UDI with conflicting values"
+      },
+      {
+        "table": "ai4i",
+        "rule": "out_of_order_udi",
+        "rows": 0,
+        "action": "re-sorted",
+        "detail": "UDI is the time order of processes"
+      },
+      {
+        "table": "ai4i",
+        "rule": "unit_inferred_celsius:air_temp_k",
+        "rows": 0,
+        "action": "converted C->K",
+        "detail": "values < 100 interpreted as deg C"
+      },
+      {
+        "table": "ai4i",
+        "rule": "unit_inferred_celsius:process_temp_k",
+        "rows": 0,
+        "action": "converted C->K",
+        "detail": "values < 100 interpreted as deg C"
+      },
+      {
+        "table": "ai4i",
+        "rule": "range:air_temp_k",
+        "rows": 0,
+        "action": "dropped",
+        "detail": "outside [285.0, 315.0]"
+      },
+      {
+        "table": "ai4i",
+        "rule": "range:process_temp_k",
+        "rows": 0,
+        "action": "dropped",
+        "detail": "outside [295.0, 325.0]"
+      },
+      {
+        "table": "ai4i",
+        "rule": "range:rpm",
+        "rows": 0,
+        "action": "dropped",
+        "detail": "outside [1000.0, 3000.0]"
+      },
+      {
+        "table": "ai4i",
+        "rule": "range:torque_nm",
+        "rows": 0,
+        "action": "dropped",
+        "detail": "outside [0.0, 100.0]"
+      },
+      {
+        "table": "ai4i",
+        "rule": "range:tool_wear_min",
+        "rows": 0,
+        "action": "dropped",
+        "detail": "outside [0.0, 300.0]"
+      },
+      {
+        "table": "ai4i",
+        "rule": "unit_conversion_K_to_C",
+        "rows": 10000,
+        "action": "derived",
+        "detail": "air/process temperature in deg C = K - 273.15 (differences unchanged)"
+      },
+      {
+        "table": "ai4i",
+        "rule": "label_failure_without_mode",
+        "rows": 9,
+        "action": "kept (label wins)",
+        "detail": "Machine failure = 1 but no TWF/HDF/PWF/OSF/RNF flag"
+      },
+      {
+        "table": "ai4i",
+        "rule": "label_mode_without_failure",
+        "rows": 18,
+        "action": "kept (label wins)",
+        "detail": "a mode flag (documented RNF quirk) is set but Machine failure = 0"
+      },
+      {
+        "table": "ai4i",
+        "rule": "label_rnf_random_failures",
+        "rows": 19,
+        "action": "kept, flagged",
+        "detail": "RNF = documented 0.1% random failures; not predictable from sensors"
+      },
+      {
+        "table": "ai4i",
+        "rule": "label_columns_excluded_from_features",
+        "rows": 5,
+        "action": "excluded",
+        "detail": "TWF/HDF/PWF/OSF/RNF are components of the label (leakage)"
+      },
+      {
+        "table": "ai4i",
+        "rule": "rows_kept",
+        "rows": 10000,
+        "action": "kept",
+        "detail": "of 10000"
+      }
+    ],
+    "split": {
+      "train": {
+        "rows": 6000,
+        "failures": 255,
+        "failure_rate": 0.0425,
+        "udi_range": [
+          1,
+          6000
+        ]
+      },
+      "calib": {
+        "rows": 2000,
+        "failures": 45,
+        "failure_rate": 0.0225,
+        "udi_range": [
+          6001,
+          8000
+        ]
+      },
+      "test": {
+        "rows": 2000,
+        "failures": 39,
+        "failure_rate": 0.0195,
+        "udi_range": [
+          8001,
+          10000
+        ]
+      }
+    },
+    "features": [
+      "air_temp_c",
+      "process_temp_c",
+      "temp_diff_c",
+      "rpm",
+      "torque_nm",
+      "tool_wear_min",
+      "power_w",
+      "wear_torque",
+      "type_l",
+      "type_m"
+    ],
+    "alert_budget_k": 40,
+    "models": {
+      "rule": {
+        "pr_auc": {
+          "estimate": 0.29118007601444407,
+          "ci_low": 0.19441591205600892,
+          "ci_high": 0.4287215613473732,
+          "n_boot": 500
+        },
+        "roc_auc": 0.9648,
+        "precision_at_k": {
+          "estimate": 0.325,
+          "ci_low": 0.175,
+          "ci_high": 0.475,
+          "n_boot": 500
+        },
+        "recall_at_k": 0.3333,
+        "calibration": {
+          "platt": {
+            "brier": 0.01476,
+            "ece": 0.00551
+          },
+          "isotonic": {
+            "brier": 0.01688,
+            "ece": 0.00294
+          }
+        }
+      },
+      "logistic": {
+        "pr_auc": {
+          "estimate": 0.38629789638151774,
+          "ci_low": 0.2410276549049781,
+          "ci_high": 0.537864369716739,
+          "n_boot": 500
+        },
+        "roc_auc": 0.8839,
+        "precision_at_k": {
+          "estimate": 0.375,
+          "ci_low": 0.25,
+          "ci_high": 0.55,
+          "n_boot": 500
+        },
+        "recall_at_k": 0.3846,
+        "calibration": {
+          "platt": {
+            "brier": 0.01597,
+            "ece": 0.0121
+          },
+          "isotonic": {
+            "brier": 0.01603,
+            "ece": 0.01094
+          },
+          "uncalibrated": {
+            "brier": 0.01586,
+            "ece": 0.01192
+          }
+        }
+      },
+      "gbm": {
+        "pr_auc": {
+          "estimate": 0.6455103957214366,
+          "ci_low": 0.48811144882856505,
+          "ci_high": 0.8014470089822842,
+          "n_boot": 500
+        },
+        "roc_auc": 0.9566,
+        "precision_at_k": {
+          "estimate": 0.625,
+          "ci_low": 0.45,
+          "ci_high": 0.8,
+          "n_boot": 500
+        },
+        "recall_at_k": 0.641,
+        "calibration": {
+          "platt": {
+            "brier": 0.019,
+            "ece": 0.018
+          },
+          "isotonic": {
+            "brier": 0.01078,
+            "ece": 0.00735
+          },
+          "uncalibrated": {
+            "brier": 0.0103,
+            "ece": 0.00406
+          }
+        }
+      }
+    },
+    "decision": {
+      "logistic": {
+        "threshold": 0.0759493670886076,
+        "cost": 93500.0,
+        "bayes_threshold": 0.05,
+        "test": {
+          "threshold": 0.0759493670886076,
+          "alerts": 73,
+          "tp": 21,
+          "fp": 52,
+          "fn": 18,
+          "precision": 0.2876712328767123,
+          "recall": 0.5384615384615384
+        },
+        "test_cost": 108250.0,
+        "test_cost_bayes": 108500.0
+      },
+      "gbm": {
+        "threshold": 0.09090909090909091,
+        "cost": 48000.0,
+        "bayes_threshold": 0.05,
+        "test": {
+          "threshold": 0.09090909090909091,
+          "alerts": 107,
+          "tp": 31,
+          "fp": 76,
+          "fn": 8,
+          "precision": 0.2897196261682243,
+          "recall": 0.7948717948717948
+        },
+        "test_cost": 66750.0,
+        "test_cost_bayes": 66750.0
+      },
+      "rule_flags": {
+        "test": {
+          "threshold": 0.5,
+          "alerts": 134,
+          "tp": 36,
+          "fp": 98,
+          "fn": 3,
+          "precision": 0.26865671641791045,
+          "recall": 0.9230769230769231
+        },
+        "test_cost": 48500.0
+      }
+    },
+    "policy_costs_test": {
+      "inspect_none": 195000.0,
+      "rule_flags": 48500.0,
+      "gbm_top_k_budget": 80000.0,
+      "gbm_cost_threshold": 66750.0,
+      "logistic_cost_threshold": 108250.0
+    },
+    "segments": [
+      {
+        "type": "L",
+        "n": 1184,
+        "failures": 32,
+        "failure_rate": 0.027,
+        "mean_p": 0.0246,
+        "pr_auc": 0.6366,
+        "precision_at_k": 0.75,
+        "k": 24,
+        "brier": 0.01395,
+        "recall_at_cost_threshold": 0.7812
+      },
+      {
+        "type": "M",
+        "n": 595,
+        "failures": 7,
+        "failure_rate": 0.0118,
+        "mean_p": 0.0189,
+        "pr_auc": 0.6015,
+        "precision_at_k": 0.5,
+        "k": 12,
+        "brier": 0.00769,
+        "recall_at_cost_threshold": 0.8571
+      },
+      {
+        "type": "H",
+        "n": 221,
+        "failures": 0,
+        "failure_rate": 0.0,
+        "mean_p": 0.0102,
+        "pr_auc": null,
+        "precision_at_k": null,
+        "k": 4,
+        "brier": 0.00211,
+        "recall_at_cost_threshold": null
+      }
+    ],
+    "failure_modes": [
+      {
+        "mode": "TWF",
+        "test_failures": 10,
+        "caught_at_threshold": 4,
+        "caught_in_top_k": 1,
+        "mean_p": 0.1409
+      },
+      {
+        "mode": "HDF",
+        "test_failures": 0,
+        "caught_at_threshold": 0,
+        "caught_in_top_k": 0,
+        "mean_p": null
+      },
+      {
+        "mode": "PWF",
+        "test_failures": 10,
+        "caught_at_threshold": 10,
+        "caught_in_top_k": 7,
+        "mean_p": 0.565
+      },
+      {
+        "mode": "OSF",
+        "test_failures": 21,
+        "caught_at_threshold": 21,
+        "caught_in_top_k": 21,
+        "mean_p": 0.8783
+      },
+      {
+        "mode": "RNF",
+        "test_failures": 0,
+        "caught_at_threshold": 0,
+        "caught_in_top_k": 0,
+        "mean_p": null
+      },
+      {
+        "mode": "no_mode_flag",
+        "test_failures": 2,
+        "caught_at_threshold": 0,
+        "caught_in_top_k": 0,
+        "mean_p": 0.0172
+      }
+    ],
+    "stratified_split_gbm_pr_auc": 0.8245,
+    "logistic_coef": {
+      "air_temp_c": 0.099062,
+      "process_temp_c": -0.153749,
+      "temp_diff_c": -1.026548,
+      "rpm": 0.011469,
+      "torque_nm": 0.556998,
+      "tool_wear_min": 0.00635,
+      "power_w": -0.002706,
+      "wear_torque": 7.5e-05,
+      "type_l": 0.227575,
+      "type_m": 0.041129
+    },
+    "gbm_split_counts": {
+      "air_temp_c": 195,
+      "process_temp_c": 197,
+      "temp_diff_c": 223,
+      "rpm": 273,
+      "torque_nm": 208,
+      "tool_wear_min": 261,
+      "power_w": 241,
+      "wear_torque": 264,
+      "type_l": 59,
+      "type_m": 35
+    },
+    "reliability": {
+      "logistic": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 200,
+          "mean_pred": 0.0,
+          "obs_rate": 0.005,
+          "obs_ci_low": 0.0008831459893662054,
+          "obs_ci_high": 0.02777439986977148
+        },
+        {
+          "bin": 1,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 200,
+          "mean_pred": 0.0,
+          "obs_rate": 0.0,
+          "obs_ci_low": 0.0,
+          "obs_ci_high": 0.018846005918320894
+        },
+        {
+          "bin": 2,
+          "lo": 0.0,
+          "hi": 0.0023923444976076532,
+          "n": 200,
+          "mean_pred": 0.0006818181818181812,
+          "obs_rate": 0.005,
+          "obs_ci_low": 0.0008831459893662054,
+          "obs_ci_high": 0.02777439986977148
+        },
+        {
+          "bin": 3,
+          "lo": 0.0023923444976076532,
+          "hi": 0.0023923444976076532,
+          "n": 200,
+          "mean_pred": 0.0023923444976076537,
+          "obs_rate": 0.005,
+          "obs_ci_low": 0.0008831459893662054,
+          "obs_ci_high": 0.02777439986977148
+        },
+        {
+          "bin": 4,
+          "lo": 0.0023923444976076532,
+          "hi": 0.0023923444976076532,
+          "n": 200,
+          "mean_pred": 0.0023923444976076537,
+          "obs_rate": 0.005,
+          "obs_ci_low": 0.0008831459893662054,
+          "obs_ci_high": 0.02777439986977148
+        },
+        {
+          "bin": 5,
+          "lo": 0.0023923444976076532,
+          "hi": 0.0024390243902438994,
+          "n": 200,
+          "mean_pred": 0.002399813280429453,
+          "obs_rate": 0.005,
+          "obs_ci_low": 0.0008831459893662054,
+          "obs_ci_high": 0.02777439986977148
+        },
+        {
+          "bin": 6,
+          "lo": 0.0024390243902438994,
+          "hi": 0.0024390243902438994,
+          "n": 200,
+          "mean_pred": 0.002439024390243899,
+          "obs_rate": 0.005,
+          "obs_ci_low": 0.0008831459893662054,
+          "obs_ci_high": 0.02777439986977148
+        },
+        {
+          "bin": 7,
+          "lo": 0.0024390243902438994,
+          "hi": 0.009602194787379979,
+          "n": 200,
+          "mean_pred": 0.0054374093735617066,
+          "obs_rate": 0.015,
+          "obs_ci_low": 0.005114145184492387,
+          "obs_ci_high": 0.043166480556278884
+        },
+        {
+          "bin": 8,
+          "lo": 0.009602194787379979,
+          "hi": 0.009602194787379979,
+          "n": 200,
+          "mean_pred": 0.009602194787379977,
+          "obs_rate": 0.03,
+          "obs_ci_low": 0.013820125830748327,
+          "obs_ci_high": 0.06389511973247333
+        },
+        {
+          "bin": 9,
+          "lo": 0.009602194787379979,
+          "hi": 0.6666666666666666,
+          "n": 200,
+          "mean_pred": 0.06030127976656014,
+          "obs_rate": 0.12,
+          "obs_ci_low": 0.08197935023887545,
+          "obs_ci_high": 0.17234361425904846
+        }
+      ],
+      "gbm": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 200,
+          "mean_pred": 0.0,
+          "obs_rate": 0.005,
+          "obs_ci_low": 0.0008831459893662054,
+          "obs_ci_high": 0.02777439986977148
+        },
+        {
+          "bin": 1,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 200,
+          "mean_pred": 0.0,
+          "obs_rate": 0.0,
+          "obs_ci_low": 0.0,
+          "obs_ci_high": 0.018846005918320894
+        },
+        {
+          "bin": 2,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 200,
+          "mean_pred": 0.0,
+          "obs_rate": 0.0,
+          "obs_ci_low": 0.0,
+          "obs_ci_high": 0.018846005918320894
+        },
+        {
+          "bin": 3,
+          "lo": 0.0,
+          "hi": 0.0007751937984496116,
+          "n": 200,
+          "mean_pred": 5.426356589147281e-05,
+          "obs_rate": 0.0,
+          "obs_ci_low": 0.0,
+          "obs_ci_high": 0.018846005918320894
+        },
+        {
+          "bin": 4,
+          "lo": 0.0007751937984496116,
+          "hi": 0.0007751937984496116,
+          "n": 200,
+          "mean_pred": 0.0007751937984496117,
+          "obs_rate": 0.005,
+          "obs_ci_low": 0.0008831459893662054,
+          "obs_ci_high": 0.02777439986977148
+        },
+        {
+          "bin": 5,
+          "lo": 0.0007751937984496116,
+          "hi": 0.0007751937984496116,
+          "n": 200,
+          "mean_pred": 0.0007751937984496117,
+          "obs_rate": 0.015,
+          "obs_ci_low": 0.005114145184492387,
+          "obs_ci_high": 0.043166480556278884
+        },
+        {
+          "bin": 6,
+          "lo": 0.0007751937984496116,
+          "hi": 0.0007751937984496116,
+          "n": 200,
+          "mean_pred": 0.0007751937984496117,
+          "obs_rate": 0.005,
+          "obs_ci_low": 0.0008831459893662054,
+          "obs_ci_high": 0.02777439986977148
+        },
+        {
+          "bin": 7,
+          "lo": 0.0007751937984496116,
+          "hi": 0.0007751937984496116,
+          "n": 200,
+          "mean_pred": 0.0007751937984496117,
+          "obs_rate": 0.0,
+          "obs_ci_low": 0.0,
+          "obs_ci_high": 0.018846005918320894
+        },
+        {
+          "bin": 8,
+          "lo": 0.0007751937984496116,
+          "hi": 0.0007751937984496116,
+          "n": 200,
+          "mean_pred": 0.0007751937984496117,
+          "obs_rate": 0.0,
+          "obs_ci_low": 0.0,
+          "obs_ci_high": 0.018846005918320894
+        },
+        {
+          "bin": 9,
+          "lo": 0.0007751937984496116,
+          "hi": 1.0,
+          "n": 200,
+          "mean_pred": 0.20922062956508763,
+          "obs_rate": 0.165,
+          "obs_ci_low": 0.11996784122663977,
+          "obs_ci_high": 0.22265898273863527
+        }
+      ]
+    },
+    "reliability_uncal_gbm": [
+      {
+        "bin": 0,
+        "lo": 0.00012026765242688676,
+        "hi": 0.00041438398935461185,
+        "n": 200,
+        "mean_pred": 0.00030812175133731047,
+        "obs_rate": 0.0,
+        "obs_ci_low": 0.0,
+        "obs_ci_high": 0.018846005918320894
+      },
+      {
+        "bin": 1,
+        "lo": 0.00041478962374419284,
+        "hi": 0.0005845439231306367,
+        "n": 200,
+        "mean_pred": 0.0005002882781460244,
+        "obs_rate": 0.0,
+        "obs_ci_low": 0.0,
+        "obs_ci_high": 0.018846005918320894
+      },
+      {
+        "bin": 2,
+        "lo": 0.0005880312295141551,
+        "hi": 0.0007796348370876217,
+        "n": 200,
+        "mean_pred": 0.0006871416468051543,
+        "obs_rate": 0.0,
+        "obs_ci_low": 0.0,
+        "obs_ci_high": 0.018846005918320894
+      },
+      {
+        "bin": 3,
+        "lo": 0.0007801078761625572,
+        "hi": 0.0010555520174200066,
+        "n": 200,
+        "mean_pred": 0.0008908393247849697,
+        "obs_rate": 0.005,
+        "obs_ci_low": 0.0008831459893662054,
+        "obs_ci_high": 0.02777439986977148
+      },
+      {
+        "bin": 4,
+        "lo": 0.0010555520174200066,
+        "hi": 0.0014664216258768355,
+        "n": 200,
+        "mean_pred": 0.001266919418734099,
+        "obs_rate": 0.0,
+        "obs_ci_low": 0.0,
+        "obs_ci_high": 0.018846005918320894
+      },
+      {
+        "bin": 5,
+        "lo": 0.0014667136778325198,
+        "hi": 0.0020315718293630377,
+        "n": 200,
+        "mean_pred": 0.0017131084390871756,
+        "obs_rate": 0.005,
+        "obs_ci_low": 0.0008831459893662054,
+        "obs_ci_high": 0.02777439986977148
+      },
+      {
+        "bin": 6,
+        "lo": 0.002032688958299691,
+        "hi": 0.002946778555013893,
+        "n": 200,
+        "mean_pred": 0.002465838265554758,
+        "obs_rate": 0.0,
+        "obs_ci_low": 0.0,
+        "obs_ci_high": 0.018846005918320894
+      },
+      {
+        "bin": 7,
+        "lo": 0.002947860601305193,
+        "hi": 0.004743703966622382,
+        "n": 200,
+        "mean_pred": 0.0037459374210102097,
+        "obs_rate": 0.0,
+        "obs_ci_low": 0.0,
+        "obs_ci_high": 0.018846005918320894
+      },
+      {
+        "bin": 8,
+        "lo": 0.004772099593836745,
+        "hi": 0.010948705227918729,
+        "n": 200,
+        "mean_pred": 0.0070289505077871725,
+        "obs_rate": 0.01,
+        "obs_ci_low": 0.0027466006037749346,
+        "obs_ci_high": 0.03572248519617954
+      },
+      {
+        "bin": 9,
+        "lo": 0.010978941625565503,
+        "hi": 0.9960369938852458,
+        "n": 200,
+        "mean_pred": 0.19629008211732088,
+        "obs_rate": 0.175,
+        "obs_ci_low": 0.12860441174608936,
+        "obs_ci_high": 0.23364549210081922
+      }
+    ],
+    "reliability_plot": {
+      "raw": [
+        {
+          "bin": 0,
+          "lo": 0.00012026765242688676,
+          "hi": 0.0019968762317083178,
+          "n": 1193,
+          "mean_pred": 0.0008877767207294688,
+          "obs_rate": 0.0016764459346186086,
+          "obs_ci_low": 0.0004598527673889221,
+          "obs_ci_high": 0.006092058529811976
+        },
+        {
+          "bin": 1,
+          "lo": 0.0020136879055765123,
+          "hi": 0.009986875527174513,
+          "n": 595,
+          "mean_pred": 0.004263867278238699,
+          "obs_rate": 0.0033613445378151263,
+          "obs_ci_low": 0.0009222671057262629,
+          "obs_ci_high": 0.012172347563662103
+        },
+        {
+          "bin": 2,
+          "lo": 0.010017929744662372,
+          "hi": 0.04908725854483449,
+          "n": 113,
+          "mean_pred": 0.02097995614651598,
+          "obs_rate": 0.035398230088495575,
+          "obs_ci_low": 0.0138499544653361,
+          "obs_ci_high": 0.08749751082100028
+        },
+        {
+          "bin": 3,
+          "lo": 0.050177585398835295,
+          "hi": 0.19515416220658438,
+          "n": 44,
+          "mean_pred": 0.09778951876003035,
+          "obs_rate": 0.06818181818181818,
+          "obs_ci_low": 0.023458970172840127,
+          "obs_ci_high": 0.1822532133661719
+        },
+        {
+          "bin": 4,
+          "lo": 0.20297989099019217,
+          "hi": 0.48586014643600633,
+          "n": 24,
+          "mean_pred": 0.3320597049248441,
+          "obs_rate": 0.25,
+          "obs_ci_low": 0.1199920347934233,
+          "obs_ci_high": 0.4489982531210644
+        },
+        {
+          "bin": 5,
+          "lo": 0.5014468523038804,
+          "hi": 0.9960369938852458,
+          "n": 31,
+          "mean_pred": 0.7980780641141088,
+          "obs_rate": 0.7096774193548387,
+          "obs_ci_low": 0.5340734004245933,
+          "obs_ci_high": 0.8390437928156713
+        }
+      ],
+      "calibrated": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.0007751937984496116,
+          "n": 1856,
+          "mean_pred": 0.0004469059075113602,
+          "obs_rate": 0.003232758620689655,
+          "obs_ci_low": 0.0014823984461158177,
+          "obs_ci_high": 0.007035316180764233
+        },
+        {
+          "bin": 2,
+          "lo": 0.023919686556798814,
+          "hi": 0.03448275862068964,
+          "n": 37,
+          "mean_pred": 0.034197270186530446,
+          "obs_rate": 0.05405405405405406,
+          "obs_ci_low": 0.01495066277053994,
+          "obs_ci_high": 0.1770496506353991
+        },
+        {
+          "bin": 3,
+          "lo": 0.09090909090909091,
+          "hi": 0.16666666666666666,
+          "n": 59,
+          "mean_pred": 0.1423154959818653,
+          "obs_rate": 0.06779661016949153,
+          "obs_ci_low": 0.026678187098391565,
+          "obs_ci_high": 0.16175749881667106
+        },
+        {
+          "bin": 4,
+          "lo": 0.28693924808228083,
+          "hi": 0.4,
+          "n": 17,
+          "mean_pred": 0.3393007787956445,
+          "obs_rate": 0.29411764705882354,
+          "obs_ci_low": 0.13279793865556402,
+          "obs_ci_high": 0.5313353332621391
+        },
+        {
+          "bin": 5,
+          "lo": 0.6666666666666666,
+          "hi": 1.0,
+          "n": 31,
+          "mean_pred": 0.8506673729337648,
+          "obs_rate": 0.7096774193548387,
+          "obs_ci_low": 0.5340734004245933,
+          "obs_ci_high": 0.8390437928156713
+        }
+      ]
+    },
+    "precision_at_k_diff_gbm_minus_rule": {
+      "estimate": 0.3,
+      "ci_low": 0.125,
+      "ci_high": 0.47500000000000003,
+      "n_boot": 500
+    }
+  },
+  "cmapss": {
+    "contracts": {
+      "train": {
+        "rows": 20631,
+        "units": 100,
+        "max_cycle": 362,
+        "run_to_failure": true
+      },
+      "test": {
+        "rows": 13096,
+        "units": 100,
+        "max_cycle": 303,
+        "run_to_failure": false
+      }
+    },
+    "cleaning_log": [
+      {
+        "table": "cmapss_train",
+        "rule": "duplicate_unit_cycle",
+        "rows": 0,
+        "action": "dropped (kept first)",
+        "detail": ""
+      },
+      {
+        "table": "cmapss_train",
+        "rule": "out_of_order_cycles",
+        "rows": 0,
+        "action": "re-sorted within unit",
+        "detail": ""
+      },
+      {
+        "table": "cmapss_train",
+        "rule": "cycle_gaps",
+        "rows": 0,
+        "action": "kept, logged",
+        "detail": "features use rows that exist; no rows invented"
+      },
+      {
+        "table": "cmapss_test",
+        "rule": "duplicate_unit_cycle",
+        "rows": 0,
+        "action": "dropped (kept first)",
+        "detail": ""
+      },
+      {
+        "table": "cmapss_test",
+        "rule": "out_of_order_cycles",
+        "rows": 0,
+        "action": "re-sorted within unit",
+        "detail": ""
+      },
+      {
+        "table": "cmapss_test",
+        "rule": "cycle_gaps",
+        "rows": 0,
+        "action": "kept, logged",
+        "detail": "features use rows that exist; no rows invented"
+      },
+      {
+        "table": "cmapss",
+        "rule": "near_zero_variance_sensors",
+        "rows": 7,
+        "action": "dropped columns",
+        "detail": "s1, s5, s6, s10, s16, s18, s19"
+      },
+      {
+        "table": "cmapss",
+        "rule": "operating_settings",
+        "rows": 3,
+        "action": "dropped columns",
+        "detail": "FD001 has a single operating condition; settings are noise"
+      },
+      {
+        "table": "cmapss_train",
+        "rule": "diagnostic_mad_rule_would_flag",
+        "rows": 323,
+        "action": "NOT applied",
+        "detail": "median +- 8.0*MAD would remove end-of-life degradation readings"
+      },
+      {
+        "table": "cmapss_train",
+        "rule": "range_check_sensors",
+        "rows": 0,
+        "action": "set missing, then forward-filled",
+        "detail": "outside the train plausibility envelope"
+      },
+      {
+        "table": "cmapss_train",
+        "rule": "missing_readings",
+        "rows": 0,
+        "action": "forward-filled within engine (past only)",
+        "detail": "0 leading gaps filled with the train median (never back-filled)"
+      },
+      {
+        "table": "cmapss_test",
+        "rule": "range_check_sensors",
+        "rows": 0,
+        "action": "set missing, then forward-filled",
+        "detail": "outside the train plausibility envelope"
+      },
+      {
+        "table": "cmapss_test",
+        "rule": "missing_readings",
+        "rows": 0,
+        "action": "forward-filled within engine (past only)",
+        "detail": "0 leading gaps filled with the train median (never back-filled)"
+      }
+    ],
+    "sensors_kept": [
+      "s2",
+      "s3",
+      "s4",
+      "s7",
+      "s8",
+      "s9",
+      "s11",
+      "s12",
+      "s13",
+      "s14",
+      "s15",
+      "s17",
+      "s20",
+      "s21"
+    ],
+    "sensors_dropped": [
+      "s1",
+      "s5",
+      "s6",
+      "s10",
+      "s16",
+      "s18",
+      "s19"
+    ],
+    "n_features": 99,
+    "split": {
+      "train_engines": 80,
+      "validation_engines": 20,
+      "overlap": 0
+    },
+    "validation": {
+      "mean_life_baseline": {
+        "rmse_capped_all_cycles": 31.523
+      },
+      "ridge": {
+        "rmse_capped_all_cycles": 18.219
+      },
+      "gbm": {
+        "rmse_capped_all_cycles": 14.173
+      }
+    },
+    "event_level": {
+      "mean_life_baseline": {
+        "engines": 20,
+        "recall_at_lead": 0.7,
+        "engines_never_alerted": 6,
+        "median_lead_time": 36.5,
+        "false_alarms_per_engine_cycle": 0.02920588945208786,
+        "engines_with_false_alarm": 3
+      },
+      "ridge": {
+        "engines": 20,
+        "recall_at_lead": 1.0,
+        "engines_never_alerted": 0,
+        "median_lead_time": 24.0,
+        "false_alarms_per_engine_cycle": 0.0,
+        "engines_with_false_alarm": 0
+      },
+      "gbm": {
+        "engines": 20,
+        "recall_at_lead": 1.0,
+        "engines_never_alerted": 0,
+        "median_lead_time": 29.5,
+        "false_alarms_per_engine_cycle": 0.0,
+        "engines_with_false_alarm": 0
+      }
+    },
+    "test": {
+      "mean_life_baseline": {
+        "rmse": {
+          "estimate": 36.7931546758361,
+          "ci_low": 30.797872027326157,
+          "ci_high": 43.12376986077446,
+          "n_boot": 500
+        },
+        "rmse_vs_capped_truth": 36.084,
+        "phm08_score": 23169.9,
+        "mean_error": -3.29
+      },
+      "ridge": {
+        "rmse": {
+          "estimate": 19.292720130973926,
+          "ci_low": 16.714968708692414,
+          "ci_high": 22.299120410507598,
+          "n_boot": 500
+        },
+        "rmse_vs_capped_truth": 18.049,
+        "phm08_score": 640.0,
+        "mean_error": 0.214
+      },
+      "gbm": {
+        "rmse": {
+          "estimate": 16.258788887034726,
+          "ci_low": 13.885931273701608,
+          "ci_high": 19.177701757288393,
+          "n_boot": 500
+        },
+        "rmse_vs_capped_truth": 15.018,
+        "phm08_score": 406.6,
+        "mean_error": -0.434
+      }
+    }
+  },
+  "survival": {
+    "n_engines": 100,
+    "censored_engines": 38,
+    "mean_life_observed": 206.31,
+    "km_median_full": 199.0,
+    "km_median_censored": 199.0,
+    "naive_median_censored_as_failures": 184.5,
+    "naive_median_drop_censored": 188.0,
+    "weibull_full": {
+      "shape": 4.408714900830369,
+      "scale": 225.02582313999312,
+      "loglik": -530.7489367445418,
+      "shape_se": 0.3088927935277873,
+      "n": 100,
+      "events": 100
+    },
+    "weibull_censored": {
+      "shape": 4.795264456115098,
+      "scale": 228.01822874309858,
+      "loglik": -346.5901668035353,
+      "shape_se": 0.41869850672451026,
+      "n": 100,
+      "events": 62
+    },
+    "cox_covariates": [
+      "s4",
+      "s11",
+      "s15"
+    ],
+    "cox_full": {
+      "beta": [
+        0.11310764003674557,
+        -2.417719798716009,
+        3.8529824150168728
+      ],
+      "se": [
+        0.07453683364024973,
+        2.4326464468469284,
+        12.914038403994006
+      ],
+      "hazard_ratio": [
+        1.119752456657462,
+        0.08912460798737205,
+        47.13342525391061
+      ],
+      "hazard_ratio_per_sd": [
+        1.6562053409482933,
+        0.6998536639792384,
+        1.0734302502744777
+      ],
+      "z": [
+        1.5174731003822477,
+        -0.9938640289671905,
+        0.2983561218019327
+      ],
+      "lr_stat": 5.808447227998727,
+      "loglik": -362.0335331122462,
+      "events": 100
+    },
+    "cox_censored": {
+      "beta": [
+        0.17190166909645052,
+        -0.9502156121188265,
+        -15.575196798207818
+      ],
+      "se": [
+        0.09655420097023057,
+        3.2539558054513713,
+        17.969342268068328
+      ],
+      "hazard_ratio": [
+        1.1875610535210608,
+        0.3866576463918726,
+        1.720988530470031e-07
+      ],
+      "hazard_ratio_per_sd": [
+        2.1528364851019304,
+        0.869129576514212,
+        0.7509320889197625
+      ],
+      "z": [
+        1.780364472690846,
+        -0.29201859795604007,
+        -0.8667649914980513
+      ],
+      "lr_stat": 9.108696477824196,
+      "loglik": -220.0107699450897,
+      "events": 62
+    },
+    "cox_concordance_in_sample": 0.5852
+  },
+  "production": {
+    "devices": 150,
+    "steps": 240,
+    "raw_events": 36378,
+    "true_failures": 2044,
+    "failure_modes": {
+      "pwf": 675,
+      "hdf": 640,
+      "osf": 506,
+      "twf": 182,
+      "rnf": 41
+    },
+    "ingestion_log": [
+      {
+        "rule": "duplicate_event_id",
+        "rows": 378,
+        "action": "dropped"
+      },
+      {
+        "rule": "unit_conversion_C_to_K",
+        "rows": 3360,
+        "action": "converted"
+      },
+      {
+        "rule": "bad_timestamp_or_unit",
+        "rows": 0,
+        "action": "quarantined"
+      },
+      {
+        "rule": "late_beyond_skew",
+        "rows": 272,
+        "action": "quarantined"
+      },
+      {
+        "rule": "out_of_order_within_skew",
+        "rows": 433,
+        "action": "re-sorted by event time"
+      },
+      {
+        "rule": "range_check",
+        "rows": 178,
+        "action": "set missing"
+      },
+      {
+        "rule": "missing_sensor",
+        "rows": 877,
+        "action": "forward-filled from same device"
+      },
+      {
+        "rule": "missing_without_history",
+        "rows": 5,
+        "action": "quarantined"
+      },
+      {
+        "rule": "rows_accepted",
+        "rows": 35723,
+        "action": "of 36378"
+      }
+    ],
+    "quarantined": 277,
+    "scores": 35723,
+    "alerts_raw": 4233,
+    "alerts_deduplicated": 2043,
+    "alerts_suppressed": 2190,
+    "queue_outcomes": {
+      "expired_failed_in_queue": 1255,
+      "inspected_before_failure": 625,
+      "inspected_no_failure_in_horizon": 95,
+      "still_queued": 68
+    },
+    "inspection_precision": 0.8681,
+    "median_inspection_lead_steps": 0.0,
+    "max_inspections_per_step": 3,
+    "budget_per_step": 3,
+    "budget_utilisation": 1.0,
+    "failures_per_step": 8.52,
+    "labels_resolved": 34979,
+    "labels_pending": 744,
+    "stream_pr_auc_resolved": 0.8486,
+    "monitoring": {
+      "before_drift": {
+        "checks": {
+          "calibration_ece": {
+            "value": 0.006325616578634031,
+            "reference": 0.0073499699332529485,
+            "status": "ok",
+            "brier": 0.012679119500424827,
+            "mean_p": 0.045788532389216596,
+            "observed_rate": 0.04247639034627492
+          },
+          "score_psi": {
+            "value": 0.018016903167984807,
+            "status": "ok"
+          },
+          "feature_psi:torque_nm": {
+            "value": 0.0005924139271938801,
+            "status": "ok"
+          },
+          "feature_psi:tool_wear_min": {
+            "value": 0.006081686210124463,
+            "status": "ok"
+          },
+          "feature_psi:rpm": {
+            "value": 0.000349894807237448,
+            "status": "ok"
+          },
+          "false_alarm_rate": {
+            "value": 0.24739336492890995,
+            "resolved_alerts": 1055,
+            "status": "ok"
+          },
+          "alert_budget_utilisation": {
+            "value": 1.0,
+            "status": "warn"
+          }
+        },
+        "action": "none",
+        "n_resolved": 23825,
+        "pr_auc": 0.8352
+      },
+      "after_drift": {
+        "checks": {
+          "calibration_ece": {
+            "value": 0.004673702584507926,
+            "reference": 0.0073499699332529485,
+            "status": "ok",
+            "brier": 0.024418503849862366,
+            "mean_p": 0.08598661742936192,
+            "observed_rate": 0.08544020082481621
+          },
+          "score_psi": {
+            "value": 0.01103078337195641,
+            "status": "ok"
+          },
+          "feature_psi:torque_nm": {
+            "value": 0.3499157881273044,
+            "status": "alert"
+          },
+          "feature_psi:tool_wear_min": {
+            "value": 0.008436351218456713,
+            "status": "ok"
+          },
+          "feature_psi:rpm": {
+            "value": 0.0005035304718780283,
+            "status": "ok"
+          },
+          "false_alarm_rate": {
+            "value": 0.14631578947368418,
+            "resolved_alerts": 950,
+            "status": "ok"
+          },
+          "alert_budget_utilisation": {
+            "value": 1.0,
+            "status": "warn"
+          }
+        },
+        "action": "retrain_review",
+        "n_resolved": 11154,
+        "pr_auc": 0.8615
+      }
+    },
+    "canary": {
+      "version": "gbm-v3-feature-skew",
+      "bug": "serving feature order rotated by one column",
+      "alerts": 906,
+      "ece": 0.6641949726948054,
+      "false_alarm_rate": 0.3309352517985612,
+      "pr_auc": 0.1611,
+      "action": "rollback",
+      "rolled_back_to": "gbm-v2",
+      "active_after": "gbm-v2"
+    },
+    "active_model_after": "gbm-v2",
+    "freshness": {
+      "devices": 150,
+      "stale_devices": 0,
+      "max_lag": 0
+    }
+  }
+}

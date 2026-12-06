@@ -1,0 +1,8 @@
+type,fixed_cost,cost_per_km,cost_per_hour,capacity,range_km,speed_kmh,available,is_ev,charge_hours,max_oneway_km,load_hours
+large_van,215.0,0.42,31.0,190,450,34,12,False,0.0,60,0.45
+small_van,150.0,0.3,29.0,110,400,36,14,False,0.0,60,0.3
+ev_van,185.0,0.11,29.0,140,170,34,10,True,6.0,60,0.35
+cargo_bike,72.0,0.02,25.0,45,60,15,10,True,1.0,5,0.15
+small_van,150.0,0.3,29.0,110,400,36,14,False,0.0,60,0.3
+broken_van,-5.0,0.3,29.0,0,300,30,2,False,0.0,50,0.3
+nan_van,150.0,,29.0,100,300,30,2,False,0.0,50,0.3

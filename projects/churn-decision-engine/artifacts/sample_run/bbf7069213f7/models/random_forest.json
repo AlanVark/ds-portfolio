@@ -1,0 +1,17 @@
+{
+  "name": "random_forest",
+  "meta": {
+    "kind": "random_forest",
+    "config": {
+      "n_trees": 60,
+      "max_depth": 8,
+      "min_leaf": 20,
+      "max_features": 0.5,
+      "sample_frac": 0.7,
+      "n_bins": 32
+    },
+    "seed": 2026
+  },
+  "arrays_file": "random_forest.npz",
+  "arrays_sha256": "f712e22ab5f09d37710795f339a9ff59afbc35e79bf8809443227149a56ac508"
+}

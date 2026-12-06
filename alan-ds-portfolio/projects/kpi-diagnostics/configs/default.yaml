@@ -1,0 +1,62 @@
+# KPI diagnostics: default run configuration.
+# Every field is validated by kpi_diagnostics.config.Config. Unknown keys are rejected.
+
+data:
+  snapshot_ts: "2026-11-14T00:00:00Z"        # as-of cutoff on loaded_at: reruns for this snapshot are identical
+  early_snapshot_ts: "2026-11-08T14:00:00Z"  # what the same job would have said the morning after period close
+  base_period: ["2026-09-13", "2026-10-10"]  # whole weeks, so weekday seasonality cancels
+  comparison_period: ["2026-10-11", "2026-11-07"]
+  min_site_coverage: 0.95                    # site-days present per period; below -> excluded from both periods
+  metrics_file: metrics.yml                  # versioned metric definitions (resolved next to this file)
+  metric: cost_per_package
+  metric_version: null                       # null = the active version
+
+diagnostics:
+  simpson_grain: route_type
+  n_boot: 300                                # day-block bootstrap draws (stratified by weekday)
+  seed: 2026
+  alpha: 0.05
+  top_n_segments: 10
+  materiality: 0.01                          # $/package; smaller contributions are called immaterial
+  did_min_controls: 3                        # an event needs this many untreated sites for a DiD design
+  recovery_tol: 0.01                         # synthetic-truth recovery gate ($/package, or 2 bootstrap SE)
+
+anomaly:
+  seasonal_weeks: 4                          # baseline = median of the same weekday over the last 4 weeks
+  window_days: 28                            # trailing window for median / MAD of residuals
+  z_threshold: 4.5
+  false_alert_budget: 0.01                   # max alerts per clean site-day, measured on clean synthetic data
+  reclass_z: 4.0
+  reclass_net_ratio_max: 0.25                # |dev_from + dev_to| / (|dev_from| + |dev_to|)
+  recent_days: 7
+  calibrate_on_clean_sim: true
+  calibration_days: 140
+
+alerting:
+  change_threshold_pct: 0.02
+
+simulation:
+  seed: 7
+  n_sites: 12
+  start_date: "2026-07-19"
+  n_days: 112
+  scenario: planted                          # planted | clean
+  growth_per_day: 0.0015
+  route_shift: {urban: 0.90, suburban: 0.98, rural: 1.18, same_day: 1.50}
+  labor_efficiency: -0.06
+  fuel_reprice: 0.05
+  policy_sites: [S03, S08]
+  policy_labor_effect: 0.12
+  reclass_site: S05
+  reclass_share: 0.40
+  reclass_days: 7
+  outage_site: S12
+  outage_days: 6
+  zero_volume_site: S06
+  zero_volume_days: 3
+  duplicate_rate: 0.015
+  restatement_rate: 0.01
+  late_rate: 0.03
+  n_spikes: 3
+  noise_volume: 0.05
+  noise_cost: 0.03

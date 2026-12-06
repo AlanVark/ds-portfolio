@@ -1,0 +1,87 @@
+# Predictive maintenance: default run configuration.
+# Every field is validated by reliability.config.Config (extra keys are rejected).
+seed: 2026
+n_boot: 500                       # bootstrap resamples for every reported interval
+
+ai4i:                             # UCI AI4I 2020 (synthetic in origin), point-in-time failure risk
+  label: machine_failure
+  forbidden_features: [twf, hdf, pwf, osf, rnf]   # components of the label: evaluation only
+  features: [air_temp_c, process_temp_c, temp_diff_c, rpm, torque_nm, tool_wear_min,
+             power_w, wear_torque, type_l, type_m]
+  ranges:                         # plausibility checks (rows outside are dropped and counted)
+    air_temp_k: {lo: 285.0, hi: 315.0}
+    process_temp_k: {lo: 295.0, hi: 325.0}
+    rpm: {lo: 1000.0, hi: 3000.0}
+    torque_nm: {lo: 0.0, hi: 100.0}
+    tool_wear_min: {lo: 0.0, hi: 300.0}
+  train_frac: 0.6                 # time-ordered by UDI: train | calibration | test
+  calib_frac: 0.2
+  min_positives_per_split: 10
+  logistic_l2: 1.0
+  gbm_trees: 300
+  gbm_lr: 0.05
+  gbm_depth: 3
+  gbm_min_leaf: 20
+  gbm_l2: 1.0
+  gbm_bins: 64
+  calibration: isotonic           # platt | isotonic (both are evaluated; this one is deployed)
+  n_calib_bins: 10
+  rule_tool_wear_min: 200.0       # rule baseline: inspect when tool wear > 200 min
+  rule_power_band_w: [3500.0, 9000.0]   # ... or mechanical power outside this band
+
+cmapss:                           # NASA C-MAPSS FD001 (simulated turbofan engines)
+  rul_cap: 125                    # piecewise-linear target: RUL = min(125, cycles to failure)
+  windows: [5, 20]                # trailing windows (cycles <= t only)
+  nzv_freq_ratio: 19.0            # near-zero variance rule (fit on train only)
+  nzv_unique_pct: 10.0
+  range_margin: 0.5               # plausibility envelope: train [min, max] +- 50% of range
+  range_mad_k: 8.0                # diagnostic only (logged, not applied)
+  drop_settings: true
+  val_frac: 0.2                   # engine-grouped validation split
+  ridge_alpha: 1.0
+  gbm_trees: 300
+  gbm_lr: 0.05
+  gbm_depth: 4
+  gbm_min_leaf: 30
+  gbm_l2: 1.0
+  gbm_bins: 64
+  alert_rul: 30                   # alert when predicted RUL <= 30 cycles
+  lead_time: 10                   # a failure counts as caught if the first alert came >= 10 cycles before
+  false_alarm_rul: 80             # an alert while true RUL > 80 is a false alarm
+
+survival:
+  censor_frac: 1.0                # every engine gets an independent random observation cut-off
+                                  # (uniform over the observed life range): about 30% end up censored
+  cox_covariates: [s4, s11, s15]
+  baseline_cycles: 10             # Cox covariates = mean of the first 10 cycles (baseline only)
+  cox_l2: 0.0
+
+costs:                            # illustrative units, not observed money
+  missed_failure: 5000.0
+  inspection: 250.0
+  alert_budget_frac: 0.02         # inspect at most 2% of devices per period
+
+stream:                           # simulated telemetry for the shadow-mode production path
+  n_devices: 150
+  n_steps: 240
+  label_window: 0                 # label: this process fails (AI4I semantics)
+  label_delay: 5                  # label confirmed 5 steps later (delayed-label reconciliation)
+  alert_horizon: 10               # alert is useful if the device fails within 10 steps
+  window: 5
+  score_every: 1
+  budget_per_step: 3              # 2% of 150 devices
+  p_missing: 0.02
+  p_out_of_order: 0.02
+  p_duplicate: 0.01
+  p_celsius_device: 0.1
+  drift_step: 160                 # torque drift (+6 Nm) from step 160
+  drift_torque_nm: 6.0
+  max_clock_skew: 3
+  seed: 11
+
+monitoring:
+  psi_warn: 0.1
+  psi_alert: 0.25
+  ece_alert: 0.05
+  false_alarm_rate_max: 0.9
+  min_resolved: 200

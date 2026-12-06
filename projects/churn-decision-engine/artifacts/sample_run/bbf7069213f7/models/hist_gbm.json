@@ -1,0 +1,20 @@
+{
+  "name": "hist_gbm",
+  "meta": {
+    "kind": "hist_gbm",
+    "config": {
+      "n_trees": 200,
+      "learning_rate": 0.05,
+      "max_depth": 4,
+      "min_leaf": 50,
+      "l2": 1.0,
+      "subsample": 0.8,
+      "n_bins": 64
+    },
+    "seed": 2027,
+    "loss": "logistic",
+    "init": 0.0
+  },
+  "arrays_file": "hist_gbm.npz",
+  "arrays_sha256": "66ab37b26c34bbb1d55429b5cc1dbd140afb1109d0dcbbe40670924df9b8c1bd"
+}

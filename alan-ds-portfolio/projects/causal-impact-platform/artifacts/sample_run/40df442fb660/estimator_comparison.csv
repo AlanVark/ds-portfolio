@@ -1,0 +1,8 @@
+estimator,estimand,role,estimate,ci_low,ci_high,true_value,error
+Naive pre/post (adopters only),"ATT, all post-adoption weeks",baseline,-0.22007012112033847,,,-0.17893649004133783,-0.04113363107900064
+Two-way fixed effects (CR1 by station),"ATT, all post-adoption weeks",common default,-0.16700787290884458,-0.1752077911117416,-0.15880795470594758,-0.17893649004133783,0.011928617132493241
+Cohort-time DiD (bootstrap),"ATT, all post-adoption weeks",primary,-0.18527200635269647,-0.20233082780248085,-0.16894667769688973,-0.17893649004133783,-0.006335516311358647
+Naive difference in means (station level),"ATT, post window weeks >= 54",baseline,-0.22103301920051,-0.242515136106842,-0.199550902294178,-0.18271111111111116,-0.03832190808939884
+"Regression adjustment (OLS, CR1 by station)","ATT, post window weeks >= 54",selection on observables,-0.18207144275622245,-0.1936015893126642,-0.1705412961997807,-0.18271111111111116,0.0006396683548887117
+"IPW, Hajek (trimmed, bootstrap)","ATT, post window weeks >= 54, trimmed",selection on observables,-0.163178331572439,-0.18828565255164126,-0.141565942699238,-0.17243200000000006,0.009253668427561063
+"AIPW, doubly robust (trimmed, bootstrap)","ATT, post window weeks >= 54, trimmed",selection on observables,-0.1659679182530774,-0.18289172856763042,-0.14429601632016484,-0.17243200000000006,0.006464081746922645

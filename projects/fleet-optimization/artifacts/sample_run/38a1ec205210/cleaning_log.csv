@@ -1,0 +1,12 @@
+table,rule,action,rows
+vehicle_types,duplicate type name,drop (keep first),0
+vehicle_types,missing / non-numeric value,drop,0
+vehicle_types,non-positive capacity/speed/range or negative cost,drop,0
+vehicle_types,fractional availability,floor,0
+zones,duplicate zone id,drop (keep first),0
+zones,missing coordinates or id,drop (zone cannot be planned),0
+zones,missing demand/window/charger value,drop,0
+zones,negative demand quantile,clip to 0,0
+zones,P90 < P50 (quantiles crossed),swap,0
+zones,time window ready > due,swap start/end,0
+zones,negative or fractional charger count,floor at 0,0

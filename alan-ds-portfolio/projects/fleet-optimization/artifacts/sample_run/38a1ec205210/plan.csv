@@ -1,0 +1,11 @@
+vehicle_type,zone,vehicles
+large_van,north,3
+large_van,east,2
+large_van,airport,2
+small_van,central,3
+small_van,suburbs,3
+ev_van,riverside,3
+ev_van,north,1
+ev_van,east,2
+ev_van,suburbs,1
+cargo_bike,central,1

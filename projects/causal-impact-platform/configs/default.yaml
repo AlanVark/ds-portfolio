@@ -1,0 +1,69 @@
+# Causal impact platform: default run configuration.
+# Every field is validated by causal_impact.config.Config. Unknown keys are rejected.
+
+data:
+  unit: station_id
+  time: week
+  treatment: treatment_start        # first treated week; empty = never treated
+  outcome: cost_per_unit
+  covariates: [eligible_units, labor_hours]   # summarised over the pre-period only
+  segment: size_band                 # heterogeneity: "for which cohorts?"
+  forbidden_columns: [true_effect]   # simulation truth must never be used as an input
+
+cleaning:                            # runs before the data contract; every rule is counted
+  enabled: true
+  min_week: 1
+  max_week: 520
+  max_hours_per_unit: 0.10           # > 6 labour-minutes per unit is treated as a recording error
+  hours_mad_z: 8.0                   # within-station robust z of log(hours/unit)
+
+estimation:
+  control_group: never_treated       # never_treated | not_yet_treated
+  n_boot: 499                        # station-level cluster bootstrap draws
+  seed: 2026
+  alpha: 0.05
+  event_window: [-12, 16]
+  min_controls_per_cell: 5
+  placebo_shift: 6                   # weeks to shift a fake adoption date into the pre-period
+
+cross_section:                       # station-level naive / regression / IPW / AIPW
+  enabled: true
+  post_start: null                   # null = last adoption week (every adopter treated, no control)
+  include_pre_outcome: true
+  log_covariates: true
+  trim: [0.05, 0.95]                 # propensity trimming bounds for IPW / AIPW
+  ridge: 1.0e-6
+
+sensitivity:                         # omitted binary confounder grid (bias = gamma * delta)
+  confounder_effects: [0.02, 0.05, 0.10]     # gamma, $/unit
+  confounder_imbalances: [0.1, 0.3, 0.5]     # delta, prevalence gap adopters - non-adopters
+
+decision:
+  direction: lower_is_better         # cost per unit: lower is better
+  min_practical_effect: 0.02         # $/unit; smaller effects are not worth a rollout
+  warn_abs_smd: 0.25                 # pre-period covariate imbalance -> warning (unit FE absorb levels)
+  pretrend_p_min: 0.10               # joint pre-trend test must not reject at this level
+
+hillstrom:                           # real-data validation (randomized e-mail experiment)
+  path: data/raw/hillstrom.csv
+  outcomes: [visit, conversion, spend]
+  selection_strength: 1.0            # strength of the deliberate covariate-driven selection
+  selection_seed: 20080320
+  n_boot: 200
+  trim: [0.01, 0.99]
+
+simulation:
+  n_stations: 120
+  n_weeks: 78
+  cohorts: [30, 42, 54]
+  cohort_share: [0.2, 0.2, 0.2]
+  base_effect: -0.06
+  dynamic_slope: -0.01
+  dynamic_cap: 8
+  large_station_multiplier: 1.5
+  scenario: parallel                 # parallel | null | violated_trend
+  trend_violation: 0.004
+  noise_sd: 0.05
+  missing_rate: 0.0
+  dirty_records: 0                   # bad records per cleaning rule (demo uses --dirty 6)
+  seed: 7

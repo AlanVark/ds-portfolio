@@ -1,0 +1,9 @@
+.venv
+__pycache__
+.pytest_cache
+artifacts/runs
+.git
+notebooks
+data/raw
+.versions
+.metadata

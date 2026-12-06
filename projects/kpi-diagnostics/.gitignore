@@ -1,0 +1,7 @@
+data/raw/
+data/synthetic/
+artifacts/runs/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+.coverage

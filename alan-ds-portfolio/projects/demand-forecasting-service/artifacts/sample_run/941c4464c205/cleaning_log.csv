@@ -1,0 +1,14 @@
+rule,count,action
+calendar_rows_filled,0,"missing calendar dates inserted (no events, SNAP=0)"
+duplicate_item_days,3294,dropped (first record kept)
+calendar_gap_cells,300,2 dates absent from the sales file; filled as missing then imputed
+negative_sales_cells,20,set to missing then imputed (demand cannot be negative)
+missing_sales_cells,40,"imputed: mean of same weekday, previous weeks"
+prelaunch_cells,40193,excluded from demand (40109 recorded zeros before the first price week are not demand)
+post_discontinuation_cells,0,excluded from demand (0 series discontinued: no price after their last week)
+price_gap_cells,70,forward-filled from the previous week and flagged
+stockout_proxy_cells,24,flagged (>= 7 consecutive zeros of a >= 2.0/day item); training value = pre-run rate
+item_gross_error_cells,2,"capped in the training series at trailing median + 10 x scale (events, holiday season and promotions exempt)"
+intermittent_series,66,"kept; > 50% zero days while on sale (true zeros, not missing)"
+node_unexplained_surge_cells,42,bottom-node training value capped at trailing median + 4 x scale (events and holiday season exempt)
+cold_start_stores,1,excluded from the hierarchy (< 56 days history at first origin); hierarchy-share fallback: WI_2

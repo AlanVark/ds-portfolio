@@ -1,0 +1,4 @@
+{"at": "2026-12-06T04:44:08+00:00", "active": "rule-v1", "reason": "initial baseline", "rolled_back_from": null}
+{"at": "2026-12-06T04:44:08+00:00", "active": "gbm-v2", "reason": "offline gates passed (PR-AUC, calibration)", "rolled_back_from": null}
+{"at": "2026-12-06T04:44:09+00:00", "active": "gbm-v3-feature-skew", "reason": "release candidate", "rolled_back_from": null}
+{"at": "2026-12-06T04:44:09+00:00", "active": "gbm-v2", "reason": "rollback: canary monitoring action = rollback", "rolled_back_from": "gbm-v3-feature-skew"}

@@ -1,0 +1,1364 @@
+{
+  "run_id": "40df442fb660",
+  "created_at": "2026-12-06T05:07:08+00:00",
+  "package_version": "0.2.0",
+  "config": {
+    "data": {
+      "unit": "station_id",
+      "time": "week",
+      "treatment": "treatment_start",
+      "outcome": "cost_per_unit",
+      "covariates": [
+        "eligible_units",
+        "labor_hours"
+      ],
+      "segment": "size_band",
+      "forbidden_columns": [
+        "true_effect"
+      ]
+    },
+    "estimation": {
+      "control_group": "never_treated",
+      "n_boot": 499,
+      "seed": 2026,
+      "alpha": 0.05,
+      "event_window": [
+        -12,
+        16
+      ],
+      "min_controls_per_cell": 5,
+      "placebo_shift": 6
+    },
+    "decision": {
+      "direction": "lower_is_better",
+      "min_practical_effect": 0.02,
+      "warn_abs_smd": 0.25,
+      "pretrend_p_min": 0.1
+    },
+    "simulation": {
+      "n_stations": 120,
+      "n_weeks": 78,
+      "cohorts": [
+        30,
+        42,
+        54
+      ],
+      "cohort_share": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "base_effect": -0.06,
+      "dynamic_slope": -0.01,
+      "dynamic_cap": 8,
+      "large_station_multiplier": 1.5,
+      "scenario": "parallel",
+      "trend_violation": 0.004,
+      "noise_sd": 0.05,
+      "missing_rate": 0.0,
+      "dirty_records": 6,
+      "seed": 7
+    },
+    "cleaning": {
+      "enabled": true,
+      "min_week": 1,
+      "max_week": 520,
+      "max_hours_per_unit": 0.1,
+      "hours_mad_z": 8.0
+    },
+    "cross_section": {
+      "enabled": true,
+      "post_start": null,
+      "include_pre_outcome": true,
+      "log_covariates": true,
+      "trim": [
+        0.05,
+        0.95
+      ],
+      "ridge": 1e-06
+    },
+    "sensitivity": {
+      "confounder_effects": [
+        0.02,
+        0.05,
+        0.1
+      ],
+      "confounder_imbalances": [
+        0.1,
+        0.3,
+        0.5
+      ]
+    },
+    "hillstrom": {
+      "path": "data/raw/hillstrom.csv",
+      "outcomes": [
+        "visit",
+        "conversion",
+        "spend"
+      ],
+      "selection_strength": 1.0,
+      "selection_seed": 20080320,
+      "n_boot": 200,
+      "trim": [
+        0.01,
+        0.99
+      ]
+    }
+  },
+  "cleaning": {
+    "log": [
+      {
+        "rule": "out_of_range_week",
+        "rows_before": 9372,
+        "rows_dropped": 6,
+        "description": "week missing, non-integer or outside [1, 520]"
+      },
+      {
+        "rule": "duplicate_station_week",
+        "rows_before": 9366,
+        "rows_dropped": 6,
+        "description": "repeated station-week key; first record kept"
+      },
+      {
+        "rule": "missing_outcome",
+        "rows_before": 9360,
+        "rows_dropped": 6,
+        "description": "'cost_per_unit' is null"
+      },
+      {
+        "rule": "nonpositive_eligible_units",
+        "rows_before": 9354,
+        "rows_dropped": 6,
+        "description": "eligible units missing, zero or negative"
+      },
+      {
+        "rule": "impossible_labor_hours",
+        "rows_before": 9348,
+        "rows_dropped": 6,
+        "description": "hours < 0, hours/unit > 0.1, or within-station robust |z| of log(hours/unit) > 8.0"
+      }
+    ],
+    "rows_in": 9372,
+    "rows_out": 9342,
+    "rows_dropped": 30,
+    "share_dropped": 0.003201024327784891
+  },
+  "contract": {
+    "n_rows": 9342,
+    "n_units": 120,
+    "n_periods": 78,
+    "n_treated_units": 72,
+    "n_never_treated": 48,
+    "missing_unit_periods": 18,
+    "warnings": [
+      "18 missing unit-periods (0.2%)"
+    ]
+  },
+  "overall": {
+    "estimate": -0.18527200635269647,
+    "se": 0.008354472989824781,
+    "ci_low": -0.20233082780248085,
+    "ci_high": -0.16894667769688973,
+    "true_value": -0.17893649004133783
+  },
+  "event_study": [
+    {
+      "e": -12,
+      "estimate": -0.0001517734667898831,
+      "se": 0.009154696947171597,
+      "ci_low": -0.017821385965051846,
+      "ci_high": 0.017679682800516437,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": 0.0
+    },
+    {
+      "e": -11,
+      "estimate": -0.0013916460693626277,
+      "se": 0.010298980182984502,
+      "ci_low": -0.020451103303321772,
+      "ci_high": 0.0196517722413162,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": 0.0
+    },
+    {
+      "e": -10,
+      "estimate": -0.011666077158782043,
+      "se": 0.009448956867519396,
+      "ci_low": -0.028228577463423544,
+      "ci_high": 0.007735163105132801,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": 0.0
+    },
+    {
+      "e": -9,
+      "estimate": -0.006843236199423443,
+      "se": 0.009882471716139332,
+      "ci_low": -0.026489321976518702,
+      "ci_high": 0.01131062706518935,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": 0.0
+    },
+    {
+      "e": -8,
+      "estimate": 0.003766912586907165,
+      "se": 0.010251357274516844,
+      "ci_low": -0.015567599686860853,
+      "ci_high": 0.024328883890330086,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": 0.0
+    },
+    {
+      "e": -7,
+      "estimate": -0.00180489610538484,
+      "se": 0.01113489291767124,
+      "ci_low": -0.025061021915567534,
+      "ci_high": 0.018568411627491732,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": 0.0
+    },
+    {
+      "e": -6,
+      "estimate": -0.014815630951042196,
+      "se": 0.011621000994480147,
+      "ci_low": -0.03645666768472397,
+      "ci_high": 0.008885728291428058,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": 0.0
+    },
+    {
+      "e": -5,
+      "estimate": -0.014473583428198347,
+      "se": 0.009419714552984453,
+      "ci_low": -0.03218205680473939,
+      "ci_high": 0.004627572273958444,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": 0.0
+    },
+    {
+      "e": -4,
+      "estimate": -0.007108269432102818,
+      "se": 0.010136015527367722,
+      "ci_low": -0.02614925018557112,
+      "ci_high": 0.012729593972118786,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": 0.0
+    },
+    {
+      "e": -3,
+      "estimate": -0.011979192284730647,
+      "se": 0.010073262724559906,
+      "ci_low": -0.03225478523546776,
+      "ci_high": 0.00603048697727862,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": 0.0
+    },
+    {
+      "e": -2,
+      "estimate": -0.003499542165911593,
+      "se": 0.010939085749594476,
+      "ci_low": -0.02535084365054514,
+      "ci_high": 0.017349728125130102,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": 0.0
+    },
+    {
+      "e": -1,
+      "estimate": 0.0,
+      "se": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_cells": 0,
+      "reference": true,
+      "true_value": 0.0
+    },
+    {
+      "e": 0,
+      "estimate": -0.07897595377007778,
+      "se": 0.010375067946089216,
+      "ci_low": -0.09833168569304894,
+      "ci_high": -0.060464232560849394,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": -0.08083333333333334
+    },
+    {
+      "e": 1,
+      "estimate": -0.09759983693769468,
+      "se": 0.009086506477509294,
+      "ci_low": -0.11624530090460605,
+      "ci_high": -0.08037952567907909,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": -0.09430555555555555
+    },
+    {
+      "e": 2,
+      "estimate": -0.1150407508162879,
+      "se": 0.010844139728871655,
+      "ci_low": -0.136176237596494,
+      "ci_high": -0.09485346293202906,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": -0.10777777777777778
+    },
+    {
+      "e": 3,
+      "estimate": -0.1314095896092302,
+      "se": 0.011051504474777407,
+      "ci_low": -0.1529493133547552,
+      "ci_high": -0.10927536166466797,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": -0.12125000000000001
+    },
+    {
+      "e": 4,
+      "estimate": -0.12811410023787217,
+      "se": 0.009971577457570267,
+      "ci_low": -0.14779827510094706,
+      "ci_high": -0.10928015650648804,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": -0.13472222222222222
+    },
+    {
+      "e": 5,
+      "estimate": -0.15854654043089514,
+      "se": 0.010628350862311635,
+      "ci_low": -0.17902253394223966,
+      "ci_high": -0.1388727362968808,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": -0.14819444444444446
+    },
+    {
+      "e": 6,
+      "estimate": -0.16318314936895068,
+      "se": 0.011836762087887642,
+      "ci_low": -0.18777849668492397,
+      "ci_high": -0.1394082386630855,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": -0.16166666666666668
+    },
+    {
+      "e": 7,
+      "estimate": -0.19587378726275972,
+      "se": 0.01070296808375954,
+      "ci_low": -0.2167025227834546,
+      "ci_high": -0.17584212325976198,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": -0.17513888888888887
+    },
+    {
+      "e": 8,
+      "estimate": -0.20006439934959167,
+      "se": 0.010856581588803824,
+      "ci_low": -0.22156630322118984,
+      "ci_high": -0.17928033211039981,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": -0.18861111111111115
+    },
+    {
+      "e": 9,
+      "estimate": -0.1922658526283103,
+      "se": 0.009928042253192073,
+      "ci_low": -0.21211869675190215,
+      "ci_high": -0.17389324495910088,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": -0.18861111111111115
+    },
+    {
+      "e": 10,
+      "estimate": -0.18935940346937968,
+      "se": 0.01057855527853295,
+      "ci_low": -0.21038915350925252,
+      "ci_high": -0.17000569634373477,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": -0.18861111111111115
+    },
+    {
+      "e": 11,
+      "estimate": -0.18709736170121793,
+      "se": 0.010609727009313672,
+      "ci_low": -0.20638797045370114,
+      "ci_high": -0.1662715370494943,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": -0.18861111111111115
+    },
+    {
+      "e": 12,
+      "estimate": -0.19568737747595405,
+      "se": 0.010258093268935573,
+      "ci_low": -0.21804500336992658,
+      "ci_high": -0.1787445332782682,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": -0.18861111111111115
+    },
+    {
+      "e": 13,
+      "estimate": -0.19316991355872415,
+      "se": 0.011135026675713465,
+      "ci_low": -0.2153273596606539,
+      "ci_high": -0.17363388398715965,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": -0.18861111111111115
+    },
+    {
+      "e": 14,
+      "estimate": -0.18469336990952526,
+      "se": 0.011561738013996927,
+      "ci_low": -0.20667492530257137,
+      "ci_high": -0.16242821002164676,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": -0.18830985915492962
+    },
+    {
+      "e": 15,
+      "estimate": -0.19781219111224482,
+      "se": 0.009810283241475062,
+      "ci_low": -0.217795969466273,
+      "ci_high": -0.1790873444039955,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": -0.18861111111111115
+    },
+    {
+      "e": 16,
+      "estimate": -0.2033772995746627,
+      "se": 0.010420660216031052,
+      "ci_low": -0.2237373232108536,
+      "ci_high": -0.1835762584292979,
+      "n_cells": 3,
+      "reference": false,
+      "true_value": -0.18861111111111115
+    }
+  ],
+  "dropped_cells": [],
+  "comparisons": {
+    "naive_pre_post": -0.22007012112033847,
+    "twfe": {
+      "estimate": -0.16700787290884458,
+      "se": 0.0041836317361719465,
+      "ci_low": -0.1752077911117416,
+      "ci_high": -0.15880795470594758
+    },
+    "cohort_time_did": {
+      "estimate": -0.18527200635269647,
+      "se": 0.008354472989824781,
+      "ci_low": -0.20233082780248085,
+      "ci_high": -0.16894667769688973,
+      "true_value": -0.17893649004133783
+    },
+    "naive_difference": {
+      "estimate": -0.22103301920051,
+      "se": 0.010960263727720404,
+      "ci_low": -0.242515136106842,
+      "ci_high": -0.199550902294178
+    },
+    "regression": {
+      "estimate": -0.18207144275622245,
+      "se": 0.005882727834919259,
+      "ci_low": -0.1936015893126642,
+      "ci_high": -0.1705412961997807,
+      "n_rows": 2993,
+      "n_clusters": 120,
+      "se_type": "CR1 by station",
+      "station_level_estimate": -0.18195311867891098
+    },
+    "ipw": {
+      "estimate": -0.163178331572439,
+      "se": 0.012152442789524183,
+      "ci_low": -0.18828565255164126,
+      "ci_high": -0.141565942699238,
+      "n_boot": 499
+    },
+    "aipw": {
+      "estimate": -0.1659679182530774,
+      "se": 0.009887872775520124,
+      "ci_low": -0.18289172856763042,
+      "ci_high": -0.14429601632016484,
+      "n_boot": 499
+    }
+  },
+  "comparison_table": [
+    {
+      "estimator": "Naive pre/post (adopters only)",
+      "estimand": "ATT, all post-adoption weeks",
+      "role": "baseline",
+      "estimate": -0.22007012112033847,
+      "ci_low": null,
+      "ci_high": null,
+      "true_value": -0.17893649004133783,
+      "error": -0.04113363107900064
+    },
+    {
+      "estimator": "Two-way fixed effects (CR1 by station)",
+      "estimand": "ATT, all post-adoption weeks",
+      "role": "common default",
+      "estimate": -0.16700787290884458,
+      "ci_low": -0.1752077911117416,
+      "ci_high": -0.15880795470594758,
+      "true_value": -0.17893649004133783,
+      "error": 0.011928617132493241
+    },
+    {
+      "estimator": "Cohort-time DiD (bootstrap)",
+      "estimand": "ATT, all post-adoption weeks",
+      "role": "primary",
+      "estimate": -0.18527200635269647,
+      "ci_low": -0.20233082780248085,
+      "ci_high": -0.16894667769688973,
+      "true_value": -0.17893649004133783,
+      "error": -0.006335516311358647
+    },
+    {
+      "estimator": "Naive difference in means (station level)",
+      "estimand": "ATT, post window weeks >= 54",
+      "role": "baseline",
+      "estimate": -0.22103301920051,
+      "ci_low": -0.242515136106842,
+      "ci_high": -0.199550902294178,
+      "true_value": -0.18271111111111116,
+      "error": -0.03832190808939884
+    },
+    {
+      "estimator": "Regression adjustment (OLS, CR1 by station)",
+      "estimand": "ATT, post window weeks >= 54",
+      "role": "selection on observables",
+      "estimate": -0.18207144275622245,
+      "ci_low": -0.1936015893126642,
+      "ci_high": -0.1705412961997807,
+      "true_value": -0.18271111111111116,
+      "error": 0.0006396683548887117
+    },
+    {
+      "estimator": "IPW, Hajek (trimmed, bootstrap)",
+      "estimand": "ATT, post window weeks >= 54, trimmed",
+      "role": "selection on observables",
+      "estimate": -0.163178331572439,
+      "ci_low": -0.18828565255164126,
+      "ci_high": -0.141565942699238,
+      "true_value": -0.17243200000000006,
+      "error": 0.009253668427561063
+    },
+    {
+      "estimator": "AIPW, doubly robust (trimmed, bootstrap)",
+      "estimand": "ATT, post window weeks >= 54, trimmed",
+      "role": "selection on observables",
+      "estimate": -0.1659679182530774,
+      "ci_low": -0.18289172856763042,
+      "ci_high": -0.14429601632016484,
+      "true_value": -0.17243200000000006,
+      "error": 0.006464081746922645
+    }
+  ],
+  "cross_section": {
+    "estimand": "ATT, post window weeks >= 54",
+    "post_start": 54,
+    "pre_end": 29,
+    "n_stations": 120,
+    "n_dropped_incomplete": 0,
+    "features": [
+      "log1p_pre_eligible_units",
+      "log1p_pre_labor_hours",
+      "y_pre"
+    ],
+    "propensity_converged": true,
+    "naive_difference": {
+      "estimate": -0.22103301920051,
+      "se": 0.010960263727720404,
+      "ci_low": -0.242515136106842,
+      "ci_high": -0.199550902294178
+    },
+    "regression": {
+      "estimate": -0.18207144275622245,
+      "se": 0.005882727834919259,
+      "ci_low": -0.1936015893126642,
+      "ci_high": -0.1705412961997807,
+      "n_rows": 2993,
+      "n_clusters": 120,
+      "se_type": "CR1 by station",
+      "station_level_estimate": -0.18195311867891098
+    },
+    "ipw": {
+      "estimate": -0.163178331572439,
+      "se": 0.012152442789524183,
+      "ci_low": -0.18828565255164126,
+      "ci_high": -0.141565942699238,
+      "n_boot": 499
+    },
+    "aipw": {
+      "estimate": -0.1659679182530774,
+      "se": 0.009887872775520124,
+      "ci_low": -0.18289172856763042,
+      "ci_high": -0.14429601632016484,
+      "n_boot": 499
+    },
+    "ipw_untrimmed": -0.1855968155567732,
+    "aipw_untrimmed": -0.1789945421727846,
+    "overlap": {
+      "bin_edges": [
+        0.0,
+        0.05,
+        0.1,
+        0.15000000000000002,
+        0.2,
+        0.25,
+        0.30000000000000004,
+        0.35000000000000003,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6000000000000001,
+        0.65,
+        0.7000000000000001,
+        0.75,
+        0.8,
+        0.8500000000000001,
+        0.9,
+        0.9500000000000001,
+        1.0
+      ],
+      "hist_treated": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        3,
+        0,
+        2,
+        1,
+        4,
+        3,
+        2,
+        6,
+        5,
+        8,
+        10,
+        22
+      ],
+      "hist_control": [
+        10,
+        3,
+        5,
+        4,
+        2,
+        6,
+        2,
+        1,
+        4,
+        0,
+        0,
+        0,
+        3,
+        1,
+        2,
+        2,
+        1,
+        0,
+        2,
+        0
+      ],
+      "trim": [
+        0.05,
+        0.95
+      ],
+      "n_treated": 72,
+      "n_control": 48,
+      "n_trimmed_treated": 22,
+      "n_trimmed_control": 10,
+      "ess_control_weighted": 8.628419614171795,
+      "e_min_treated": 0.08880763927296055,
+      "e_max_control": 0.9335662635712768,
+      "e_min": 0.002630361894545126,
+      "e_max": 0.9995535675145562
+    },
+    "balance": [
+      {
+        "covariate": "log1p_pre_eligible_units",
+        "mean_treated": 0.5202588926521737,
+        "mean_control": -0.7803883389782585,
+        "mean_control_weighted": 0.2552796170097561,
+        "smd_before": 1.6687626934221824,
+        "smd_after": -0.15733486661053786
+      },
+      {
+        "covariate": "log1p_pre_labor_hours",
+        "mean_treated": 0.4966655555938584,
+        "mean_control": -0.744998333390793,
+        "mean_control_weighted": 0.232922915128478,
+        "smd_before": 1.5440118485157317,
+        "smd_after": -0.1433310739618464
+      },
+      {
+        "covariate": "y_pre",
+        "mean_treated": -0.3087095738266983,
+        "mean_control": 0.4630643607400516,
+        "mean_control_weighted": -0.18762336983964986,
+        "smd_before": -0.8174184010687693,
+        "smd_after": 0.061822941037927334
+      }
+    ],
+    "sd_y_post_control": 0.051522557602114494,
+    "true_value": -0.18271111111111116,
+    "true_value_trimmed": -0.17243200000000006
+  },
+  "segments": {
+    "large": {
+      "estimate": -0.21276865554793073,
+      "se": 0.01163909822565264,
+      "ci_low": -0.23513817939788118,
+      "ci_high": -0.1907640991511655,
+      "true_value": -0.19635674583122795
+    },
+    "small": {
+      "estimate": -0.1164157954504893,
+      "se": 0.012963482324047128,
+      "ci_low": -0.14221326376617802,
+      "ci_high": -0.09001052834274811,
+      "true_value": -0.12838709677419366
+    }
+  },
+  "cohorts": {
+    "30": {
+      "cohort": 30,
+      "estimate": -0.20621347718146513,
+      "se": 0.013843104956487816,
+      "ci_low": -0.23434750507776922,
+      "ci_high": -0.17872141639405734,
+      "n_cells": 49,
+      "true_value": -0.19341005967604433
+    },
+    "42": {
+      "cohort": 42,
+      "estimate": -0.1823250683705712,
+      "se": 0.01589336450827328,
+      "ci_low": -0.2110297858429438,
+      "ci_high": -0.1496601041892709,
+      "n_cells": 37,
+      "true_value": -0.17640765765765776
+    },
+    "54": {
+      "cohort": 54,
+      "estimate": -0.14869289909599878,
+      "se": 0.015166881952075903,
+      "ci_low": -0.17829514242720443,
+      "ci_high": -0.12093744465949287,
+      "n_cells": 25,
+      "true_value": -0.15438333333333334
+    }
+  },
+  "group_decisions": {
+    "segment": {
+      "large": {
+        "decision": "ROLL_OUT",
+        "failed_gates": [],
+        "reason": "Interval excludes zero in the favourable direction and the point estimate clears the practical threshold."
+      },
+      "small": {
+        "decision": "ROLL_OUT",
+        "failed_gates": [],
+        "reason": "Interval excludes zero in the favourable direction and the point estimate clears the practical threshold."
+      }
+    },
+    "cohort": {
+      "30": {
+        "decision": "ROLL_OUT",
+        "failed_gates": [],
+        "reason": "Interval excludes zero in the favourable direction and the point estimate clears the practical threshold."
+      },
+      "42": {
+        "decision": "ROLL_OUT",
+        "failed_gates": [],
+        "reason": "Interval excludes zero in the favourable direction and the point estimate clears the practical threshold."
+      },
+      "54": {
+        "decision": "ROLL_OUT",
+        "failed_gates": [],
+        "reason": "Interval excludes zero in the favourable direction and the point estimate clears the practical threshold."
+      }
+    }
+  },
+  "diagnostics": {
+    "balance": [
+      {
+        "cohort": 30,
+        "covariate": "eligible_units",
+        "smd": 1.9854640280491218
+      },
+      {
+        "cohort": 30,
+        "covariate": "labor_hours",
+        "smd": 1.9107788603939164
+      },
+      {
+        "cohort": 42,
+        "covariate": "eligible_units",
+        "smd": 1.724364521095374
+      },
+      {
+        "cohort": 42,
+        "covariate": "labor_hours",
+        "smd": 1.5345922489757242
+      },
+      {
+        "cohort": 54,
+        "covariate": "eligible_units",
+        "smd": 1.2380387267435355
+      },
+      {
+        "cohort": 54,
+        "covariate": "labor_hours",
+        "smd": 1.1007389456132313
+      }
+    ],
+    "max_abs_smd": 1.9854640280491218,
+    "pretrend": {
+      "stat": 8.823243390087868,
+      "p_value": 0.646,
+      "n_coefficients": 11
+    },
+    "placebo": {
+      "estimate": -0.007071227440175855,
+      "se": 0.007310018872787674,
+      "ci_low": -0.020120254889780687,
+      "ci_high": 0.008429089037948256,
+      "covers_zero": true
+    },
+    "trend_sensitivity": {
+      "pre_trend_slope": 0.00067300941675175,
+      "avg_post_effect": -0.16542769865961052,
+      "trend_adjusted_avg_post_effect": -0.17148478341037626,
+      "breakdown_slope": -0.01838085540662339,
+      "breakdown_ratio": 27.311438665060244
+    },
+    "cross_section_sensitivity": {
+      "target": "AIPW (station level)",
+      "evalue": {
+        "standardised_difference": -3.2212670716926146,
+        "rr_approx": 18.752986790813285,
+        "evalue_point": 36.99912410218975,
+        "evalue_ci": 25.067692682315798
+      },
+      "omitted_confounder": {
+        "rows": [
+          {
+            "gamma": 0.02,
+            "delta": 0.1,
+            "bias": 0.002,
+            "adjusted": -0.1639679182530774,
+            "explained_away": false
+          },
+          {
+            "gamma": 0.02,
+            "delta": 0.3,
+            "bias": 0.006,
+            "adjusted": -0.1599679182530774,
+            "explained_away": false
+          },
+          {
+            "gamma": 0.02,
+            "delta": 0.5,
+            "bias": 0.01,
+            "adjusted": -0.1559679182530774,
+            "explained_away": false
+          },
+          {
+            "gamma": 0.05,
+            "delta": 0.1,
+            "bias": 0.005000000000000001,
+            "adjusted": -0.1609679182530774,
+            "explained_away": false
+          },
+          {
+            "gamma": 0.05,
+            "delta": 0.3,
+            "bias": 0.015,
+            "adjusted": -0.15096791825307743,
+            "explained_away": false
+          },
+          {
+            "gamma": 0.05,
+            "delta": 0.5,
+            "bias": 0.025,
+            "adjusted": -0.14096791825307742,
+            "explained_away": false
+          },
+          {
+            "gamma": 0.1,
+            "delta": 0.1,
+            "bias": 0.010000000000000002,
+            "adjusted": -0.1559679182530774,
+            "explained_away": false
+          },
+          {
+            "gamma": 0.1,
+            "delta": 0.3,
+            "bias": 0.03,
+            "adjusted": -0.1359679182530774,
+            "explained_away": false
+          },
+          {
+            "gamma": 0.1,
+            "delta": 0.5,
+            "bias": 0.05,
+            "adjusted": -0.11596791825307741,
+            "explained_away": false
+          }
+        ],
+        "breakdown_gamma_times_delta": 0.1659679182530774,
+        "observed_covariate_shift": 0.05506510094743258,
+        "breakdown_vs_observed": 3.0140309451446794
+      }
+    },
+    "gates": {
+      "pretrend": true,
+      "placebo_covers_zero": true,
+      "overlap": true
+    },
+    "warnings": [
+      "18 missing unit-periods (0.2%)",
+      "pre-period covariate imbalance (max |SMD| = 1.99); levels are absorbed by station fixed effects, but consider covariate-conditional DiD if imbalance predicts trends",
+      "propensity trimming removed 32 stations (22 adopters); IPW/AIPW target the trimmed ATT"
+    ]
+  },
+  "decision": {
+    "decision": "ROLL_OUT",
+    "failed_gates": [],
+    "reason": "Interval excludes zero in the favourable direction and the point estimate clears the practical threshold."
+  },
+  "hillstrom": {
+    "dataset": "Hillstrom MineThatData e-mail experiment (2008), any e-mail vs no e-mail",
+    "cleaning_log": [
+      {
+        "rule": "missing_values",
+        "rows_before": 64000,
+        "rows_dropped": 0,
+        "description": "null in a required column"
+      },
+      {
+        "rule": "zip_code_spelling",
+        "rows_before": 64000,
+        "rows_dropped": 0,
+        "rows_fixed": 28776,
+        "description": "'Surburban' relabelled 'Suburban' (kept)"
+      },
+      {
+        "rule": "invalid_category",
+        "rows_before": 64000,
+        "rows_dropped": 0,
+        "description": "segment, zip_code or channel outside the documented values"
+      },
+      {
+        "rule": "invalid_binary",
+        "rows_before": 64000,
+        "rows_dropped": 0,
+        "description": "a 0/1 field holds another value"
+      },
+      {
+        "rule": "recency_out_of_range",
+        "rows_before": 64000,
+        "rows_dropped": 0,
+        "description": "recency must be an integer month in [1, 12]"
+      },
+      {
+        "rule": "negative_amount",
+        "rows_before": 64000,
+        "rows_dropped": 0,
+        "description": "negative history or spend"
+      },
+      {
+        "rule": "spend_without_conversion",
+        "rows_before": 64000,
+        "rows_dropped": 0,
+        "description": "spend > 0 recorded for a non-converting customer"
+      }
+    ],
+    "contract": {
+      "n_rows": 64000,
+      "arm_counts": {
+        "Mens E-Mail": 21307,
+        "Womens E-Mail": 21387,
+        "No E-Mail": 21306
+      }
+    },
+    "selection": {
+      "strength": 1.0,
+      "seed": 20080320,
+      "n_full": 64000,
+      "n_kept": 31961,
+      "n_kept_treated": 21258,
+      "n_kept_control": 10703
+    },
+    "outcomes": {
+      "visit": {
+        "rct_ate": {
+          "estimate": 0.06088195726098464,
+          "se": 0.002777287642805201,
+          "ci_low": 0.055438473481086444,
+          "ci_high": 0.06632544104088284,
+          "mean_treated": 0.16704923408441466,
+          "mean_control": 0.10616727682343002,
+          "n_treated": 42694,
+          "n_control": 21306
+        },
+        "benchmark_att": {
+          "estimate": 0.06280340960172578,
+          "ci_low": 0.05607477623419729,
+          "ci_high": 0.06973165878475127,
+          "note": "experimental ATT for the retained e-mailed population"
+        },
+        "estimators": {
+          "naive": {
+            "estimate": 0.10099913954713266,
+            "ci_low": 0.09332411692032973,
+            "ci_high": 0.10794713010966776,
+            "bias": 0.038195729945406875,
+            "bias_ci_low": 0.031242993623365224,
+            "bias_ci_high": 0.04403622992436242,
+            "bias_ci_covers_zero": false
+          },
+          "regression": {
+            "estimate": 0.06877277187062193,
+            "ci_low": 0.059364863802746644,
+            "ci_high": 0.07908960095264823,
+            "bias": 0.005969362268896147,
+            "bias_ci_low": -0.0028362434321599645,
+            "bias_ci_high": 0.015175232904664123,
+            "bias_ci_covers_zero": true,
+            "hc1_se": 0.0055705635951683865
+          },
+          "ipw": {
+            "estimate": 0.07180206155210188,
+            "ci_low": 0.062159964679892266,
+            "ci_high": 0.08463609133317986,
+            "bias": 0.008998651950376094,
+            "bias_ci_low": 0.000717456394788822,
+            "bias_ci_high": 0.02066404810086266,
+            "bias_ci_covers_zero": false
+          },
+          "aipw": {
+            "estimate": 0.07156799642949589,
+            "ci_low": 0.06149181130539558,
+            "ci_high": 0.08394825606908697,
+            "bias": 0.008764586827770107,
+            "bias_ci_low": 0.000620111610199779,
+            "bias_ci_high": 0.020328902274149074,
+            "bias_ci_covers_zero": false
+          }
+        },
+        "aipw_bias_reduction": 0.7705349042864916
+      },
+      "conversion": {
+        "rct_ate": {
+          "estimate": 0.004954571155268468,
+          "se": 0.0007174467033822783,
+          "ci_low": 0.0035483756166392027,
+          "ci_high": 0.006360766693897733,
+          "mean_treated": 0.010680657703658593,
+          "mean_control": 0.005726086548390125,
+          "n_treated": 42694,
+          "n_control": 21306
+        },
+        "benchmark_att": {
+          "estimate": 0.005254040211061966,
+          "ci_low": 0.0034697833498104147,
+          "ci_high": 0.007393766594681797,
+          "note": "experimental ATT for the retained e-mailed population"
+        },
+        "estimators": {
+          "naive": {
+            "estimate": 0.008025610478110796,
+            "ci_low": 0.006287341117997235,
+            "ci_high": 0.01028748327688281,
+            "bias": 0.00277157026704883,
+            "bias_ci_low": 0.0010201119570684624,
+            "bias_ci_high": 0.004440894176972122,
+            "bias_ci_covers_zero": false
+          },
+          "regression": {
+            "estimate": 0.006624087490148952,
+            "ci_low": 0.004343458788889539,
+            "ci_high": 0.009432393428277962,
+            "bias": 0.0013700472790869854,
+            "bias_ci_low": -0.0006410557240161664,
+            "bias_ci_high": 0.0034090489957317935,
+            "bias_ci_covers_zero": true,
+            "hc1_se": 0.0013655738422923178
+          },
+          "ipw": {
+            "estimate": 0.005856079214174473,
+            "ci_low": 0.0029419187048162917,
+            "ci_high": 0.009189907268409498,
+            "bias": 0.0006020390031125063,
+            "bias_ci_low": -0.002156822817725753,
+            "bias_ci_high": 0.0033083436530462664,
+            "bias_ci_covers_zero": true
+          },
+          "aipw": {
+            "estimate": 0.005831645879225175,
+            "ci_low": 0.002962374183695533,
+            "ci_high": 0.009246613125396888,
+            "bias": 0.0005776056681632089,
+            "bias_ci_low": -0.002134237718920863,
+            "bias_ci_high": 0.0032382822135256797,
+            "bias_ci_covers_zero": true
+          }
+        },
+        "aipw_bias_reduction": 0.7915962387710834
+      },
+      "spend": {
+        "rct_ate": {
+          "estimate": 0.5967960667278983,
+          "se": 0.11255620869106332,
+          "ci_low": 0.3761858976934142,
+          "ci_high": 0.8174062357623824,
+          "mean_treated": 1.2495854218391345,
+          "mean_control": 0.6527893551112361,
+          "n_treated": 42694,
+          "n_control": 21306
+        },
+        "benchmark_att": {
+          "estimate": 0.6469729772864379,
+          "ci_low": 0.3929195060229302,
+          "ci_high": 0.9562007284121877,
+          "note": "experimental ATT for the retained e-mailed population"
+        },
+        "estimators": {
+          "naive": {
+            "estimate": 0.9804595120433134,
+            "ci_low": 0.7175987344698428,
+            "ci_high": 1.2964040555426812,
+            "bias": 0.3334865347568755,
+            "bias_ci_low": 0.11389483771903933,
+            "bias_ci_high": 0.5451191599051842,
+            "bias_ci_covers_zero": false
+          },
+          "regression": {
+            "estimate": 0.8277819219071565,
+            "ci_low": 0.39059314352525115,
+            "ci_high": 1.3098115979227143,
+            "bias": 0.18080894462071861,
+            "bias_ci_low": -0.22884827950649791,
+            "bias_ci_high": 0.5046225222277458,
+            "bias_ci_covers_zero": true,
+            "hc1_se": 0.25485525192792297
+          },
+          "ipw": {
+            "estimate": 0.5303052061559462,
+            "ci_low": -0.5376854388470678,
+            "ci_high": 1.2402893093747414,
+            "bias": -0.11666777113049165,
+            "bias_ci_low": -1.1311446074835558,
+            "bias_ci_high": 0.44588393020526274,
+            "bias_ci_covers_zero": true
+          },
+          "aipw": {
+            "estimate": 0.5260947945655712,
+            "ci_low": -0.5477860823688679,
+            "ci_high": 1.2462086796018548,
+            "bias": -0.1208781827208667,
+            "bias_ci_low": -1.13723919418885,
+            "bias_ci_high": 0.4489632727702122,
+            "bias_ci_covers_zero": true
+          }
+        },
+        "aipw_bias_reduction": 0.6375320436580999
+      }
+    },
+    "n_boot": 200,
+    "alpha": 0.05,
+    "overlap": {
+      "bin_edges": [
+        0.0,
+        0.05,
+        0.1,
+        0.15000000000000002,
+        0.2,
+        0.25,
+        0.30000000000000004,
+        0.35000000000000003,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6000000000000001,
+        0.65,
+        0.7000000000000001,
+        0.75,
+        0.8,
+        0.8500000000000001,
+        0.9,
+        0.9500000000000001,
+        1.0
+      ],
+      "hist_treated": [
+        0,
+        5,
+        65,
+        138,
+        214,
+        302,
+        341,
+        443,
+        543,
+        677,
+        761,
+        906,
+        1170,
+        1402,
+        1562,
+        1843,
+        2332,
+        2986,
+        4217,
+        1351
+      ],
+      "hist_control": [
+        0,
+        52,
+        374,
+        600,
+        785,
+        780,
+        705,
+        745,
+        677,
+        771,
+        719,
+        712,
+        683,
+        681,
+        589,
+        530,
+        498,
+        427,
+        329,
+        46
+      ],
+      "trim": [
+        0.01,
+        0.99
+      ],
+      "n_treated": 21258,
+      "n_control": 10703,
+      "n_trimmed_treated": 0,
+      "n_trimmed_control": 0,
+      "ess_control_weighted": 3266.1138424553324,
+      "e_min_treated": 0.09184401827676818,
+      "e_max_control": 0.9761848007204003,
+      "e_min": 0.09184401827676818,
+      "e_max": 0.987451343499168
+    },
+    "balance": [
+      {
+        "covariate": "recency",
+        "mean_treated": -0.39081250368585174,
+        "mean_control": 0.37595104417228586,
+        "mean_control_weighted": -0.38135173357119745,
+        "smd_before": -0.8312638341243157,
+        "smd_after": -0.01025661178239957
+      },
+      {
+        "covariate": "log1p_history",
+        "mean_treated": 0.40341290957624065,
+        "mean_control": -0.39067885226767984,
+        "mean_control_weighted": 0.39112389639957607,
+        "smd_before": 0.8642257983729298,
+        "smd_after": 0.013374376531947793
+      },
+      {
+        "covariate": "newbie",
+        "mean_treated": -0.04392089817767256,
+        "mean_control": 0.04380465729622922,
+        "mean_control_weighted": -0.0413190166552811,
+        "smd_before": -0.08780696066187664,
+        "smd_after": -0.0026042959460251904
+      },
+      {
+        "covariate": "mens",
+        "mean_treated": 0.04276520462885507,
+        "mean_control": -0.04314550980271856,
+        "mean_control_weighted": 0.04391881195062517,
+        "smd_before": 0.08598537618049275,
+        "smd_after": -0.0011546098782123193
+      },
+      {
+        "covariate": "womens",
+        "mean_treated": 0.04633736329231853,
+        "mean_control": -0.05251474024184873,
+        "mean_control_weighted": 0.04077036075354888,
+        "smd_before": 0.09893944709753294,
+        "smd_after": 0.005571921420833031
+      },
+      {
+        "covariate": "zip_urban",
+        "mean_treated": 0.0063866511471012055,
+        "mean_control": 0.0025924761069872153,
+        "mean_control_weighted": 0.0010036069050863624,
+        "smd_before": 0.0037906489782849394,
+        "smd_after": 0.005378041587518099
+      },
+      {
+        "covariate": "zip_suburban",
+        "mean_treated": -0.008144579103673989,
+        "mean_control": 0.01871873859054836,
+        "mean_control_weighted": -0.0070168250734639875,
+        "smd_before": -0.02685079747330075,
+        "smd_after": -0.0011272284164431472
+      },
+      {
+        "covariate": "channel_phone",
+        "mean_treated": -0.06346651656711898,
+        "mean_control": 0.07870585501400085,
+        "mean_control_weighted": -0.07657046033711375,
+        "smd_before": -0.1423954780459346,
+        "smd_after": 0.01312450736147982
+      },
+      {
+        "covariate": "channel_web",
+        "mean_treated": -0.07375579054617325,
+        "mean_control": 0.06401004288370749,
+        "mean_control_weighted": -0.06065344643834811,
+        "smd_before": -0.13817117599444467,
+        "smd_after": -0.013140894578796362
+      }
+    ],
+    "features": [
+      "recency",
+      "log1p_history",
+      "newbie",
+      "mens",
+      "womens",
+      "zip_urban",
+      "zip_suburban",
+      "channel_phone",
+      "channel_web"
+    ]
+  }
+}

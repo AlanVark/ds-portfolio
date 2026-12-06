@@ -1,0 +1,1542 @@
+{
+  "run_id": "38a1ec205210",
+  "created_at": "2026-12-06T04:58:04+00:00",
+  "package_version": "0.1.0",
+  "config": {
+    "model": {
+      "shift_hours": 10.0,
+      "charger_window_hours": 10.0,
+      "driver_pool": 40,
+      "penalty_per_unit": 12.0,
+      "demand_mode": "penalty",
+      "min_vehicles_per_zone": 1
+    },
+    "scenarios": {
+      "n_in_sample": 500,
+      "n_extensive": 8,
+      "n_out_of_sample": 20000,
+      "correlation": 0.5,
+      "seed": 2026,
+      "breakdown_probs": [
+        0.05,
+        0.1
+      ],
+      "charger_downtime_prob": 0.25,
+      "stress_demand_multiplier": 1.2
+    },
+    "solver": {
+      "time_limit_s": 20.0,
+      "node_limit": 5000,
+      "mip_gap": 0.0001,
+      "pivot_rule": "dantzig",
+      "max_lp_iterations": 20000,
+      "seed_with_greedy": true
+    },
+    "routing": {
+      "instances": [
+        "solomon25_C101",
+        "solomon25_R101",
+        "solomon25_RC101",
+        "solomon100_C101",
+        "solomon100_R101"
+      ],
+      "distance_convention": "double",
+      "time_limit_s": 120.0,
+      "rr_iterations": 400,
+      "seed": 7,
+      "lambdas": [
+        1.0,
+        2.0
+      ],
+      "alpha1s": [
+        1.0,
+        0.5,
+        0.0
+      ],
+      "n_local_search_starts": 3
+    },
+    "analysis": {
+      "penalty_grid": [
+        3.0,
+        6.0,
+        12.0,
+        25.0,
+        50.0
+      ],
+      "ev_fixed_cost_multipliers": [
+        0.7,
+        0.85,
+        1.0,
+        1.15,
+        1.3
+      ],
+      "demand_multipliers": [
+        1.0,
+        1.2
+      ],
+      "sensitivity_time_limit_s": 30.0
+    },
+    "decision": {
+      "target_service_level": 0.98,
+      "max_gap_for_recommendation": 0.02,
+      "max_utilization_warn": 0.95
+    }
+  },
+  "data": {
+    "vehicle_types": 4,
+    "zones": 6,
+    "solomon_instances": [
+      "solomon100_C101",
+      "solomon100_R101",
+      "solomon25_C101",
+      "solomon25_R101",
+      "solomon25_RC101"
+    ],
+    "input_hash": "00d8ebfea494e824"
+  },
+  "recommendation": {
+    "status": "OPTIMAL",
+    "is_optimal": true,
+    "label": "optimal for the scenario model (within mip_gap)",
+    "solver": {
+      "method": "benders_saa",
+      "status": "OPTIMAL",
+      "objective_in_sample": 8464.138547098057,
+      "best_bound": 8464.138547098064,
+      "gap": 0.0,
+      "iterations_or_nodes": 390,
+      "runtime_s": 3.1635997899993527,
+      "limit_reason": null,
+      "time_limit_s": 20.0
+    },
+    "solver_log": [
+      {
+        "iteration": 0,
+        "phase": "lp",
+        "lower_bound": 7105.51094351643,
+        "eta_sum": 5680.375499338144,
+        "recourse_sum": 20684.643415505543
+      },
+      {
+        "iteration": 1,
+        "phase": "lp",
+        "lower_bound": 7814.16253132207,
+        "eta_sum": 4912.826102002644,
+        "recourse_sum": 6948.878255562633
+      },
+      {
+        "iteration": 2,
+        "phase": "lp",
+        "lower_bound": 8045.28891163162,
+        "eta_sum": 4703.822355306615,
+        "recourse_sum": 5327.414898273466
+      },
+      {
+        "iteration": 3,
+        "phase": "lp",
+        "lower_bound": 8198.418992233377,
+        "eta_sum": 4535.571751872194,
+        "recourse_sum": 4717.325900649284
+      },
+      {
+        "iteration": 4,
+        "phase": "lp",
+        "lower_bound": 8296.228251754223,
+        "eta_sum": 4421.415297648038,
+        "recourse_sum": 4482.759452156797
+      },
+      {
+        "iteration": 5,
+        "phase": "lp",
+        "lower_bound": 8323.527134836593,
+        "eta_sum": 4508.279657923599,
+        "recourse_sum": 4528.983795284679
+      },
+      {
+        "iteration": 6,
+        "phase": "lp",
+        "lower_bound": 8336.661716204188,
+        "eta_sum": 4524.456768829455,
+        "recourse_sum": 4528.987930190919
+      },
+      {
+        "iteration": 7,
+        "phase": "lp",
+        "lower_bound": 8338.980536238229,
+        "eta_sum": 4528.205008085063,
+        "recourse_sum": 4529.479034012559
+      },
+      {
+        "iteration": 8,
+        "phase": "lp",
+        "lower_bound": 8339.552172151512,
+        "eta_sum": 4539.348401360877,
+        "recourse_sum": 4539.569761763684
+      },
+      {
+        "iteration": 9,
+        "phase": "lp",
+        "lower_bound": 8339.659741545383,
+        "eta_sum": 4539.834781417889,
+        "recourse_sum": 4539.859352600543
+      },
+      {
+        "iteration": 10,
+        "phase": "lp",
+        "lower_bound": 8339.666409970087,
+        "eta_sum": 4541.161625281064,
+        "recourse_sum": 4541.161625281066
+      },
+      {
+        "phase": "branch_and_cut",
+        "node": 1,
+        "event": "root",
+        "bound": 8339.666409970087,
+        "incumbent": 8657.426979306083
+      },
+      {
+        "phase": "branch_and_cut",
+        "node": 181,
+        "event": "lazy_cuts",
+        "bound": 8501.86415654073,
+        "n_cuts": 5
+      },
+      {
+        "phase": "branch_and_cut",
+        "node": 280,
+        "event": "lazy_cuts",
+        "bound": 8487.324615335596,
+        "n_cuts": 2
+      },
+      {
+        "phase": "branch_and_cut",
+        "node": 297,
+        "event": "lazy_cuts",
+        "bound": 8486.236619762942,
+        "n_cuts": 1
+      },
+      {
+        "phase": "branch_and_cut",
+        "node": 300,
+        "event": "incumbent",
+        "bound": 8512.909417827683,
+        "incumbent": 8512.909417827714
+      },
+      {
+        "phase": "branch_and_cut",
+        "node": 362,
+        "event": "lazy_cuts",
+        "bound": 8482.479609039647,
+        "n_cuts": 2
+      },
+      {
+        "phase": "branch_and_cut",
+        "node": 363,
+        "event": "lazy_cuts",
+        "bound": 8463.96460896351,
+        "n_cuts": 1
+      },
+      {
+        "phase": "branch_and_cut",
+        "node": 368,
+        "event": "lazy_cuts",
+        "bound": 8464.610079532467,
+        "n_cuts": 1
+      },
+      {
+        "phase": "branch_and_cut",
+        "node": 390,
+        "event": "incumbent",
+        "bound": 8464.138547098064,
+        "incumbent": 8464.138547098064
+      }
+    ],
+    "scenario_id": "scn-7ebafe4199",
+    "evaluation_scenario_id": "scn-9bedbd6b84",
+    "plan": [
+      {
+        "vehicle_type": "large_van",
+        "zone": "north",
+        "vehicles": 3
+      },
+      {
+        "vehicle_type": "large_van",
+        "zone": "east",
+        "vehicles": 2
+      },
+      {
+        "vehicle_type": "large_van",
+        "zone": "airport",
+        "vehicles": 2
+      },
+      {
+        "vehicle_type": "small_van",
+        "zone": "central",
+        "vehicles": 3
+      },
+      {
+        "vehicle_type": "small_van",
+        "zone": "suburbs",
+        "vehicles": 3
+      },
+      {
+        "vehicle_type": "ev_van",
+        "zone": "riverside",
+        "vehicles": 3
+      },
+      {
+        "vehicle_type": "ev_van",
+        "zone": "north",
+        "vehicles": 1
+      },
+      {
+        "vehicle_type": "ev_van",
+        "zone": "east",
+        "vehicles": 2
+      },
+      {
+        "vehicle_type": "ev_van",
+        "zone": "suburbs",
+        "vehicles": 1
+      },
+      {
+        "vehicle_type": "cargo_bike",
+        "zone": "central",
+        "vehicles": 1
+      }
+    ],
+    "plan_matrix": {
+      "types": [
+        "large_van",
+        "small_van",
+        "ev_van",
+        "cargo_bike"
+      ],
+      "zones": [
+        "central",
+        "riverside",
+        "north",
+        "east",
+        "suburbs",
+        "airport"
+      ],
+      "X": [
+        [
+          0,
+          0,
+          3,
+          2,
+          0,
+          2
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          3,
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "objective_breakdown": {
+      "fixed_cost": 3772.0,
+      "variable_cost": 3968.070672208085,
+      "penalty_cost": 769.0938000000001,
+      "expected_total_cost": 8509.164472208085,
+      "total_cost_se": 15.52227923811165,
+      "operating_cost": 7740.070672208085,
+      "expected_unmet_units": 64.09115,
+      "service_level": 0.9799343377150977,
+      "prob_any_shortfall": 0.40125000000000005,
+      "utilization": 0.7479043847072878,
+      "vehicles": 21,
+      "ev_vehicles": 8
+    },
+    "constraint_slack": {
+      "availability": {
+        "large_van": 5,
+        "small_van": 8,
+        "ev_van": 3,
+        "cargo_bike": 9
+      },
+      "charger_hours": {
+        "central": 19.0,
+        "riverside": 2.0,
+        "north": 4.0,
+        "east": 8.0,
+        "suburbs": 4.0,
+        "airport": 0.0
+      },
+      "drivers": 19,
+      "capacity_minus_p50": {
+        "central": 305.0,
+        "riverside": 230.0,
+        "north": 190.0,
+        "east": 190.0,
+        "suburbs": 90.0,
+        "airport": 80.0
+      },
+      "capacity_minus_p90": {
+        "central": 65.0,
+        "riverside": 40.0,
+        "north": 10.0,
+        "east": 20.0,
+        "suburbs": -70.0,
+        "airport": -70.0
+      }
+    },
+    "validation": {
+      "violations": []
+    },
+    "assumptions": [
+      "Demand per zone is lognormal, fitted to the given P50 and P90; zones share one network factor (correlation 0.5).",
+      "Unmet units cost 12 $/unit (re-delivery / service credit proxy)",
+      "Vehicles run full-load trip-equivalents; trips/day are limited by shift length, the zone delivery window and (for EVs) range on one overnight charge.",
+      "Each EV needs its charge_hours on a zone charger within a 10 h overnight window.",
+      "Driver pool: 40; at least 1 vehicle(s) in every zone with demand.",
+      "Costs and parameters are illustrative inputs, not measured operating data."
+    ],
+    "notes": [],
+    "warnings": [],
+    "cleaning_log": [
+      {
+        "table": "vehicle_types",
+        "rule": "duplicate type name",
+        "action": "drop (keep first)",
+        "rows": 0
+      },
+      {
+        "table": "vehicle_types",
+        "rule": "missing / non-numeric value",
+        "action": "drop",
+        "rows": 0
+      },
+      {
+        "table": "vehicle_types",
+        "rule": "non-positive capacity/speed/range or negative cost",
+        "action": "drop",
+        "rows": 0
+      },
+      {
+        "table": "vehicle_types",
+        "rule": "fractional availability",
+        "action": "floor",
+        "rows": 0
+      },
+      {
+        "table": "zones",
+        "rule": "duplicate zone id",
+        "action": "drop (keep first)",
+        "rows": 0
+      },
+      {
+        "table": "zones",
+        "rule": "missing coordinates or id",
+        "action": "drop (zone cannot be planned)",
+        "rows": 0
+      },
+      {
+        "table": "zones",
+        "rule": "missing demand/window/charger value",
+        "action": "drop",
+        "rows": 0
+      },
+      {
+        "table": "zones",
+        "rule": "negative demand quantile",
+        "action": "clip to 0",
+        "rows": 0
+      },
+      {
+        "table": "zones",
+        "rule": "P90 < P50 (quantiles crossed)",
+        "action": "swap",
+        "rows": 0
+      },
+      {
+        "table": "zones",
+        "rule": "time window ready > due",
+        "action": "swap start/end",
+        "rows": 0
+      },
+      {
+        "table": "zones",
+        "rule": "negative or fractional charger count",
+        "action": "floor at 0",
+        "rows": 0
+      }
+    ],
+    "alternatives": {
+      "greedy_p90": {
+        "plan": [
+          {
+            "vehicle_type": "large_van",
+            "zone": "north",
+            "vehicles": 3
+          },
+          {
+            "vehicle_type": "large_van",
+            "zone": "east",
+            "vehicles": 2
+          },
+          {
+            "vehicle_type": "large_van",
+            "zone": "airport",
+            "vehicles": 2
+          },
+          {
+            "vehicle_type": "small_van",
+            "zone": "central",
+            "vehicles": 3
+          },
+          {
+            "vehicle_type": "small_van",
+            "zone": "riverside",
+            "vehicles": 1
+          },
+          {
+            "vehicle_type": "small_van",
+            "zone": "north",
+            "vehicles": 2
+          },
+          {
+            "vehicle_type": "small_van",
+            "zone": "east",
+            "vehicles": 2
+          },
+          {
+            "vehicle_type": "small_van",
+            "zone": "suburbs",
+            "vehicles": 4
+          },
+          {
+            "vehicle_type": "small_van",
+            "zone": "airport",
+            "vehicles": 1
+          },
+          {
+            "vehicle_type": "ev_van",
+            "zone": "riverside",
+            "vehicles": 2
+          },
+          {
+            "vehicle_type": "ev_van",
+            "zone": "east",
+            "vehicles": 1
+          },
+          {
+            "vehicle_type": "ev_van",
+            "zone": "suburbs",
+            "vehicles": 1
+          },
+          {
+            "vehicle_type": "cargo_bike",
+            "zone": "central",
+            "vehicles": 1
+          },
+          {
+            "vehicle_type": "cargo_bike",
+            "zone": "riverside",
+            "vehicles": 1
+          }
+        ],
+        "evaluation": {
+          "fixed_cost": 4339.0,
+          "variable_cost": 4073.4272387773285,
+          "penalty_cost": 297.0186,
+          "expected_total_cost": 8709.445838777328,
+          "total_cost_se": 11.099281804836448,
+          "operating_cost": 8412.427238777329,
+          "expected_unmet_units": 24.751549999999998,
+          "service_level": 0.9922507827784667,
+          "prob_any_shortfall": 0.18560000000000001,
+          "utilization": 0.6897321980413491,
+          "vehicles": 26,
+          "ev_vehicles": 6
+        },
+        "label": "heuristic alternative (validated, not optimal)"
+      },
+      "greedy_p50": {
+        "plan": [
+          {
+            "vehicle_type": "large_van",
+            "zone": "north",
+            "vehicles": 2
+          },
+          {
+            "vehicle_type": "large_van",
+            "zone": "east",
+            "vehicles": 1
+          },
+          {
+            "vehicle_type": "large_van",
+            "zone": "airport",
+            "vehicles": 1
+          },
+          {
+            "vehicle_type": "small_van",
+            "zone": "central",
+            "vehicles": 2
+          },
+          {
+            "vehicle_type": "small_van",
+            "zone": "north",
+            "vehicles": 2
+          },
+          {
+            "vehicle_type": "small_van",
+            "zone": "east",
+            "vehicles": 2
+          },
+          {
+            "vehicle_type": "small_van",
+            "zone": "suburbs",
+            "vehicles": 3
+          },
+          {
+            "vehicle_type": "small_van",
+            "zone": "airport",
+            "vehicles": 1
+          },
+          {
+            "vehicle_type": "ev_van",
+            "zone": "riverside",
+            "vehicles": 2
+          },
+          {
+            "vehicle_type": "ev_van",
+            "zone": "east",
+            "vehicles": 1
+          },
+          {
+            "vehicle_type": "ev_van",
+            "zone": "suburbs",
+            "vehicles": 1
+          },
+          {
+            "vehicle_type": "cargo_bike",
+            "zone": "central",
+            "vehicles": 2
+          },
+          {
+            "vehicle_type": "cargo_bike",
+            "zone": "riverside",
+            "vehicles": 1
+          }
+        ],
+        "evaluation": {
+          "fixed_cost": 3316.0,
+          "variable_cost": 3954.7724651915623,
+          "penalty_cost": 2299.3554000000004,
+          "expected_total_cost": 9570.127865191564,
+          "total_cost_se": 26.730259060277568,
+          "operating_cost": 7270.772465191562,
+          "expected_unmet_units": 191.61295,
+          "service_level": 0.9400098025372635,
+          "prob_any_shortfall": 0.7093000000000002,
+          "utilization": 0.857845157142857,
+          "vehicles": 21,
+          "ev_vehicles": 7
+        },
+        "label": "heuristic alternative (validated, not optimal)"
+      }
+    },
+    "approval": {
+      "required": true,
+      "note": "Recommendation only. A planner must review the plan, the assumptions and the solver status and approve it before any vehicle is booked or dispatched; this service never dispatches."
+    }
+  },
+  "comparison": [
+    {
+      "method": "greedy_p50",
+      "expected_total_cost": 9570.127865191564,
+      "total_cost_se": 26.730259060277568,
+      "fixed_cost": 3316.0,
+      "variable_cost": 3954.7724651915623,
+      "penalty_cost": 2299.3554000000004,
+      "operating_cost": 7270.772465191562,
+      "service_level": 0.9400098025372635,
+      "prob_any_shortfall": 0.7093000000000002,
+      "expected_unmet_units": 191.61295,
+      "utilization": 0.857845157142857,
+      "vehicles": 21,
+      "ev_vehicles": 7,
+      "diff_vs_ref": 1060.963392983477,
+      "diff_vs_ref_se": 12.427752385404428
+    },
+    {
+      "method": "greedy_p90",
+      "expected_total_cost": 8709.445838777328,
+      "total_cost_se": 11.099281804836448,
+      "fixed_cost": 4339.0,
+      "variable_cost": 4073.4272387773285,
+      "penalty_cost": 297.0186,
+      "operating_cost": 8412.427238777329,
+      "service_level": 0.9922507827784667,
+      "prob_any_shortfall": 0.18560000000000001,
+      "expected_unmet_units": 24.751549999999998,
+      "utilization": 0.6897321980413491,
+      "vehicles": 26,
+      "ev_vehicles": 6,
+      "diff_vs_ref": 200.28136656924352,
+      "diff_vs_ref_se": 5.089139093936518
+    },
+    {
+      "method": "deterministic_p50",
+      "expected_total_cost": 9811.949204719891,
+      "total_cost_se": 29.114494370843275,
+      "fixed_cost": 3057.0,
+      "variable_cost": 3790.7062047198906,
+      "penalty_cost": 2964.2430000000004,
+      "operating_cost": 6847.706204719891,
+      "service_level": 0.9226628806936352,
+      "prob_any_shortfall": 0.7983000000000002,
+      "expected_unmet_units": 247.02025,
+      "utilization": 0.874495771513353,
+      "vehicles": 18,
+      "ev_vehicles": 6,
+      "diff_vs_ref": 1302.7847325118053,
+      "diff_vs_ref_se": 14.91958638172226
+    },
+    {
+      "method": "deterministic_p90",
+      "expected_total_cost": 8536.385464232346,
+      "total_cost_se": 12.935830716582274,
+      "fixed_cost": 4037.0,
+      "variable_cost": 4044.1828642323453,
+      "penalty_cost": 455.2026,
+      "operating_cost": 8081.182864232345,
+      "service_level": 0.9881237611812637,
+      "prob_any_shortfall": 0.25585,
+      "expected_unmet_units": 37.933550000000004,
+      "utilization": 0.7214028457142857,
+      "vehicles": 23,
+      "ev_vehicles": 7,
+      "diff_vs_ref": 27.22099202426013,
+      "diff_vs_ref_se": 3.4261434986361214
+    },
+    {
+      "method": "stochastic_saa",
+      "expected_total_cost": 8509.164472208085,
+      "total_cost_se": 15.52227923811165,
+      "fixed_cost": 3772.0,
+      "variable_cost": 3968.070672208085,
+      "penalty_cost": 769.0938000000001,
+      "operating_cost": 7740.070672208085,
+      "service_level": 0.9799343377150977,
+      "prob_any_shortfall": 0.40125000000000005,
+      "expected_unmet_units": 64.09115,
+      "utilization": 0.7479043847072878,
+      "vehicles": 21,
+      "ev_vehicles": 8,
+      "diff_vs_ref": 0.0,
+      "diff_vs_ref_se": 0.0
+    }
+  ],
+  "extensive_vs_benders": {
+    "scenarios": 8,
+    "extensive_status": "OPTIMAL",
+    "extensive_objective": 8238.877766836598,
+    "extensive_gap": 0.0,
+    "extensive_nodes": 155,
+    "extensive_runtime_s": 5.078189233001467,
+    "benders_status": "OPTIMAL",
+    "benders_objective": 8238.877766836598,
+    "benders_runtime_s": 0.9111140990007698,
+    "relative_difference": 0.0
+  },
+  "toy_proof": {
+    "brute_force_objective": 712.0965336335103,
+    "bnb_status": "OPTIMAL",
+    "bnb_objective": 712.0965336335101,
+    "bnb_nodes": 5,
+    "benders_status": "OPTIMAL",
+    "benders_objective": 712.0965336335103,
+    "match": true,
+    "brute_force_plan": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "bnb_plan": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  },
+  "stress": [
+    {
+      "case": "baseline",
+      "expected_total_cost": 8509.164472208085,
+      "total_cost_se": 15.52227923811165,
+      "service_level": 0.9799343377150977,
+      "prob_any_shortfall": 0.40125000000000005,
+      "expected_unmet_units": 64.09115
+    },
+    {
+      "case": "breakdowns 5%",
+      "expected_total_cost": 9266.308113396939,
+      "total_cost_se": 20.530327146069364,
+      "service_level": 0.9579493380078277,
+      "prob_any_shortfall": 0.61565,
+      "expected_unmet_units": 134.3128
+    },
+    {
+      "case": "breakdowns 10%",
+      "expected_total_cost": 10141.438138111378,
+      "total_cost_se": 25.26066181354838,
+      "service_level": 0.9324857212003115,
+      "prob_any_shortfall": 0.7596000000000002,
+      "expected_unmet_units": 215.6454
+    },
+    {
+      "case": "charger downtime 25%",
+      "expected_total_cost": 10769.328959568855,
+      "total_cost_se": 26.412561993253522,
+      "service_level": 0.9151218930324342,
+      "prob_any_shortfall": 0.7552500000000002,
+      "expected_unmet_units": 271.10670000000005
+    },
+    {
+      "case": "demand x1.2",
+      "expected_total_cost": 11142.171581648876,
+      "total_cost_se": 31.84545075538137,
+      "service_level": 0.9391043129257453,
+      "prob_any_shortfall": 0.71445,
+      "expected_unmet_units": 233.40640000000002
+    },
+    {
+      "case": "combined (x1.2, 10% breakdowns, 25% chargers down)",
+      "expected_total_cost": 16844.131417495762,
+      "total_cost_se": 49.121905059025885,
+      "service_level": 0.8013757429986523,
+      "prob_any_shortfall": 0.9711500000000002,
+      "expected_unmet_units": 761.3047
+    }
+  ],
+  "frontier": [
+    {
+      "penalty_per_unit": 3.0,
+      "status": "OPTIMAL",
+      "gap": 5.022444893085325e-16,
+      "operating_cost": 4971.023894794021,
+      "service_level": 0.7606222278715783,
+      "prob_any_shortfall": 0.9999500000000002,
+      "vehicles": 11,
+      "ev_vehicles": 3,
+      "plan": [
+        [
+          0,
+          0,
+          2,
+          2,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "pareto": true
+    },
+    {
+      "penalty_per_unit": 6.0,
+      "status": "OPTIMAL",
+      "gap": 0.0,
+      "operating_cost": 7249.5679017899365,
+      "service_level": 0.9610074259463863,
+      "prob_any_shortfall": 0.5662,
+      "vehicles": 18,
+      "ev_vehicles": 3,
+      "plan": [
+        [
+          0,
+          0,
+          3,
+          3,
+          0,
+          2
+        ],
+        [
+          3,
+          1,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "pareto": true
+    },
+    {
+      "penalty_per_unit": 12.0,
+      "status": "OPTIMAL",
+      "gap": 0.0,
+      "operating_cost": 7740.070672208085,
+      "service_level": 0.9799343377150977,
+      "prob_any_shortfall": 0.40125000000000005,
+      "vehicles": 21,
+      "ev_vehicles": 8,
+      "plan": [
+        [
+          0,
+          0,
+          3,
+          2,
+          0,
+          2
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          3,
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "pareto": true
+    },
+    {
+      "penalty_per_unit": 25.0,
+      "status": "OPTIMAL",
+      "gap": 0.0,
+      "operating_cost": 8381.413761702388,
+      "service_level": 0.9943123681345843,
+      "prob_any_shortfall": 0.1582,
+      "vehicles": 24,
+      "ev_vehicles": 5,
+      "plan": [
+        [
+          0,
+          0,
+          4,
+          4,
+          0,
+          2
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "pareto": true
+    },
+    {
+      "penalty_per_unit": 50.0,
+      "status": "OPTIMAL",
+      "gap": 0.0,
+      "operating_cost": 8606.220576764104,
+      "service_level": 0.9964330317015495,
+      "prob_any_shortfall": 0.10405,
+      "vehicles": 25,
+      "ev_vehicles": 5,
+      "plan": [
+        [
+          0,
+          0,
+          4,
+          4,
+          0,
+          3
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "pareto": true
+    }
+  ],
+  "sensitivity_ev_cost": [
+    {
+      "ev_fixed_cost_multiplier": 0.7,
+      "status": "OPTIMAL",
+      "expected_total_cost": 8027.330381585674,
+      "service_level": 0.9787924563981202,
+      "vehicles": 22,
+      "ev_vehicles": 12,
+      "ev_vans": 10
+    },
+    {
+      "ev_fixed_cost_multiplier": 0.85,
+      "status": "OPTIMAL",
+      "expected_total_cost": 8293.48470234482,
+      "service_level": 0.9782490119975417,
+      "vehicles": 21,
+      "ev_vehicles": 9,
+      "ev_vans": 8
+    },
+    {
+      "ev_fixed_cost_multiplier": 1.0,
+      "status": "OPTIMAL",
+      "expected_total_cost": 8509.164472208085,
+      "service_level": 0.9799343377150977,
+      "vehicles": 21,
+      "ev_vehicles": 8,
+      "ev_vans": 7
+    },
+    {
+      "ev_fixed_cost_multiplier": 1.15,
+      "status": "OPTIMAL",
+      "expected_total_cost": 8629.221729979876,
+      "service_level": 0.9859277862013712,
+      "vehicles": 23,
+      "ev_vehicles": 1,
+      "ev_vans": 0
+    },
+    {
+      "ev_fixed_cost_multiplier": 1.3,
+      "status": "OPTIMAL",
+      "expected_total_cost": 8632.861327506698,
+      "service_level": 0.9875629408363182,
+      "vehicles": 23,
+      "ev_vehicles": 0,
+      "ev_vans": 0
+    }
+  ],
+  "sensitivity_demand": [
+    {
+      "demand_multiplier": 1.0,
+      "status": "OPTIMAL",
+      "expected_total_cost": 8509.164472208085,
+      "fixed_cost": 3772.0,
+      "service_level": 0.9799343377150977,
+      "vehicles": 21,
+      "ev_vehicles": 8,
+      "plan": [
+        [
+          0,
+          0,
+          3,
+          2,
+          0,
+          2
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          3,
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "demand_multiplier": 1.2,
+      "status": "OPTIMAL",
+      "expected_total_cost": 10136.423399363477,
+      "fixed_cost": 4605.0,
+      "service_level": 0.9847902450915058,
+      "vehicles": 25,
+      "ev_vehicles": 4,
+      "plan": [
+        [
+          0,
+          0,
+          4,
+          4,
+          0,
+          3
+        ],
+        [
+          4,
+          1,
+          1,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "routing": [
+    {
+      "instance": "solomon25_C101",
+      "customers": 25,
+      "i1_vehicles": 3,
+      "i1_distance": 211.58,
+      "ls_vehicles": 3,
+      "ls_distance": 191.81,
+      "vehicles": 3,
+      "distance_double": 191.81,
+      "distance_trunc1": 191.3,
+      "feasible_double": true,
+      "feasible_trunc1": true,
+      "runtime_s": 1.84,
+      "ref_vehicles": 3,
+      "ref_distance": 191.3,
+      "ref_convention": "trunc1",
+      "ref_kind": "optimal",
+      "ref_source": "Solomon optimal table (KDMSS)",
+      "gap_pct": 0.0,
+      "vehicle_diff": 0,
+      "comparable": true,
+      "validator": true
+    },
+    {
+      "instance": "solomon25_R101",
+      "customers": 25,
+      "i1_vehicles": 8,
+      "i1_distance": 667.07,
+      "ls_vehicles": 8,
+      "ls_distance": 618.33,
+      "vehicles": 8,
+      "distance_double": 618.33,
+      "distance_trunc1": 617.1,
+      "feasible_double": true,
+      "feasible_trunc1": true,
+      "runtime_s": 2.69,
+      "ref_vehicles": 8,
+      "ref_distance": 617.1,
+      "ref_convention": "trunc1",
+      "ref_kind": "optimal",
+      "ref_source": "Solomon optimal table (KDMSS)",
+      "gap_pct": 0.0,
+      "vehicle_diff": 0,
+      "comparable": true,
+      "validator": true
+    },
+    {
+      "instance": "solomon25_RC101",
+      "customers": 25,
+      "i1_vehicles": 4,
+      "i1_distance": 482.3,
+      "ls_vehicles": 4,
+      "ls_distance": 462.16,
+      "vehicles": 4,
+      "distance_double": 462.16,
+      "distance_trunc1": 461.1,
+      "feasible_double": true,
+      "feasible_trunc1": true,
+      "runtime_s": 3.17,
+      "ref_vehicles": 4,
+      "ref_distance": 461.1,
+      "ref_convention": "trunc1",
+      "ref_kind": "optimal",
+      "ref_source": "Solomon optimal table (KDMSS)",
+      "gap_pct": 0.0,
+      "vehicle_diff": 0,
+      "comparable": true,
+      "validator": true
+    },
+    {
+      "instance": "solomon100_C101",
+      "customers": 100,
+      "i1_vehicles": 10,
+      "i1_distance": 852.95,
+      "ls_vehicles": 10,
+      "ls_distance": 828.94,
+      "vehicles": 10,
+      "distance_double": 828.94,
+      "distance_trunc1": 827.3,
+      "feasible_double": true,
+      "feasible_trunc1": true,
+      "runtime_s": 33.26,
+      "ref_vehicles": 10,
+      "ref_distance": 828.94,
+      "ref_convention": "double",
+      "ref_kind": "best_known",
+      "ref_source": "SINTEF TOP (RT)",
+      "gap_pct": 0.0,
+      "vehicle_diff": 0,
+      "comparable": true,
+      "gap_vs_optimal_trunc1_pct": 0.0,
+      "validator": true
+    },
+    {
+      "instance": "solomon100_R101",
+      "customers": 100,
+      "i1_vehicles": 20,
+      "i1_distance": 1825.93,
+      "ls_vehicles": 20,
+      "ls_distance": 1669.27,
+      "vehicles": 19,
+      "distance_double": 1657.98,
+      "distance_trunc1": 1652.8,
+      "feasible_double": true,
+      "feasible_trunc1": true,
+      "runtime_s": 64.07,
+      "ref_vehicles": 19,
+      "ref_distance": 1650.8,
+      "ref_convention": "double",
+      "ref_kind": "best_known",
+      "ref_source": "SINTEF TOP (H)",
+      "gap_pct": 0.43,
+      "vehicle_diff": 0,
+      "comparable": true,
+      "gap_vs_optimal_trunc1_pct": 0.92,
+      "validator": true
+    }
+  ],
+  "alerts": [
+    {
+      "severity": "warn",
+      "signal": "service_level",
+      "detail": "0.9799 < target 0.98"
+    },
+    {
+      "severity": "info",
+      "signal": "stress_service_level",
+      "detail": "charger downtime 25%: 0.915"
+    },
+    {
+      "severity": "info",
+      "signal": "stress_service_level",
+      "detail": "combined (x1.2, 10% breakdowns, 25% chargers down): 0.801"
+    }
+  ],
+  "instance_parameters": [
+    {
+      "vehicle_type": "large_van",
+      "zone": "central",
+      "trips_per_day": 1,
+      "trip_km": 16.9,
+      "trip_hours": 5.06,
+      "unit_cost": 0.863
+    },
+    {
+      "vehicle_type": "large_van",
+      "zone": "riverside",
+      "trips_per_day": 1,
+      "trip_km": 27.4,
+      "trip_hours": 6.32,
+      "unit_cost": 1.092
+    },
+    {
+      "vehicle_type": "large_van",
+      "zone": "north",
+      "trips_per_day": 1,
+      "trip_km": 46.8,
+      "trip_hours": 8.16,
+      "unit_cost": 1.435
+    },
+    {
+      "vehicle_type": "large_van",
+      "zone": "east",
+      "trips_per_day": 1,
+      "trip_km": 48.1,
+      "trip_hours": 8.51,
+      "unit_cost": 1.496
+    },
+    {
+      "vehicle_type": "large_van",
+      "zone": "suburbs",
+      "trips_per_day": 0,
+      "trip_km": 64.5,
+      "trip_hours": 10.58,
+      "unit_cost": 1.869
+    },
+    {
+      "vehicle_type": "large_van",
+      "zone": "airport",
+      "trips_per_day": 1,
+      "trip_km": 65.7,
+      "trip_hours": 8.08,
+      "unit_cost": 1.464
+    },
+    {
+      "vehicle_type": "small_van",
+      "zone": "central",
+      "trips_per_day": 3,
+      "trip_km": 16.9,
+      "trip_hours": 3.15,
+      "unit_cost": 0.877
+    },
+    {
+      "vehicle_type": "small_van",
+      "zone": "riverside",
+      "trips_per_day": 2,
+      "trip_km": 27.4,
+      "trip_hours": 4.0,
+      "unit_cost": 1.128
+    },
+    {
+      "vehicle_type": "small_van",
+      "zone": "north",
+      "trips_per_day": 1,
+      "trip_km": 46.8,
+      "trip_hours": 5.27,
+      "unit_cost": 1.516
+    },
+    {
+      "vehicle_type": "small_van",
+      "zone": "east",
+      "trips_per_day": 1,
+      "trip_km": 48.1,
+      "trip_hours": 5.49,
+      "unit_cost": 1.577
+    },
+    {
+      "vehicle_type": "small_van",
+      "zone": "suburbs",
+      "trips_per_day": 1,
+      "trip_km": 64.5,
+      "trip_hours": 6.86,
+      "unit_cost": 1.984
+    },
+    {
+      "vehicle_type": "small_van",
+      "zone": "airport",
+      "trips_per_day": 1,
+      "trip_km": 65.7,
+      "trip_hours": 5.42,
+      "unit_cost": 1.609
+    },
+    {
+      "vehicle_type": "ev_van",
+      "zone": "central",
+      "trips_per_day": 2,
+      "trip_km": 16.9,
+      "trip_hours": 3.88,
+      "unit_cost": 0.817
+    },
+    {
+      "vehicle_type": "ev_van",
+      "zone": "riverside",
+      "trips_per_day": 2,
+      "trip_km": 27.4,
+      "trip_hours": 4.89,
+      "unit_cost": 1.035
+    },
+    {
+      "vehicle_type": "ev_van",
+      "zone": "north",
+      "trips_per_day": 1,
+      "trip_km": 46.8,
+      "trip_hours": 6.39,
+      "unit_cost": 1.361
+    },
+    {
+      "vehicle_type": "ev_van",
+      "zone": "east",
+      "trips_per_day": 1,
+      "trip_km": 48.1,
+      "trip_hours": 6.66,
+      "unit_cost": 1.418
+    },
+    {
+      "vehicle_type": "ev_van",
+      "zone": "suburbs",
+      "trips_per_day": 1,
+      "trip_km": 64.5,
+      "trip_hours": 8.31,
+      "unit_cost": 1.773
+    },
+    {
+      "vehicle_type": "ev_van",
+      "zone": "airport",
+      "trips_per_day": 1,
+      "trip_km": 65.7,
+      "trip_hours": 6.48,
+      "unit_cost": 1.394
+    },
+    {
+      "vehicle_type": "cargo_bike",
+      "zone": "central",
+      "trips_per_day": 3,
+      "trip_km": 16.9,
+      "trip_hours": 2.25,
+      "unit_cost": 1.258
+    },
+    {
+      "vehicle_type": "cargo_bike",
+      "zone": "riverside",
+      "trips_per_day": 2,
+      "trip_km": 27.4,
+      "trip_hours": 3.18,
+      "unit_cost": 1.778
+    },
+    {
+      "vehicle_type": "cargo_bike",
+      "zone": "north",
+      "trips_per_day": 0,
+      "trip_km": 46.8,
+      "trip_hours": 4.77,
+      "unit_cost": 2.671
+    },
+    {
+      "vehicle_type": "cargo_bike",
+      "zone": "east",
+      "trips_per_day": 0,
+      "trip_km": 48.1,
+      "trip_hours": 4.93,
+      "unit_cost": 2.761
+    },
+    {
+      "vehicle_type": "cargo_bike",
+      "zone": "suburbs",
+      "trips_per_day": 0,
+      "trip_km": 64.5,
+      "trip_hours": 6.4,
+      "unit_cost": 3.583
+    },
+    {
+      "vehicle_type": "cargo_bike",
+      "zone": "airport",
+      "trips_per_day": 0,
+      "trip_km": 65.7,
+      "trip_hours": 5.88,
+      "unit_cost": 3.296
+    }
+  ],
+  "scenario_ids": {
+    "in_sample": "scn-7ebafe4199",
+    "test": "scn-9bedbd6b84",
+    "extensive": "scn-0e841000ff"
+  },
+  "runtime_s": 158.2105990559994
+}

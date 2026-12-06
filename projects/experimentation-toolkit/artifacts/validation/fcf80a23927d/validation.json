@@ -1,0 +1,605 @@
+{
+  "validation_id": "fcf80a23927d",
+  "package_version": "0.1.0",
+  "config": {
+    "seed": 20261205,
+    "reps": 2000,
+    "n_per_arm": 200,
+    "power_reps": 1000,
+    "effect_size_d": 0.25,
+    "cluster_count": 40,
+    "cluster_size": 25,
+    "icc": 0.05,
+    "cuped_rho": 0.7,
+    "peeking_reps": 10000,
+    "peeking_looks": [
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "n_per_look": 50,
+    "permutation_reps": 300,
+    "alpha": 0.05
+  },
+  "timings_s": {
+    "type_one_error": 22.69,
+    "power": 0.89,
+    "cuped": 0.48,
+    "peeking": 2.31,
+    "srm": 0.05,
+    "missingness": 0.23,
+    "multiplicity": 4.2
+  },
+  "type_one_error": [
+    {
+      "test": "welch_t",
+      "scenario": "normal, n=(n/2, n), SD ratio 2 (smaller arm noisier)",
+      "seed": 20261205,
+      "expected_valid": true,
+      "rate": 0.048,
+      "mc_se": 0.0047799581588126895,
+      "reps": 2000,
+      "calibrated": true,
+      "tolerance_3se": 0.014620191517213447,
+      "valid_at_level": true
+    },
+    {
+      "test": "student_t",
+      "scenario": "same data: pooled variance (wrong model)",
+      "seed": 20262205,
+      "expected_valid": false,
+      "rate": 0.106,
+      "mc_se": 0.0068834584330843464,
+      "reps": 2000,
+      "calibrated": false,
+      "tolerance_3se": 0.014620191517213447,
+      "valid_at_level": false
+    },
+    {
+      "test": "welch_t",
+      "scenario": "lognormal (heavy right tail)",
+      "seed": 20263205,
+      "expected_valid": true,
+      "rate": 0.0495,
+      "mc_se": 0.004850244839180801,
+      "reps": 2000,
+      "calibrated": true,
+      "tolerance_3se": 0.014620191517213447,
+      "valid_at_level": true
+    },
+    {
+      "test": "two_proportion_z",
+      "scenario": "p = 0.10",
+      "seed": 20264205,
+      "expected_valid": true,
+      "rate": 0.0495,
+      "mc_se": 0.004850244839180801,
+      "reps": 2000,
+      "calibrated": true,
+      "tolerance_3se": 0.014620191517213447,
+      "valid_at_level": true
+    },
+    {
+      "test": "fisher_exact",
+      "scenario": "n = 40 per arm, p = 0.05 (sparse cells)",
+      "seed": 20265205,
+      "expected_valid": true,
+      "rate": 0.0045,
+      "mc_se": 0.0014966211945579282,
+      "reps": 2000,
+      "calibrated": false,
+      "tolerance_3se": 0.014620191517213447,
+      "valid_at_level": true
+    },
+    {
+      "test": "chi2_independence",
+      "scenario": "3 arms x binary, p = 0.2",
+      "seed": 20266205,
+      "expected_valid": true,
+      "rate": 0.045,
+      "mc_se": 0.004635461142108733,
+      "reps": 2000,
+      "calibrated": true,
+      "tolerance_3se": 0.014620191517213447,
+      "valid_at_level": true
+    },
+    {
+      "test": "mann_whitney_u",
+      "scenario": "normal",
+      "seed": 20267205,
+      "expected_valid": true,
+      "rate": 0.056,
+      "mc_se": 0.005141206084179081,
+      "reps": 2000,
+      "calibrated": true,
+      "tolerance_3se": 0.014620191517213447,
+      "valid_at_level": true
+    },
+    {
+      "test": "paired_t",
+      "scenario": "pre/post, rho = 0.6",
+      "seed": 20268205,
+      "expected_valid": true,
+      "rate": 0.05,
+      "mc_se": 0.004873397172404482,
+      "reps": 2000,
+      "calibrated": true,
+      "tolerance_3se": 0.014620191517213447,
+      "valid_at_level": true
+    },
+    {
+      "test": "mcnemar",
+      "scenario": "paired binary, p = 0.3",
+      "seed": 20269205,
+      "expected_valid": true,
+      "rate": 0.0405,
+      "mc_se": 0.004407933189148856,
+      "reps": 2000,
+      "calibrated": true,
+      "tolerance_3se": 0.014620191517213447,
+      "valid_at_level": true
+    },
+    {
+      "test": "poisson_exact",
+      "scenario": "Poisson counts, varying exposure",
+      "seed": 20270205,
+      "expected_valid": true,
+      "rate": 0.047,
+      "mc_se": 0.00473238840333293,
+      "reps": 2000,
+      "calibrated": true,
+      "tolerance_3se": 0.014620191517213447,
+      "valid_at_level": true
+    },
+    {
+      "test": "poisson_exact (naive)",
+      "scenario": "overdispersed counts (NB, k = 1), Poisson SE",
+      "seed": 20271205,
+      "expected_valid": false,
+      "rate": 0.273,
+      "mc_se": 0.009961701661864804,
+      "reps": 2000,
+      "calibrated": false,
+      "tolerance_3se": 0.014620191517213447,
+      "valid_at_level": false
+    },
+    {
+      "test": "quasi_poisson",
+      "scenario": "overdispersed counts (NB, k = 1), dispersion-corrected",
+      "seed": 20272205,
+      "expected_valid": true,
+      "rate": 0.054,
+      "mc_se": 0.005053909377897471,
+      "reps": 2000,
+      "calibrated": true,
+      "tolerance_3se": 0.014620191517213447,
+      "valid_at_level": true
+    },
+    {
+      "test": "delta_ratio",
+      "scenario": "clicks/views per user (user-randomized)",
+      "seed": 20273205,
+      "expected_valid": true,
+      "rate": 0.0495,
+      "mc_se": 0.004850244839180801,
+      "reps": 2000,
+      "calibrated": true,
+      "tolerance_3se": 0.014620191517213447,
+      "valid_at_level": true
+    },
+    {
+      "test": "naive per-event z",
+      "scenario": "same data treating views as independent",
+      "seed": 20274205,
+      "expected_valid": false,
+      "rate": 0.08,
+      "mc_se": 0.00606630035524124,
+      "reps": 2000,
+      "calibrated": false,
+      "tolerance_3se": 0.014620191517213447,
+      "valid_at_level": false
+    },
+    {
+      "test": "ols_hc1",
+      "scenario": "heteroskedastic errors with a covariate",
+      "seed": 20275205,
+      "expected_valid": true,
+      "rate": 0.0565,
+      "mc_se": 0.005162739098579358,
+      "reps": 2000,
+      "calibrated": true,
+      "tolerance_3se": 0.014620191517213447,
+      "valid_at_level": true
+    },
+    {
+      "test": "welch_t (naive)",
+      "scenario": "cluster-randomized, 40 clusters x 25, ICC 0.05",
+      "seed": 20276205,
+      "expected_valid": false,
+      "rate": 0.1925,
+      "mc_se": 0.008816001077586141,
+      "reps": 2000,
+      "calibrated": false,
+      "tolerance_3se": 0.014620191517213447,
+      "valid_at_level": false
+    },
+    {
+      "test": "ols_cr1",
+      "scenario": "same data, cluster-robust SEs",
+      "seed": 20277205,
+      "expected_valid": true,
+      "rate": 0.051,
+      "mc_se": 0.004919298730510275,
+      "reps": 2000,
+      "calibrated": true,
+      "tolerance_3se": 0.014620191517213447,
+      "valid_at_level": true
+    },
+    {
+      "test": "cluster_means_welch",
+      "scenario": "same data, cluster means",
+      "seed": 20278205,
+      "expected_valid": true,
+      "rate": 0.05,
+      "mc_se": 0.004873397172404482,
+      "reps": 2000,
+      "calibrated": true,
+      "tolerance_3se": 0.014620191517213447,
+      "valid_at_level": true
+    },
+    {
+      "test": "cuped_welch",
+      "scenario": "pre-period covariate rho = 0.7",
+      "seed": 20279205,
+      "expected_valid": true,
+      "rate": 0.055,
+      "mc_se": 0.005097793640389928,
+      "reps": 2000,
+      "calibrated": true,
+      "tolerance_3se": 0.014620191517213447,
+      "valid_at_level": true
+    },
+    {
+      "test": "permutation",
+      "scenario": "lognormal, 500 permutations",
+      "seed": 20280205,
+      "expected_valid": true,
+      "rate": 0.05,
+      "mc_se": 0.012583057392117916,
+      "reps": 300,
+      "calibrated": true,
+      "tolerance_3se": 0.03774917217635375,
+      "valid_at_level": true
+    }
+  ],
+  "power": [
+    {
+      "metric": "continuous",
+      "n_per_arm": 50,
+      "effect": 0.25,
+      "seed": 20311205,
+      "analytic": 0.23952699321850016,
+      "rate": 0.222,
+      "mc_se": 0.013142145943490356,
+      "reps": 1000
+    },
+    {
+      "metric": "continuous",
+      "n_per_arm": 100,
+      "effect": 0.25,
+      "seed": 20311206,
+      "analytic": 0.4238905412544253,
+      "rate": 0.399,
+      "mc_se": 0.015485444778888335,
+      "reps": 1000
+    },
+    {
+      "metric": "continuous",
+      "n_per_arm": 200,
+      "effect": 0.25,
+      "seed": 20311207,
+      "analytic": 0.7054180011138003,
+      "rate": 0.687,
+      "mc_se": 0.014663935351739654,
+      "reps": 1000
+    },
+    {
+      "metric": "continuous",
+      "n_per_arm": 400,
+      "effect": 0.25,
+      "seed": 20311208,
+      "analytic": 0.9424375431875084,
+      "rate": 0.944,
+      "mc_se": 0.007270763371201131,
+      "reps": 1000
+    },
+    {
+      "metric": "binary",
+      "n_per_arm": 250,
+      "effect": 0.03,
+      "seed": 20321205,
+      "analytic": 0.1828031322389298,
+      "rate": 0.192,
+      "mc_se": 0.012455360291858283,
+      "reps": 1000
+    },
+    {
+      "metric": "binary",
+      "n_per_arm": 500,
+      "effect": 0.03,
+      "seed": 20321206,
+      "analytic": 0.31816306064719707,
+      "rate": 0.32,
+      "mc_se": 0.014751271131668619,
+      "reps": 1000
+    },
+    {
+      "metric": "binary",
+      "n_per_arm": 1000,
+      "effect": 0.03,
+      "seed": 20321207,
+      "analytic": 0.556852915971467,
+      "rate": 0.572,
+      "mc_se": 0.015646597074124458,
+      "reps": 1000
+    },
+    {
+      "metric": "binary",
+      "n_per_arm": 2000,
+      "effect": 0.03,
+      "seed": 20321208,
+      "analytic": 0.8449195312242875,
+      "rate": 0.866,
+      "mc_se": 0.010772372069326236,
+      "reps": 1000
+    }
+  ],
+  "cuped": {
+    "reps": 500,
+    "seed": 20331205,
+    "rho": 0.7,
+    "n_per_arm": 200,
+    "true_effect": 0.25,
+    "theory_variance_reduction": 0.48999999999999994,
+    "mean_in_sample_variance_reduction": 0.48174314285300723,
+    "estimator_variance_ratio": 0.4789227638006081,
+    "measured_variance_reduction": 0.5210772361993918,
+    "bias_unadjusted": -0.006395928592778599,
+    "bias_cuped": -0.006754720930551655,
+    "bias_cuped_mc_se": 0.003054698643839912,
+    "power_unadjusted": {
+      "rate": 0.662,
+      "mc_se": 0.02115447943108031,
+      "reps": 500
+    },
+    "power_cuped": {
+      "rate": 0.942,
+      "mc_se": 0.010453324829928518,
+      "reps": 500
+    }
+  },
+  "peeking": [
+    {
+      "looks": 1,
+      "seed": 20341205,
+      "reps": 10000,
+      "n_per_look": 50,
+      "naive_peeking": {
+        "rate": 0.054,
+        "mc_se": 0.002260176984220484
+      },
+      "fixed_horizon": {
+        "rate": 0.054,
+        "mc_se": 0.002260176984220484
+      },
+      "alpha_spending": {
+        "rate": 0.054,
+        "mc_se": 0.002260176984220484
+      },
+      "bounds": [
+        1.959963984540054
+      ]
+    },
+    {
+      "looks": 2,
+      "seed": 20341206,
+      "reps": 10000,
+      "n_per_look": 50,
+      "naive_peeking": {
+        "rate": 0.0886,
+        "mc_se": 0.00284165515149182
+      },
+      "fixed_horizon": {
+        "rate": 0.056,
+        "mc_se": 0.0022992172581119863
+      },
+      "alpha_spending": {
+        "rate": 0.0561,
+        "mc_se": 0.002301147322532827
+      },
+      "bounds": [
+        2.962588042727569,
+        1.9685956405931213
+      ]
+    },
+    {
+      "looks": 5,
+      "seed": 20341207,
+      "reps": 10000,
+      "n_per_look": 50,
+      "naive_peeking": {
+        "rate": 0.1515,
+        "mc_se": 0.003585355630896327
+      },
+      "fixed_horizon": {
+        "rate": 0.0533,
+        "mc_se": 0.002246310530625719
+      },
+      "alpha_spending": {
+        "rate": 0.055,
+        "mc_se": 0.0022798026230355993
+      },
+      "bounds": [
+        4.876884948790766,
+        3.35701192156794,
+        2.6802800645511793,
+        2.2898167677321934,
+        2.031032043334549
+      ]
+    },
+    {
+      "looks": 10,
+      "seed": 20341208,
+      "reps": 10000,
+      "n_per_look": 50,
+      "naive_peeking": {
+        "rate": 0.197,
+        "mc_se": 0.003977323220458705
+      },
+      "fixed_horizon": {
+        "rate": 0.0469,
+        "mc_se": 0.002114246674349992
+      },
+      "alpha_spending": {
+        "rate": 0.0469,
+        "mc_se": 0.002114246674349992
+      },
+      "bounds": [
+        6.991351707077422,
+        4.876885152824906,
+        3.9296822965419365,
+        3.3670790834473836,
+        2.9893298313925243,
+        2.7148089547437433,
+        2.504077275097731,
+        2.3358290391288277,
+        2.1975032889266366,
+        2.081175752651726
+      ]
+    },
+    {
+      "looks": 20,
+      "seed": 20341209,
+      "reps": 10000,
+      "n_per_look": 50,
+      "naive_peeking": {
+        "rate": 0.2503,
+        "mc_se": 0.00433185768464293
+      },
+      "fixed_horizon": {
+        "rate": 0.051,
+        "mc_se": 0.0021999772726098788
+      },
+      "alpha_spending": {
+        "rate": 0.0519,
+        "mc_se": 0.0022182513383293607
+      },
+      "bounds": [
+        9.95514557745585,
+        6.991351707077959,
+        5.669682616713153,
+        4.877852529977517,
+        4.338265705537092,
+        3.9427792568112867,
+        3.6379363456853735,
+        3.3940494005945467,
+        3.193319761944249,
+        3.0244108193062074,
+        2.8797383630244715,
+        2.754020328412235,
+        2.643453491529918,
+        2.545222027255231,
+        2.4571913286338702,
+        2.377710118895661,
+        2.3054784400417114,
+        2.2394571303537205,
+        2.1788042371829865,
+        2.122829390496639
+      ]
+    }
+  ],
+  "srm": {
+    "seed": 20351205,
+    "threshold": 0.001,
+    "false_alarm": {
+      "n_total": 20000,
+      "rate": 0.0025,
+      "mc_se": 0.001116635571706365,
+      "reps": 2000
+    },
+    "detection_1pct_loss": {
+      "n_total": 1000000,
+      "rate": 0.966,
+      "mc_se": 0.008104813384649892,
+      "reps": 500
+    }
+  },
+  "missingness": [
+    {
+      "mechanism": "treatment MCAR, control MCAR, 20% missing",
+      "reps": 500,
+      "seed": 20361205,
+      "true_effect": 0.25,
+      "bias": 0.007814064605955184,
+      "bias_mc_se": 0.004994413042530689,
+      "ci_coverage": {
+        "rate": 0.948,
+        "mc_se": 0.009929350431926557,
+        "reps": 500
+      }
+    },
+    {
+      "mechanism": "treatment MNAR, control MCAR, 20% missing",
+      "reps": 500,
+      "seed": 20361206,
+      "true_effect": 0.25,
+      "bias": -0.29872858822127873,
+      "bias_mc_se": 0.0052266498177288515,
+      "ci_coverage": {
+        "rate": 0.244,
+        "mc_se": 0.019207498535728174,
+        "reps": 500
+      }
+    }
+  ],
+  "multiplicity": {
+    "k": 10,
+    "reps": 1000,
+    "seed": 20371205,
+    "endpoint_correlation": 0.3,
+    "fwer_all_null": {
+      "none": {
+        "rate": 0.341,
+        "mc_se": 0.01499063040702425,
+        "reps": 1000
+      },
+      "bonferroni": {
+        "rate": 0.04,
+        "mc_se": 0.0061967733539318665,
+        "reps": 1000
+      },
+      "holm": {
+        "rate": 0.04,
+        "mc_se": 0.0061967733539318665,
+        "reps": 1000
+      },
+      "bh": {
+        "rate": 0.041,
+        "mc_se": 0.006270486424512854,
+        "reps": 1000
+      }
+    },
+    "bh_fdr_5_true_effects": 0.028919444444444446,
+    "bh_fdr_mc_se": 0.0031323146229076354,
+    "average_power_bh": 0.7524000000000001,
+    "average_power_holm": 0.6196
+  },
+  "summary": {
+    "valid_tests_at_level": 16,
+    "valid_tests_total": 16,
+    "naive_analyses_over_rejecting": 4,
+    "naive_analyses_total": 4
+  }
+}

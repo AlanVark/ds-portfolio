@@ -1,0 +1,104 @@
+# Churn decision engine: default run configuration.
+# Every field is validated by churn_engine.config.Config (strict: unknown keys are rejected).
+
+data:
+  transactions_path: data/raw/online_retail_II.csv.gz   # or the original .xlsx (both sheets are read)
+  hillstrom_path: data/raw/hillstrom.csv
+  sheet_boundary_gap_days: 1.0       # a backwards jump in InvoiceDate larger than this starts a new sheet
+
+cleaning:
+  # Non-product StockCodes (postage, fees, manual lines, samples, bad debt, charity, pads, vouchers)
+  non_product_codes: [POST, DOT, M, m, C2, C3, D, S, B, BANK CHARGES, ADJUST, ADJUST2, AMAZONFEE, PADS,
+                      CRUK, GIFT]
+  non_product_patterns: ["^TEST", "^gift_0001"]
+  max_line_quantity: 10000           # single lines above this are bulk keying errors (e.g. 80,995 units)
+  country_map:
+    EIRE: Ireland
+    RSA: South Africa
+    USA: United States
+    Unspecified: Unknown
+    European Community: Unknown
+    Korea: South Korea
+
+privacy:
+  salt_env: CHURN_ID_SALT            # production: set this secret in the environment
+  demo_salt: public-portfolio-demo-salt
+  hash_chars: 16
+
+snapshots:
+  first_asof: 2010-03-01             # leaves 3 months of history before the first snapshot
+  freq_months: 1
+  horizon_days: 90                   # churn = no order in [asof, asof + 90d)
+  active_window_days: 365            # population: customers with an order in the prior 365 days
+  tenure_cap_days: 365               # tenure is left-censored by the data start; cap keeps train/score comparable
+
+split:
+  n_test_snapshots: 4                # latest mature snapshots
+  n_calib_snapshots: 2               # before test, label windows purged
+  group_holdout_share: 0.3           # customer-grouped variant: unseen customers
+
+features:
+  top_countries: 6                   # others -> country_other (also unseen countries at scoring)
+  forbidden_features: [customer_key, churned, asof, Customer ID, next_purchase_days]
+
+models:
+  class_weight: balanced
+  seed: 2026
+  champion_metric: pr_auc            # chosen on calibration snapshots, never on test
+  logistic: {l2: 1.0, max_iter: 50, tol: 1.0e-8}
+  forest: {n_trees: 60, max_depth: 8, min_leaf: 20, max_features: 0.5, sample_frac: 0.7, n_bins: 32}
+  gbm: {n_trees: 200, learning_rate: 0.05, max_depth: 4, min_leaf: 50, l2: 1.0, subsample: 0.8, n_bins: 64}
+
+calibration:
+  method: auto                       # auto = Platt vs isotonic by cross-fitted Brier
+  n_bins: 10
+
+evaluation:
+  top_k_fracs: [0.05, 0.1, 0.2, 0.3]
+  n_boot: 200                        # customer-cluster bootstrap
+  alpha: 0.05
+
+explain:
+  n_permutations: 32
+  n_background: 100
+  n_global_sample: 200
+  top_reasons: 3
+
+decision:                            # ALL money values are illustrative assumptions
+  budget_offers: 500
+  cost_per_offer: 5.0
+  assumed_save_rate: 0.10
+  margin_rate: 0.25
+  holdout_share: 0.2                 # random no-offer control inside every wave
+  min_p_churn: 0.0
+
+uplift:                              # Hillstrom randomized email test (never used as churn labels)
+  treatment_arm: Mens E-Mail
+  control_arm: No E-Mail
+  outcome: visit
+  holdout_share: 0.5
+  budget_frac: 0.2
+  n_boot: 200
+  seed: 11
+  gbm: {n_trees: 60, learning_rate: 0.05, max_depth: 2, min_leaf: 500, l2: 5.0, subsample: 0.8, n_bins: 32}
+
+experiment:
+  alpha: 0.05
+  power: 0.8
+  relative_mde: 0.10                 # detect a 10% relative reduction in churn among targeted customers
+  srm_p_min: 0.001
+
+monitoring:
+  psi_warn: 0.10
+  psi_alert: 0.25
+  psi_bins: 10
+  max_unknown_category_rate: 0.05
+  max_staleness_days: 35
+
+synthetic:
+  n_customers: 1500
+  start: 2009-12-01
+  end: 2011-12-09
+  dirty_rows: true
+  seed: 7
+  n_hillstrom: 20000

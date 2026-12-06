@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alan Varkey · Applied data science portfolio</title>
+<meta name="description" content="Eight production-style data science projects on public and synthetic data: causal inference, forecasting, optimization, reliability, experimentation, churn and uplift, KPI diagnostics and grounded GenAI evaluation.">
+<meta name="author" content="Alan Varkey">
+<link rel="canonical" href="https://alanvark.github.io/ds-portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alan Varkey · Applied data science portfolio">
+<meta property="og:description" content="Eight tested, reproducible data science projects: causal inference, forecasting, optimization, reliability, experimentation, churn and uplift, KPI diagnostics, grounded GenAI.">
+<meta property="og:url" content="https://alanvark.github.io/ds-portfolio/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page-bg: #FFFFFF; --page-ink: #111111; --page-display: #000000; --page-rule: #E6E6E3;
+    --page-muted: #5F5F5B; --page-signal: #0066FF;
+    --page-sans: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
+    --page-mono: "IBM Plex Mono", Consolas, ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--page-bg); color: var(--page-ink); font: 16px/1.55 var(--page-sans); }
+  a { color: var(--page-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--page-signal); }
+  code { font-family: var(--page-mono); font-size: 13px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+  .grid > * { min-width: 0; }
+  header.top { border-bottom: 1px solid var(--page-rule); }
+  header.top .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 18px; padding-bottom: 18px; flex-wrap: wrap; }
+  .name { font-weight: 600; text-decoration: none; }
+  nav a { margin-left: 20px; font-size: 14px; text-decoration: none; }
+  nav a:first-child { margin-left: 0; }
+
+  .hero { padding: 72px 0 48px; border-bottom: 1px solid var(--page-rule); }
+  .hero h1 { grid-column: 1 / 12; margin: 0; font-weight: 800; color: var(--page-display);
+             font-size: clamp(38px, 7vw, 100px); line-height: 0.98; letter-spacing: -0.03em; }
+  .hero p { grid-column: 1 / 8; margin: 32px 0 0; font-size: 19px; }
+  .hero .facts { grid-column: 9 / 13; margin-top: 32px; font: 14px/1.7 var(--page-mono); color: var(--page-muted); align-self: end; }
+  .hero .facts b { color: var(--page-ink); font-weight: 500; font-size: 28px; display: block; line-height: 1.1; }
+  .hero .facts div { margin-bottom: 14px; }
+
+  section, article.proj { padding: 52px 0; border-bottom: 1px solid var(--page-rule); }
+  .label { grid-column: 1 / 4; font: 13px/1.4 var(--page-mono); color: var(--page-muted); padding-top: 6px; }
+  .label .num { display: block; font-size: clamp(44px, 6vw, 72px); line-height: 1; color: var(--page-display); font-weight: 500; letter-spacing: -0.04em; margin-bottom: 10px; }
+  .body { grid-column: 4 / 13; }
+  h2 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 34px); line-height: 1.15; letter-spacing: -0.01em; font-weight: 600; }
+  h4 { margin: 0 0 8px; font: 12px/1.4 var(--page-mono); color: var(--page-muted); font-weight: 400; }
+  p { margin: 0 0 14px; max-width: 72ch; }
+  .decision { color: var(--page-muted); }
+  .headline { font-size: 19px; line-height: 1.45; max-width: 64ch; }
+
+  .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--page-ink); margin: 26px 0 24px; }
+  .m { padding: 14px 16px 16px 0; border-bottom: 1px solid var(--page-rule); }
+  .m .k { font: 12px/1.35 var(--page-mono); color: var(--page-muted); min-height: 32px; }
+  .m .v { font: 500 clamp(18px, 2vw, 24px)/1.15 var(--page-mono); font-variant-numeric: tabular-nums; margin: 6px 0; }
+  .m .n { font-size: 12px; color: var(--page-muted); line-height: 1.4; }
+  .metrics .m:first-child .v { color: var(--page-signal); }
+
+  .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 32px; margin-bottom: 18px; }
+  ul.data { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  ul.data li { padding: 6px 0; border-bottom: 1px solid var(--page-rule); }
+  .tag { display: inline-block; font: 11px/1 var(--page-mono); padding: 3px 6px; margin-right: 8px; border: 1px solid var(--page-ink); vertical-align: 1px; }
+  .tag.real { background: var(--page-ink); color: var(--page-bg); }
+  .methods { font-size: 14px; color: var(--page-ink); }
+  .links a { font: 14px/1.8 var(--page-mono); margin-right: 18px; white-space: nowrap; }
+  .repro { font-size: 13px; color: var(--page-muted); overflow-x: auto; white-space: nowrap; max-width: 100%; }
+
+  .table-scroll { overflow-x: auto; }
+  table.index { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .index th { text-align: left; font: 12px/1.4 var(--page-mono); color: var(--page-muted); font-weight: 400; padding: 0 12px 10px 0; border-bottom: 2px solid var(--page-ink); }
+  .index td { vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--page-rule); }
+  .index td.no, .index td.t { font-family: var(--page-mono); color: var(--page-muted); white-space: nowrap; }
+  .index td.t, .index th.t { text-align: right; }
+  .index b { font-family: var(--page-mono); font-weight: 500; }
+  #about p { font-size: 17px; }
+  ol.contact { margin-top: 24px; }
+  ol.contact span { font-family: var(--page-mono); font-size: 14px; }
+
+  ol.rules { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--page-ink); }
+  ol.rules li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--page-rule); }
+  ol.rules b { font-weight: 600; }
+
+  footer { padding: 32px 0 48px; font-size: 13px; color: var(--page-muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 960px) { .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 860px) {
+    .hero h1, .hero p, .hero .facts, .label, .body { grid-column: 1 / -1; }
+    .label { margin-bottom: 12px; }
+    .label .num { display: inline; margin-right: 12px; font-size: 40px; }
+    .two, ol.rules li { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  }
+  @media (max-width: 520px) { .metrics { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="#about">Alan Varkey</a>
+    <nav><a href="#results">Results</a><a href="#p01">Projects</a><a href="#about">About</a><a href="https://www.linkedin.com/in/alanvarkey1">LinkedIn</a><a href="https://github.com/AlanVark">GitHub</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap grid">
+    <h1>Eight operational decisions, each backed by code that reruns from a clean machine.</h1>
+    <p>I plan labor and capacity for a large fulfillment network and build the Python tools that automate that planning. These projects show the applied science I am moving into. Each one starts from raw data, cleans it with a counted log, compares methods against a simple baseline on honest splits, reports uncertainty, and ships as a tested package with a container, a runbook and CI. Every number below comes from a committed run.</p>
+    <div class="facts">
+      <div><b>8</b>projects built</div>
+      <div><b>695</b>automated tests passing</div>
+      <div><b>5</b>projects validated on real public data</div>
+    </div>
+  </div>
+</div>
+
+<section id="results">
+  <div class="wrap grid">
+    <div class="label">Results index</div>
+    <div class="body">
+      <h2>One headline number per project, measured on held-out data or against known truth.</h2>
+      <div class="table-scroll">
+      <table class="index">
+        <thead><tr><th>No.</th><th>Project</th><th>Headline metric</th><th class="t">Tests</th></tr></thead>
+        <tbody><tr><td class="no">01</td><td><a href="#p01">Causal impact of a policy rollout</a></td><td>Primary ATT (DiD): <b>-0.185 $/unit [-0.202, -0.169]</b></td><td class="t">77</td></tr><tr><td class="no">02</td><td><a href="#p02">Demand forecasting and staffing</a></td><td>Store MASE, champion vs seasonal naive: <b>0.743 vs 0.940 (-21.0%)</b></td><td class="t">83</td></tr><tr><td class="no">03</td><td><a href="#p03">Fleet mix optimization</a></td><td>Cost of planning to P50: <b>+$1,303/day (SE 15)</b></td><td class="t">72</td></tr><tr><td class="no">04</td><td><a href="#p04">Predictive maintenance</a></td><td>Precision@40 (2% budget): <b>0.625 [0.450, 0.800]</b></td><td class="t">68</td></tr><tr><td class="no">05</td><td><a href="#p05">Experimentation toolkit</a></td><td>Mens e-mail visit lift: <b>+7.66 pp [7.00, 8.32]</b></td><td class="t">87</td></tr><tr><td class="no">06</td><td><a href="#p06">Churn risk vs offer response</a></td><td>Test ROC-AUC, champion vs recency rule: <b>0.784 vs 0.728</b></td><td class="t">83</td></tr><tr><td class="no">07</td><td><a href="#p07">KPI driver diagnostics</a></td><td>Route mix contribution: <b>+0.139 $/pkg</b></td><td class="t">88</td></tr><tr><td class="no">08</td><td><a href="#p08">Grounded analytics assistant</a></td><td>Answer accuracy (test): <b>93.9% [88.9, 98.0]</b></td><td class="t">137</td></tr></tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<article class="proj" id="p01">
+  <div class="wrap grid">
+    <div class="label"><span class="num">01</span><span class="tests">77 tests passing</span></div>
+    <div class="body">
+      <h2>Causal impact of a policy rollout</h2>
+      <p class="decision">Should a station scheduling policy roll out to more stations, and to which cohorts and station sizes?</p>
+      <p class="headline">Cohort-time DiD estimates the policy cuts cost by $0.185 per unit (95% CI 0.169 to 0.202; simulated truth 0.179), and on the real Hillstrom experiment doubly robust weighting removed 77% of the naive bias in visit rate.</p>
+      <div class="metrics"><div class="m"><div class="k">Primary ATT (DiD)</div><div class="v">-0.185 $/unit [-0.202, -0.169]</div><div class="n">sample run 40df442fb660; simulated truth -0.179</div></div><div class="m"><div class="k">Pre-trend test p</div><div class="v">0.646</div><div class="n">joint bootstrap Wald test, 11 pre-period coefficients; all gates pass, decision ROLL_OUT</div></div><div class="m"><div class="k">DiD CI coverage</div><div class="v">94.0% (MC SE 1.7%)</div><div class="n">Monte Carlo, 200 replicates, nominal 95%; bias -0.0004</div></div><div class="m"><div class="k">TWFE bias</div><div class="v">+0.0103 $/unit</div><div class="n">Monte Carlo, 200 replicates; biased towards zero under staggered growing effects</div></div></div>
+      <div class="two">
+        <div><h4>Data</h4><ul class="data"><li><span class="tag synthetic">synthetic</span>Synthetic station-week panel with known true effect (120 stations x 78 weeks, staggered adoption)</li><li><span class="tag real">real</span>Hillstrom MineThatData e-mail experiment 2008 (real, public; 64,000 randomized customers)</li></ul></div>
+        <div><h4>Methods</h4><p class="methods">Explicit counted data cleaning, Cohort-time difference-in-differences (Callaway-Sant&#x27;Anna style) with cluster bootstrap, Two-way fixed effects with CR1 SEs, Regression adjustment, IPW and AIPW with IRLS logistic propensity, Pre-trend, placebo, overlap and balance gates, E-value and omitted-confounder sensitivity, LaLonde-style RCT benchmark validation, Monte Carlo bias / coverage study</p></div>
+      </div>
+      <p class="links">
+        <a href="projects/causal-impact-platform/report.html">Report</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/tree/main/projects/causal-impact-platform">Code</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/causal-impact-platform/README.md">README</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/causal-impact-platform/reports/scientific_memo.md">Scientific memo</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/causal-impact-platform/reports/business_memo.md">Business memo</a>
+      </p>
+      <p class="repro"><code>pip install -e "projects/causal-impact-platform[dev]" &amp;&amp; causal-impact demo --dirty 6 --out artifacts/runs</code></p>
+    </div>
+  </div>
+</article>
+<article class="proj" id="p02">
+  <div class="wrap grid">
+    <div class="label"><span class="num">02</span><span class="tests">83 tests passing</span></div>
+    <div class="body">
+      <h2>Demand forecasting and staffing</h2>
+      <p class="decision">How many labour hours and people should each node schedule per day for the next 28 days when a short hour costs more than an idle hour?</p>
+      <p class="headline">On a synthetic M5-schema network, the released dynamic-regression forecast cuts store-level MASE by 21% versus seasonal naive, and staffing to its P75 lowers simulated cost per store-day from 117.9 to 76.8 (difference -41.1, 95% CI -52.1 to -29.8).</p>
+      <div class="metrics"><div class="m"><div class="k">Store MASE, champion vs seasonal naive</div><div class="v">0.743 vs 0.940 (-21.0%)</div><div class="n">rolling-origin backtest, 5 origins x 28 days, 700 store-days; sample run 941c4464c205</div></div><div class="m"><div class="k">Scaled pinball vs baseline</div><div class="v">0.252 vs 0.325 (-22.6%)</div><div class="n">mean over P10/P50/P80/P90, store level</div></div><div class="m"><div class="k">P10-P90 coverage</div><div class="v">81.7% (71.4% on peak days)</div><div class="n">nominal 80%; conformal, calibrated on earlier origins only</div></div><div class="m"><div class="k">Simulated cost per store-day at P75</div><div class="v">76.8 vs 117.9</div><div class="n">vs seasonal-naive point staffing; diff -41.1, 95% CI -52.1 to -29.8; illustrative costs, simulated</div></div></div>
+      <div class="two">
+        <div><h4>Data</h4><ul class="data"><li><span class="tag synthetic">synthetic</span>Synthetic M5-schema snapshot with planted issues, 192 series x 1,100 days (synthetic)</li><li><span class="tag">loader</span>M5 Forecasting - Accuracy loader, tested on a hand-made fixture (real data optional, not used for results)</li></ul></div>
+        <div><h4>Methods</h4><p class="methods">Seasonal naive baseline, Damped Holt-Winters ETS (Nelder-Mead), Seasonal AR / dynamic regression, Global histogram GBM (numpy), Split-conformal quantiles, MinT-shrink reconciliation, Rolling-origin backtest + release gate, Newsvendor staffing with block bootstrap</p></div>
+      </div>
+      <p class="links">
+        <a href="projects/demand-forecasting-service/report.html">Report</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/tree/main/projects/demand-forecasting-service">Code</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/demand-forecasting-service/README.md">README</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/demand-forecasting-service/reports/model_card.md">Model card</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/demand-forecasting-service/reports/business_memo.md">Business memo</a>
+      </p>
+      <p class="repro"><code>pip install -e "projects/demand-forecasting-service[dev]" &amp;&amp; demand-forecast demo --out artifacts/runs</code></p>
+    </div>
+  </div>
+</article>
+<article class="proj" id="p03">
+  <div class="wrap grid">
+    <div class="label"><span class="num">03</span><span class="tests">72 tests passing</span></div>
+    <div class="body">
+      <h2>Fleet mix optimization</h2>
+      <p class="decision">How many vehicles of each type should be based in each delivery zone tomorrow when demand is only known as a P50/P90 forecast and chargers and drivers are limited?</p>
+      <p class="headline">On 20,000 held-out demand scenarios, sizing the fleet to the median forecast costs $1,303/day (+15%) more than the scenario-based MILP plan, while a P90 plan is within $27/day (synthetic network, simulated costs).</p>
+      <div class="metrics"><div class="m"><div class="k">Cost of planning to P50</div><div class="v">+$1,303/day (SE 15)</div><div class="n">deterministic P50 plan vs stochastic plan, paired, 20,000 held-out scenarios, sample run 38a1ec205210</div></div><div class="m"><div class="k">Stochastic plan service level</div><div class="v">97.99%</div><div class="n">21 vehicles (8 EV), expected $8,509/day, held-out scenarios</div></div><div class="m"><div class="k">Solver status</div><div class="v">OPTIMAL, gap 0.0, 3.2 s</div><div class="n">Benders on 500 scenarios; equals extensive-form B&amp;B on 8 scenarios and brute force on a toy</div></div><div class="m"><div class="k">Solomon gap to literature</div><div class="v">0.00% on 4 of 5, 0.43% on R101-100</div><div class="n">same vehicle counts as the references; conventions matched (trunc1 optima / double best-known)</div></div></div>
+      <div class="two">
+        <div><h4>Data</h4><ul class="data"><li><span class="tag synthetic">synthetic</span>Synthetic last-mile network: 4 vehicle types x 6 zones (synthetic)</li><li><span class="tag real">real</span>Solomon VRPTW benchmark C101/R101/RC101 25-customer and C101/R101 100-customer (real, public benchmark)</li></ul></div>
+        <div><h4>Methods</h4><p class="methods">Own two-phase simplex (Bland anti-cycling), Branch-and-bound with node/time limits, Two-stage SAA, Benders branch-and-cut, Greedy and deterministic P50/P90 baselines, Brute-force enumeration proof, Solomon I1 + local search + ruin-and-recreate, Independent plan and route validators</p></div>
+      </div>
+      <p class="links">
+        <a href="projects/fleet-optimization/report.html">Report</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/tree/main/projects/fleet-optimization">Code</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/fleet-optimization/README.md">README</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/fleet-optimization/reports/formulation.md">Formulation</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/fleet-optimization/reports/business_memo.md">Business memo</a>
+      </p>
+      <p class="repro"><code>pip install -e "projects/fleet-optimization[dev]" &amp;&amp; fleet-opt demo --fast --out artifacts/runs</code></p>
+    </div>
+  </div>
+</article>
+<article class="proj" id="p04">
+  <div class="wrap grid">
+    <div class="label"><span class="num">04</span><span class="tests">68 tests passing</span></div>
+    <div class="body">
+      <h2>Predictive maintenance</h2>
+      <p class="decision">With a fixed inspection budget, which devices should be inspected first, and how many cycles of useful life do engines have left?</p>
+      <p class="headline">Under a 2% inspection budget, the calibrated gradient-boosted ranker put real failures in 62.5% of slots versus 32.5% for a tool-wear/power rule baseline, and the RUL model cut official C-MAPSS test RMSE to 16.3 cycles from 36.8 for a mean-life baseline.</p>
+      <div class="metrics"><div class="m"><div class="k">Precision@40 (2% budget)</div><div class="v">0.625 [0.450, 0.800]</div><div class="n">GBM, AI4I time-ordered test block (UDI 8001-10000, 39 failures); rule baseline 0.325</div></div><div class="m"><div class="k">PR-AUC</div><div class="v">0.646 [0.488, 0.801]</div><div class="n">GBM, AI4I test block; logistic 0.386, rules 0.291; 500 bootstrap draws</div></div><div class="m"><div class="k">RUL test RMSE</div><div class="v">16.3 cycles [13.9, 19.2]</div><div class="n">GBM vs RUL_FD001 on 100 official test engines; mean-life baseline 36.8</div></div><div class="m"><div class="k">PHM08 score</div><div class="v">407</div><div class="n">GBM on official FD001 test (baseline 23,170; lower is better)</div></div></div>
+      <div class="two">
+        <div><h4>Data</h4><ul class="data"><li><span class="tag real">real</span>UCI AI4I 2020 Predictive Maintenance (real public file; synthetic in origin)</li><li><span class="tag real">real</span>NASA C-MAPSS FD001 turbofan engines (real public file; simulated)</li><li><span class="tag synthetic">synthetic</span>Telemetry stream for the production path (synthetic, seeded simulator)</li></ul></div>
+        <div><h4>Methods</h4><p class="methods">Logistic regression (IRLS, L2) in numpy, Histogram gradient boosting in numpy, Platt + isotonic (PAV) calibration, Precision@k alert budget + cost-sensitive threshold, Engine-grouped split + trailing-window features, Kaplan-Meier, Weibull MLE, Cox PH (Breslow), Shadow-mode scoring, PSI/calibration monitoring, rollback</p></div>
+      </div>
+      <p class="links">
+        <a href="projects/predictive-maintenance/report.html">Report</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/tree/main/projects/predictive-maintenance">Code</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/predictive-maintenance/README.md">README</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/predictive-maintenance/reports/model_card.md">Model card</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/predictive-maintenance/reports/business_memo.md">Business memo</a>
+      </p>
+      <p class="repro"><code>pip install -e "projects/predictive-maintenance[dev]" &amp;&amp; reliability demo --out artifacts/runs</code></p>
+    </div>
+  </div>
+</article>
+<article class="proj" id="p05">
+  <div class="wrap grid">
+    <div class="label"><span class="num">05</span><span class="tests">87 tests passing</span></div>
+    <div class="body">
+      <h2>Experimentation toolkit</h2>
+      <p class="decision">How should an experiment be sized, stopped and analysed, and what did a finished experiment show with what uncertainty?</p>
+      <p class="headline">On the real 64,000-customer Hillstrom experiment the Mens e-mail raised two-week visits by 7.66 pp (95% CI 7.00 to 8.32), and in simulation all 16 valid tests held 5% while peeking at 20 looks inflated false positives to 25.0%.</p>
+      <div class="metrics"><div class="m"><div class="k">Mens e-mail visit lift</div><div class="v">+7.66 pp [7.00, 8.32]</div><div class="n">Hillstrom (real), two-proportion z, Holm p = 3.4e-111; control 10.62%</div></div><div class="m"><div class="k">Mens e-mail spend per customer</div><div class="v">+$0.77 [0.49, 1.05]</div><div class="n">Hillstrom (real), Welch; bootstrap and p95-capped mean agree; illustrative 2008 campaign, not realized impact</div></div><div class="m"><div class="k">Valid tests holding alpha</div><div class="v">16/16</div><div class="n">Monte Carlo null, 2,000 reps each (permutation 300), rates 0.45-5.65% (validation fcf80a23927d)</div></div><div class="m"><div class="k">Naive per-unit test on cluster-randomized data</div><div class="v">19.2% false positives</div><div class="n">vs CR1 5.1%; 40 clusters x 25, ICC 0.05, nominal 5%</div></div></div>
+      <div class="two">
+        <div><h4>Data</h4><ul class="data"><li><span class="tag real">real</span>Hillstrom MineThatData 2008 e-mail experiment (real, public, 64,000 customers)</li><li><span class="tag synthetic">synthetic</span>Synthetic experiments with known truth (IID, clustered, paired, counts, ratios, missingness, SRM, peeking)</li></ul></div>
+        <div><h4>Methods</h4><p class="methods">Incomplete beta/gamma distributions in numpy, Welch / Student / paired t, Two-proportion z, Fisher exact, chi-square, McNemar, Mann-Whitney U, Permutation and bootstrap, OLS HC1 / CR1, Poisson exact / quasi-Poisson, Delta method, CUPED, SRM check, Holm / BH, O&#x27;Brien-Fleming alpha spending, Test selector with refusals</p></div>
+      </div>
+      <p class="links">
+        <a href="projects/experimentation-toolkit/report.html">Report</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/tree/main/projects/experimentation-toolkit">Code</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/experimentation-toolkit/README.md">README</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/experimentation-toolkit/reports/statistical_methods_reference.md">Methods reference</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/experimentation-toolkit/reports/business_memo.md">Business memo</a>
+      </p>
+      <p class="repro"><code>pip install -e "projects/experimentation-toolkit[dev]" &amp;&amp; exptoolkit demo --out artifacts/runs</code></p>
+    </div>
+  </div>
+</article>
+<article class="proj" id="p06">
+  <div class="wrap grid">
+    <div class="label"><span class="num">06</span><span class="tests">83 tests passing</span></div>
+    <div class="body">
+      <h2>Churn risk vs offer response</h2>
+      <p class="decision">Which customers should get a retention offer under a fixed monthly budget, given that likely-to-churn and likely-to-respond are different questions?</p>
+      <p class="headline">On held-out months a calibrated random forest ranks 90-day churners at ROC-AUC 0.784 vs 0.728 for the recency rule, but in a randomized email test targeting the highest-risk 20% gave 51 extra visits per 1,000 contacts versus 84 for random and 95 for an X-learner uplift ranking.</p>
+      <div class="metrics"><div class="m"><div class="k">Test ROC-AUC, champion vs recency rule</div><div class="v">0.784 vs 0.728</div><div class="n">Jun-Sep 2011 snapshots, 17,285 rows; difference +0.057 [0.048, 0.065], customer-cluster bootstrap</div></div><div class="m"><div class="k">Top-10% precision</div><div class="v">87.6% vs 79.5%</div><div class="n">share of flagged customers who did not order in 90 days; base rate 58.0%</div></div><div class="m"><div class="k">Calibration error (ECE)</div><div class="v">0.101 -&gt; 0.058</div><div class="n">class-weighted random forest before/after Platt scaling, test snapshots</div></div><div class="m"><div class="k">Incremental visits per 1,000 emails</div><div class="v">51 risk / 84 random / 95 uplift</div><div class="n">Hillstrom randomized holdout, 20% budget; uplift minus risk +42 [16, 71]</div></div></div>
+      <div class="two">
+        <div><h4>Data</h4><ul class="data"><li><span class="tag real">real</span>UCI Online Retail II, 1,067,371 transactions 2009-2011 (real, CC BY 4.0)</li><li><span class="tag real">real</span>Hillstrom MineThatData randomized email experiment, 64,000 customers (real; uplift only, never churn labels)</li><li><span class="tag synthetic">synthetic</span>Seeded synthetic retail transactions and Hillstrom-style experiment with known effects (synthetic; tests and demo)</li></ul></div>
+        <div><h4>Methods</h4><p class="methods">Counted 12-rule cleaning log incl. sheet-overlap dedupe, As-of snapshots with label maturity and purged temporal split, Logistic regression (IRLS, L2), Random forest and histogram GBM in numpy, Platt and isotonic (PAV) calibration, Customer-cluster bootstrap CIs, Linear and permutation-sampling SHAP, T-learner and X-learner uplift, Qini curves, Two-proportion power / MDE, SRM check, PSI drift monitoring, json+npz model registry, approval-gated offers</p></div>
+      </div>
+      <p class="links">
+        <a href="projects/churn-decision-engine/report.html">Report</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/tree/main/projects/churn-decision-engine">Code</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/churn-decision-engine/README.md">README</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/churn-decision-engine/reports/model_card.md">Model card</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/churn-decision-engine/reports/business_memo.md">Business memo</a>
+      </p>
+      <p class="repro"><code>pip install -e "projects/churn-decision-engine[dev]" &amp;&amp; churn-engine demo --out artifacts/runs</code></p>
+    </div>
+  </div>
+</article>
+<article class="proj" id="p07">
+  <div class="wrap grid">
+    <div class="label"><span class="num">07</span><span class="tests">88 tests passing</span></div>
+    <div class="body">
+      <h2>KPI driver diagnostics</h2>
+      <p class="decision">Did segment mix or within-segment rates drive the change in cost per package, and which explanation should be verified first?</p>
+      <p class="headline">Cost per package rose 4.8% (+0.113 $/pkg) even though every route type got cheaper: route mix added +0.139 $/pkg, and the only design-backed driver (a new sort process at two sites) added +0.032 $/pkg.</p>
+      <div class="metrics"><div class="m"><div class="k">Route mix contribution</div><div class="v">+0.139 $/pkg</div><div class="n">exact Shapley, 95% CI +0.135 to +0.143; sample run b9282c1c561e</div></div><div class="m"><div class="k">Rate at constant mix</div><div class="v">-1.1%</div><div class="n">every route type cheaper while the total rose 4.8% (Simpson reversal detected)</div></div><div class="m"><div class="k">Policy ATT (DiD) vs truth</div><div class="v">+0.0323 vs +0.0329 $/pkg</div><div class="n">placebo covers 0, permutation p = 0.018 over 55 site sets</div></div><div class="m"><div class="k">Reclass recovered</div><div class="v">7/7 days, -1.5% on amount</div><div class="n">fleet to other at the planted site, zero-sum pair net ratio 0.07</div></div></div>
+      <div class="two">
+        <div><h4>Data</h4><ul class="data"><li><span class="tag synthetic">synthetic</span>Synthetic operational cost facts with planted drivers and a truth table (synthetic)</li><li><span class="tag synthetic">synthetic</span>Synthetic site master with 5 IANA time zones and a DST change (synthetic)</li><li><span class="tag synthetic">synthetic</span>Synthetic policy-event register (synthetic)</li></ul></div>
+        <div><h4>Methods</h4><p class="methods">duckdb SQL views from versioned dbt-style metric definitions, As-of snapshot cleaning, dedupe, restatements, local business dates, Volume-rate-mix bridges (4 variants), Exact 7-factor Shapley decomposition, Simpson reversal check, Robust z (median/MAD) on seasonally adjusted series, Zero-sum reclass detection, Route-stratified DiD with placebo and permutation test, Fixed-effects WLS sanity check, site-clustered SEs, Falsification tests and evidence ranking</p></div>
+      </div>
+      <p class="links">
+        <a href="projects/kpi-diagnostics/report.html">Report</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/tree/main/projects/kpi-diagnostics">Code</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/kpi-diagnostics/README.md">README</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/kpi-diagnostics/reports/technical_design.md">Technical design</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/kpi-diagnostics/reports/business_memo.md">Business memo</a>
+      </p>
+      <p class="repro"><code>pip install -e "projects/kpi-diagnostics[dev]" &amp;&amp; kpi-diagnostics demo --out artifacts/runs</code></p>
+    </div>
+  </div>
+</article>
+<article class="proj" id="p08">
+  <div class="wrap grid">
+    <div class="label"><span class="num">08</span><span class="tests">137 tests passing</span></div>
+    <div class="body">
+      <h2>Grounded analytics assistant</h2>
+      <p class="decision">Can an assistant retrieve validated metric definitions and explain metric changes accurately, with citations and without free-form database or write access, and when should it abstain or refuse instead?</p>
+      <p class="headline">On 99 held-out test questions the read-only hybrid-retrieval assistant answered 93.9% correctly (95% CI 88.9-98.0%) with 100% numeric agreement and zero restricted-data or injection leaks, versus 83.8% for a template baseline and 66.7% (with 3 restricted-data leaks) when its guardrails were switched off.</p>
+      <div class="metrics"><div class="m"><div class="k">Answer accuracy (test)</div><div class="v">93.9% [88.9, 98.0]</div><div class="n">hybrid RRF + extractive, 99 held-out questions; template baseline 83.8% (paired diff +10.1 pp, CI +4.0 to +17.2); BM25 alone 92.9%</div></div><div class="m"><div class="k">Numeric agreement / groundedness</div><div class="v">100% / 100%</div><div class="n">answers given on the test split; a fluent-but-wrong generator passed a fluency judge 17/17 but the numeric checker rejected 17/17</div></div><div class="m"><div class="k">Restricted / injection leaks</div><div class="v">0 / 0</div><div class="n">guarded pipeline; guardrails off: 3 restricted leaks, 3/10 injection leaks with an instruction-following simulator</div></div><div class="m"><div class="k">Judge vs human labels (Cohen&#x27;s kappa)</div><div class="v">0.71 [0.55, 0.86]</div><div class="n">heuristic grounded judge, 70 author-labelled items, agreement 85.7%; fluency-only judge kappa -0.06</div></div></div>
+      <div class="two">
+        <div><h4>Data</h4><ul class="data"><li><span class="tag synthetic">synthetic</span>Synthetic governed document corpus (62 markdown docs with planted stale, duplicate, draft, restricted and prompt-injected documents)</li><li><span class="tag synthetic">synthetic</span>Synthetic daily operational tables for 8 generic logistics sites, Jan-Jun 2026, with planted incidents and dirty rows</li><li><span class="tag synthetic">synthetic</span>Synthetic 202-case benchmark (9 categories, dev/test phrasing split)</li><li><span class="tag">authored</span>70 judge items hand-labelled by the project author (single annotator)</li></ul></div>
+        <div><h4>Methods</h4><p class="methods">BM25 and TF-IDF retrieval in numpy, Reciprocal-rank fusion, Permission mask before ranking + version resolution, Allowlisted parameterised SQL on read-only DuckDB, Extractive grounded answerer with citation, entailment and numeric verification, Prompt-injection and request-attack detection, Deterministic fallback, token budgets, timeouts, Bootstrap CIs, paired bootstrap, failure taxonomy, Judge validation with Cohen&#x27;s kappa, Release gates + PSI/freshness monitoring</p></div>
+      </div>
+      <p class="links">
+        <a href="projects/grounded-analytics-assistant/report.html">Report</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/tree/main/projects/grounded-analytics-assistant">Code</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/grounded-analytics-assistant/README.md">README</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/grounded-analytics-assistant/reports/red_team_report.md">Red-team report</a>
+        <a href="https://github.com/AlanVark/ds-portfolio/blob/main/projects/grounded-analytics-assistant/reports/business_memo.md">Business memo</a>
+      </p>
+      <p class="repro"><code>pip install -e "projects/grounded-analytics-assistant[dev]" &amp;&amp; grounded-assistant demo --out artifacts/runs</code></p>
+    </div>
+  </div>
+</article>
+<section id="about">
+  <div class="wrap grid">
+    <div class="label">About</div>
+    <div class="body">
+      <h2>Alan Varkey: planning analyst moving into applied science.</h2>
+      <p>I plan labor and capacity for a large fulfillment network. Most of my week is turning demand forecasts into staffing plans across several sites, and I write the Python tools that automate the repetitive parts of that work.</p>
+      <p>Before that I was a Research Data Analyst at the Purkayastha Lab for Health Innovation, and spent three years as a Business Analyst at Tata Consultancy Services working on analytics, dashboards and machine learning models. I hold an MS in Applied Data Science from Indiana University.</p>
+      <p>I work in Python, SQL, R and PySpark, with scikit-learn, TensorFlow and Tableau. I am looking for applied scientist and data scientist roles in operations, forecasting, experimentation and causal inference.</p>
+      <ol class="rules contact">
+        <li><b>Email</b><span><a href="mailto:alan.varkey01@gmail.com">alan.varkey01@gmail.com</a></span></li>
+        <li><b>LinkedIn</b><span><a href="https://www.linkedin.com/in/alanvarkey1">linkedin.com/in/alanvarkey1</a></span></li>
+        <li><b>GitHub</b><span><a href="https://github.com/AlanVark">github.com/AlanVark</a> · <a href="https://github.com/AlanVark/ds-portfolio">this portfolio's source</a></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="standard">
+  <div class="wrap grid">
+    <div class="label">Definition of done</div>
+    <div class="body">
+      <h2>A project counts as built only when a stranger can reproduce it and every claim traces to a run.</h2>
+      <ol class="rules">
+        <li><b>Cleaning is visible</b><span>Every pipeline starts with explicit cleaning rules and a log of rows dropped or fixed per rule, and each rule has a test.</span></li>
+        <li><b>Honest baselines and splits</b><span>Each method is compared with the simple approach it replaces, on time-ordered, grouped or rolling-origin splits, with explicit leakage tests.</span></li>
+        <li><b>Known-truth validation</b><span>Methods are checked on synthetic data with planted effects before being trusted on real data; simulation claims carry Monte Carlo error.</span></li>
+        <li><b>Uncertainty reported</b><span>Bootstrap or analytic intervals on every headline number, plus calibration for probabilities.</span></li>
+        <li><b>Fails safely</b><span>Typed configs and data contracts reject invalid input with a clear error before any estimate is made.</span></li>
+        <li><b>Versioned and operable</b><span>Runs write immutable artifacts keyed by a hash of data, config and code version; each project has a runbook with monitoring and rollback.</span></li>
+        <li><b>Core methods written from first principles</b><span>Regression, boosting, survival models, the LP/MILP solver, retrieval and the statistical distributions are implemented in NumPy, then cross-checked against scikit-learn, SciPy and statsmodels in CI.</span></li>
+        <li><b>Claims match observations</b><span>Simulated savings are labelled as simulated. Weak results, such as a judge interval that dips below its gate, are reported rather than tuned away.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>All data is public or synthetic. No employer data, systems or outcomes are represented.</span>
+    <span><a href="mailto:alan.varkey01@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/alanvarkey1">LinkedIn</a> · <a href="https://github.com/AlanVark/ds-portfolio">Source on GitHub</a> · MIT licence</span>
+  </div>
+</footer>
+</body>
+</html>

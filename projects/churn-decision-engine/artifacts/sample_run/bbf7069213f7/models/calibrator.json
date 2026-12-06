@@ -1,0 +1,11 @@
+{
+  "name": "calibrator",
+  "meta": {
+    "kind": "calibrator",
+    "method": "platt",
+    "a": 0.8306412220509979,
+    "b": 1.0636059858572722
+  },
+  "arrays_file": "calibrator.npz",
+  "arrays_sha256": "9bffab9e843ef41ac0186c15c1b2774bf0bce6275dc5cc289c7db24c17479608"
+}

@@ -1,0 +1,15 @@
+rule,rows,action,detail
+input rows,64000,-,
+arm label whitespace,0,fixed,
+arm missing or not in config,0,dropped,"allowed: No E-Mail, Mens E-Mail, Womens E-Mail"
+missing or non-numeric outcome,0,dropped,complete-case; per-arm missing rates are checked by the contract
+"visit not in {0, 1}",0,dropped,
+"conversion not in {0, 1}",0,dropped,
+spend negative,0,dropped,
+conversion without visit,0,dropped,funnel inconsistency
+spend > 0 without conversion,0,dropped,funnel inconsistency
+conversion with zero spend,0,flagged,kept; plausible (free item/credit)
+history missing or negative,0,dropped,pre-treatment covariate
+identical rows,6562,kept,"no customer key in the data, so identical rows are plausibly distinct customers"
+purchase_history derived from mens/womens,64000,derived,pre-treatment purchase history (past 12 months)
+output rows,64000,-,

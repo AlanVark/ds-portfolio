@@ -1,0 +1,12 @@
+{
+  "name": "logistic_irls",
+  "meta": {
+    "kind": "logistic_irls",
+    "intercept": -0.06709620783648092,
+    "l2": 1.0,
+    "n_iter": 6,
+    "converged": true
+  },
+  "arrays_file": "logistic_irls.npz",
+  "arrays_sha256": "ca729d47eb5269af3febd4d94c59aefc84fa342191e1588066c4100b15b21573"
+}

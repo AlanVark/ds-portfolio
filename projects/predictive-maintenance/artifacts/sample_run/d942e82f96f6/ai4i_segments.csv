@@ -1,0 +1,4 @@
+type,n,failures,failure_rate,mean_p,pr_auc,precision_at_k,k,brier,recall_at_cost_threshold
+L,1184,32,0.027,0.0246,0.6366,0.75,24,0.01395,0.7812
+M,595,7,0.0118,0.0189,0.6015,0.5,12,0.00769,0.8571
+H,221,0,0.0,0.0102,,,4,0.00211,

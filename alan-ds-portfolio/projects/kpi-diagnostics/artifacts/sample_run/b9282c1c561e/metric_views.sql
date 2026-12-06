@@ -1,0 +1,7 @@
+CREATE OR REPLACE VIEW v_cost_per_package_v2_0_0_base AS SELECT site_id, business_date, route_type, period, (labor_cost + fuel_cost + fleet_cost + other_cost) AS num, (packages) AS den, (labor_cost) AS comp_labor, (fuel_cost) AS comp_fuel, (fleet_cost) AS comp_fleet, (other_cost) AS comp_other FROM fact_daily WHERE (included);
+
+CREATE OR REPLACE VIEW v_cost_per_package_v2_0_0_segment_period AS SELECT period, site_id, route_type, SUM(num) AS num, SUM(den) AS den, SUM(num) / NULLIF(SUM(den), 0) AS value, SUM(comp_labor) AS comp_labor, SUM(comp_fuel) AS comp_fuel, SUM(comp_fleet) AS comp_fleet, SUM(comp_other) AS comp_other FROM v_cost_per_package_v2_0_0_base GROUP BY period, site_id, route_type;
+
+CREATE OR REPLACE VIEW v_cost_per_package_v2_0_0_total_period AS SELECT period, SUM(num) AS num, SUM(den) AS den, SUM(num) / NULLIF(SUM(den), 0) AS value, SUM(comp_labor) AS comp_labor, SUM(comp_fuel) AS comp_fuel, SUM(comp_fleet) AS comp_fleet, SUM(comp_other) AS comp_other FROM v_cost_per_package_v2_0_0_base GROUP BY period;
+
+CREATE OR REPLACE VIEW v_cost_per_package_v2_0_0_daily_site AS SELECT site_id, business_date, period, SUM(num) AS num, SUM(den) AS den, SUM(num) / NULLIF(SUM(den), 0) AS value, SUM(comp_labor) AS comp_labor, SUM(comp_fuel) AS comp_fuel, SUM(comp_fleet) AS comp_fleet, SUM(comp_other) AS comp_other FROM v_cost_per_package_v2_0_0_base GROUP BY site_id, business_date, period;

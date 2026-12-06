@@ -1,0 +1,12 @@
+{
+  "name": "recency_baseline",
+  "meta": {
+    "kind": "recency_baseline",
+    "recency_col": 0,
+    "rule_days": 90.0,
+    "a": -0.5580226541218476,
+    "b": 2.839344345320469
+  },
+  "arrays_file": "recency_baseline.npz",
+  "arrays_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+}

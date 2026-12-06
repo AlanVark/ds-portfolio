@@ -1,0 +1,21 @@
+test,scenario,seed,expected_valid,rate,mc_se,reps,calibrated,tolerance_3se,valid_at_level
+welch_t,"normal, n=(n/2, n), SD ratio 2 (smaller arm noisier)",20261205,True,0.048,0.0047799581588126895,2000,True,0.014620191517213447,True
+student_t,same data: pooled variance (wrong model),20262205,False,0.106,0.0068834584330843464,2000,False,0.014620191517213447,False
+welch_t,lognormal (heavy right tail),20263205,True,0.0495,0.004850244839180801,2000,True,0.014620191517213447,True
+two_proportion_z,p = 0.10,20264205,True,0.0495,0.004850244839180801,2000,True,0.014620191517213447,True
+fisher_exact,"n = 40 per arm, p = 0.05 (sparse cells)",20265205,True,0.0045,0.0014966211945579282,2000,False,0.014620191517213447,True
+chi2_independence,"3 arms x binary, p = 0.2",20266205,True,0.045,0.004635461142108733,2000,True,0.014620191517213447,True
+mann_whitney_u,normal,20267205,True,0.056,0.005141206084179081,2000,True,0.014620191517213447,True
+paired_t,"pre/post, rho = 0.6",20268205,True,0.05,0.004873397172404482,2000,True,0.014620191517213447,True
+mcnemar,"paired binary, p = 0.3",20269205,True,0.0405,0.004407933189148856,2000,True,0.014620191517213447,True
+poisson_exact,"Poisson counts, varying exposure",20270205,True,0.047,0.00473238840333293,2000,True,0.014620191517213447,True
+poisson_exact (naive),"overdispersed counts (NB, k = 1), Poisson SE",20271205,False,0.273,0.009961701661864804,2000,False,0.014620191517213447,False
+quasi_poisson,"overdispersed counts (NB, k = 1), dispersion-corrected",20272205,True,0.054,0.005053909377897471,2000,True,0.014620191517213447,True
+delta_ratio,clicks/views per user (user-randomized),20273205,True,0.0495,0.004850244839180801,2000,True,0.014620191517213447,True
+naive per-event z,same data treating views as independent,20274205,False,0.08,0.00606630035524124,2000,False,0.014620191517213447,False
+ols_hc1,heteroskedastic errors with a covariate,20275205,True,0.0565,0.005162739098579358,2000,True,0.014620191517213447,True
+welch_t (naive),"cluster-randomized, 40 clusters x 25, ICC 0.05",20276205,False,0.1925,0.008816001077586141,2000,False,0.014620191517213447,False
+ols_cr1,"same data, cluster-robust SEs",20277205,True,0.051,0.004919298730510275,2000,True,0.014620191517213447,True
+cluster_means_welch,"same data, cluster means",20278205,True,0.05,0.004873397172404482,2000,True,0.014620191517213447,True
+cuped_welch,pre-period covariate rho = 0.7,20279205,True,0.055,0.005097793640389928,2000,True,0.014620191517213447,True
+permutation,"lognormal, 500 permutations",20280205,True,0.05,0.012583057392117916,300,True,0.03774917217635375,True

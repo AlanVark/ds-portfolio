@@ -1,0 +1,69 @@
+# exptoolkit default config: the Hillstrom (MineThatData 2008) e-mail experiment written as if it were
+# pre-registered. Baselines are planning assumptions for the control arm (checked against the real control
+# arm by the sample run). Strict schema: unknown keys fail validation.
+experiment:
+  name: "E-mail campaign test (Hillstrom 2008 public data)"
+  hypothesis: "Sending a Mens or a Womens merchandise e-mail increases two-week site visits versus no e-mail."
+  randomization_unit: customer
+  analysis_unit: customer
+  arms: ["No E-Mail", "Mens E-Mail", "Womens E-Mail"]
+  control_arm: "No E-Mail"
+  allocation: [0.3334, 0.3333, 0.3333]
+  estimand: ate_absolute
+  primary_metric: {name: visit, type: binary, baseline_rate: 0.106, direction: increase}
+  secondary_metrics:
+    - {name: conversion, type: binary, baseline_rate: 0.0057, direction: increase}
+    - {name: spend, type: continuous, baseline_mean: 0.65, baseline_sd: 11.5, heavy_tailed: true,
+       direction: increase}
+  guardrails:
+    - {name: unsubscribe, type: binary, baseline_rate: 0.005, direction: decrease, guardrail_tolerance: 0.002}
+  planned_analysis: auto
+  paired_design: false
+  pre_period_covariate: history
+  stopping_rule: {type: fixed_horizon, looks: 1}
+  eligibility: "Customers who purchased within the last 12 months; one record per customer; no other campaign."
+  alpha: 0.05
+  power: 0.8
+  mde: 0.01
+  multiple_testing: holm
+  daily_eligible_units: 4000
+  min_runtime_days: 14
+  max_runtime_days: 28
+
+analysis:
+  arm_column: segment
+  control_arm: "No E-Mail"
+  treatment_arms: ["Mens E-Mail", "Womens E-Mail"]
+  expected_shares: [0.3334, 0.3333, 0.3333]
+  metrics:
+    - {name: visit, type: binary}
+    - {name: conversion, type: binary}
+    - {name: spend, type: continuous, heavy_tailed: true}
+  pre_covariate: history
+  pre_covariate_is_pre_treatment: true
+  segment_column: purchase_history
+  segment_metrics: [visit, conversion]
+  multiple_testing: holm
+  alpha: 0.05
+  srm_p_threshold: 0.001
+  n_boot: 2000
+  trim: 0.1
+  cap_quantile: 0.95   # spend is top-coded at $499 in the data, which is also its p99 among buyers
+  seed: 2026
+  min_rows: 100
+
+validation:
+  seed: 20261205
+  reps: 2000
+  n_per_arm: 200
+  power_reps: 1000
+  effect_size_d: 0.25
+  cluster_count: 40
+  cluster_size: 25
+  icc: 0.05
+  cuped_rho: 0.7
+  peeking_reps: 10000
+  peeking_looks: [1, 2, 5, 10, 20]
+  n_per_look: 50
+  permutation_reps: 300
+  alpha: 0.05

@@ -1,0 +1,42 @@
+name: pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every site report is the committed sample run it claims to be
+        run: |
+          set -e
+          for d in projects/*/; do
+            slug=$(basename "$d")
+            run=$(cat "$d/artifacts/sample_run/LATEST")
+            cmp "$d/artifacts/sample_run/$run/report.html" "site/projects/$slug/report.html"
+            echo "ok $slug -> $run"
+          done
+      - name: Point links at this repository
+        run: sed -i "s#__REPO_URL__#https://github.com/${{ github.repository }}#g" site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,31 @@
+table,rule,rows,action,detail
+ai4i,missing_values,0,dropped,"row lacks a sensor reading, type, id or label"
+ai4i,duplicate_rows,0,dropped,exact duplicate rows
+ai4i,duplicate_udi,0,dropped (kept first),same UDI with conflicting values
+ai4i,out_of_order_udi,0,re-sorted,UDI is the time order of processes
+ai4i,unit_inferred_celsius:air_temp_k,0,converted C->K,values < 100 interpreted as deg C
+ai4i,unit_inferred_celsius:process_temp_k,0,converted C->K,values < 100 interpreted as deg C
+ai4i,range:air_temp_k,0,dropped,"outside [285.0, 315.0]"
+ai4i,range:process_temp_k,0,dropped,"outside [295.0, 325.0]"
+ai4i,range:rpm,0,dropped,"outside [1000.0, 3000.0]"
+ai4i,range:torque_nm,0,dropped,"outside [0.0, 100.0]"
+ai4i,range:tool_wear_min,0,dropped,"outside [0.0, 300.0]"
+ai4i,unit_conversion_K_to_C,10000,derived,air/process temperature in deg C = K - 273.15 (differences unchanged)
+ai4i,label_failure_without_mode,9,kept (label wins),Machine failure = 1 but no TWF/HDF/PWF/OSF/RNF flag
+ai4i,label_mode_without_failure,18,kept (label wins),a mode flag (documented RNF quirk) is set but Machine failure = 0
+ai4i,label_rnf_random_failures,19,"kept, flagged",RNF = documented 0.1% random failures; not predictable from sensors
+ai4i,label_columns_excluded_from_features,5,excluded,TWF/HDF/PWF/OSF/RNF are components of the label (leakage)
+ai4i,rows_kept,10000,kept,of 10000
+cmapss_train,duplicate_unit_cycle,0,dropped (kept first),
+cmapss_train,out_of_order_cycles,0,re-sorted within unit,
+cmapss_train,cycle_gaps,0,"kept, logged",features use rows that exist; no rows invented
+cmapss_test,duplicate_unit_cycle,0,dropped (kept first),
+cmapss_test,out_of_order_cycles,0,re-sorted within unit,
+cmapss_test,cycle_gaps,0,"kept, logged",features use rows that exist; no rows invented
+cmapss,near_zero_variance_sensors,7,dropped columns,"s1, s5, s6, s10, s16, s18, s19"
+cmapss,operating_settings,3,dropped columns,FD001 has a single operating condition; settings are noise
+cmapss_train,diagnostic_mad_rule_would_flag,323,NOT applied,median +- 8.0*MAD would remove end-of-life degradation readings
+cmapss_train,range_check_sensors,0,"set missing, then forward-filled",outside the train plausibility envelope
+cmapss_train,missing_readings,0,forward-filled within engine (past only),0 leading gaps filled with the train median (never back-filled)
+cmapss_test,range_check_sensors,0,"set missing, then forward-filled",outside the train plausibility envelope
+cmapss_test,missing_readings,0,forward-filled within engine (past only),0 leading gaps filled with the train median (never back-filled)

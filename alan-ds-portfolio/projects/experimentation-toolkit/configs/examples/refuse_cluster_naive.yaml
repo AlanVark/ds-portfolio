@@ -1,0 +1,18 @@
+# REFUSED by design: stores are randomized but the plan runs a per-order Welch t-test (orders treated as
+# independent). `exptoolkit --config configs/examples/refuse_cluster_naive.yaml select` exits with code 3.
+experiment:
+  name: "Store rollout analysed per order (invalid)"
+  hypothesis: "The new pick path lowers minutes per order."
+  randomization_unit: store
+  analysis_unit: order
+  arms: [control, new_path]
+  control_arm: control
+  allocation: [0.5, 0.5]
+  primary_metric: {name: minutes_per_order, type: continuous, baseline_mean: 12.0, baseline_sd: 4.0}
+  planned_analysis: welch_t
+  eligibility: "All stores."
+  mde: 0.4
+  daily_eligible_units: 6000
+  expected_cluster_size: 150
+  icc: 0.02
+  expected_n_clusters: 80

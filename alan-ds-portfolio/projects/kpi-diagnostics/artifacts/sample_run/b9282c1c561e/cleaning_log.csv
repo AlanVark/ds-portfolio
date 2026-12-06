@@ -1,0 +1,7 @@
+rule,rows_in,rows_affected,action
+loaded after snapshot (as-of),10968,0,excluded; picked up by a later snapshot
+exact duplicate rows,10968,162,dropped
+superseded versions (restatements),10806,102,latest version as of snapshot kept
+UTC date differs from local business date,10704,5353,re-dated to site-local business date
+zero-package segment-days,5352,3,"kept in cost totals; daily rate set to null, not 0 or inf"
+site coverage < 95% in a period,5352,424,site excluded from both periods: ['S12']

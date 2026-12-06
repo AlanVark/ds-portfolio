@@ -1,0 +1,33 @@
+{
+  "slug": "predictive-maintenance",
+  "number": "04",
+  "title": "Predictive maintenance: budgeted inspection queue and remaining useful life",
+  "decision": "With a fixed inspection budget, which devices should be inspected first, and how many cycles of useful life do engines have left?",
+  "headline": "Under a 2% inspection budget, the calibrated gradient-boosted ranker put real failures in 62.5% of slots versus 32.5% for a tool-wear/power rule baseline, and the RUL model cut official C-MAPSS test RMSE to 16.3 cycles from 36.8 for a mean-life baseline.",
+  "data": [
+    "UCI AI4I 2020 Predictive Maintenance (real public file; synthetic in origin)",
+    "NASA C-MAPSS FD001 turbofan engines (real public file; simulated)",
+    "Telemetry stream for the production path (synthetic, seeded simulator)"
+  ],
+  "methods": [
+    "Logistic regression (IRLS, L2) in numpy",
+    "Histogram gradient boosting in numpy",
+    "Platt + isotonic (PAV) calibration",
+    "Precision@k alert budget + cost-sensitive threshold",
+    "Engine-grouped split + trailing-window features",
+    "Kaplan-Meier, Weibull MLE, Cox PH (Breslow)",
+    "Shadow-mode scoring, PSI/calibration monitoring, rollback"
+  ],
+  "metrics": [
+    {"label": "Precision@40 (2% budget)", "value": "0.625 [0.450, 0.800]", "note": "GBM, AI4I time-ordered test block (UDI 8001-10000, 39 failures); rule baseline 0.325"},
+    {"label": "PR-AUC", "value": "0.646 [0.488, 0.801]", "note": "GBM, AI4I test block; logistic 0.386, rules 0.291; 500 bootstrap draws"},
+    {"label": "RUL test RMSE", "value": "16.3 cycles [13.9, 19.2]", "note": "GBM vs RUL_FD001 on 100 official test engines; mean-life baseline 36.8"},
+    {"label": "PHM08 score", "value": "407", "note": "GBM on official FD001 test (baseline 23,170; lower is better)"},
+    {"label": "Failures warned >= 10 cycles ahead", "value": "20 / 20", "note": "held-out validation engines, alert at predicted RUL <= 30; 0 early false alarms"},
+    {"label": "Canary rollback", "value": "ECE 0.664 -> rolled back", "note": "simulated feature-order bug caught by monitoring in shadow mode"}
+  ],
+  "tests": {"passed": 68, "failed": 0, "skipped": 8},
+  "report": "artifacts/sample_run/d942e82f96f6/report.html",
+  "cli_demo": "python scripts/download_data.py && reliability run --data data/raw --out artifacts/sample_run",
+  "status": "built"
+}

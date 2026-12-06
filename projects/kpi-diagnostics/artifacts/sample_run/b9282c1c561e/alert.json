@@ -1,0 +1,92 @@
+{
+  "alert_id": "b9282c1c561e-cost_per_package",
+  "severity": "high",
+  "metric": "cost_per_package",
+  "metric_version": "2.0.0",
+  "snapshot_id": "c87216969e63",
+  "period": {
+    "base": [
+      "2026-09-13",
+      "2026-10-10"
+    ],
+    "comparison": [
+      "2026-10-11",
+      "2026-11-07"
+    ]
+  },
+  "value_base": 2.3536720578815857,
+  "value_comparison": 2.4671718260207025,
+  "change": 0.11349976813911677,
+  "change_pct": 0.04822242238847485,
+  "change_ci": [
+    0.10436103660516963,
+    0.12401096922978357
+  ],
+  "top_contributors": [
+    {
+      "factor": "route_mix",
+      "usd_per_package": 0.139444558580413
+    },
+    {
+      "factor": "rate_labor",
+      "usd_per_package": -0.0437772364865157
+    },
+    {
+      "factor": "rate_fuel",
+      "usd_per_package": 0.01950738321984231
+    }
+  ],
+  "top_segments": [
+    {
+      "site_id": "S03",
+      "route_type": "same_day",
+      "total_contribution": 0.007819338686471666
+    },
+    {
+      "site_id": "S08",
+      "route_type": "same_day",
+      "total_contribution": 0.007507970183799478
+    },
+    {
+      "site_id": "S03",
+      "route_type": "rural",
+      "total_contribution": 0.007401963040416319
+    },
+    {
+      "site_id": "S08",
+      "route_type": "rural",
+      "total_contribution": 0.006884052083047259
+    },
+    {
+      "site_id": "S08",
+      "route_type": "urban",
+      "total_contribution": 0.006285697066610488
+    }
+  ],
+  "leading_explanation": "Mix shifted toward costlier route types / sites",
+  "recent_site_day_anomalies": [
+    {
+      "site_id": "S04",
+      "business_date": "2026-11-02",
+      "z": 19.01
+    },
+    {
+      "site_id": "S11",
+      "business_date": "2026-11-04",
+      "z": 11.25
+    }
+  ],
+  "data_quality": {
+    "excluded_sites": [
+      "S12"
+    ],
+    "absent_sites": [],
+    "late_rows_excluded": 0,
+    "duplicates_dropped": 162,
+    "zero_denominator_segment_days": 3
+  },
+  "causal_claims": [
+    "H4_EV1"
+  ],
+  "note": "Contributions are accounting splits unless labelled causal. Verify before acting."
+}

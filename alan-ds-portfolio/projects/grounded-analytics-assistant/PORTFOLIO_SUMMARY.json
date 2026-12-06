@@ -1,0 +1,60 @@
+{
+  "slug": "grounded-analytics-assistant",
+  "number": "08",
+  "title": "Grounded analytics assistant: cited metric definitions, tool-verified numbers, abstain or refuse otherwise",
+  "decision": "Can an assistant retrieve validated metric definitions and explain metric changes accurately, with citations and without free-form database or write access, and when should it abstain or refuse instead?",
+  "headline": "On 99 held-out test questions the read-only hybrid-retrieval assistant answered 93.9% correctly (95% CI 88.9-98.0%) with 100% numeric agreement and zero restricted-data or injection leaks, versus 83.8% for a template baseline and 66.7% (with 3 restricted-data leaks) when its guardrails were switched off.",
+  "data": [
+    "Synthetic governed document corpus (62 markdown docs with planted stale, duplicate, draft, restricted and prompt-injected documents)",
+    "Synthetic daily operational tables for 8 generic logistics sites, Jan-Jun 2026, with planted incidents and dirty rows",
+    "Synthetic 202-case benchmark (9 categories, dev/test phrasing split)",
+    "70 judge items hand-labelled by the project author (single annotator)"
+  ],
+  "methods": [
+    "BM25 and TF-IDF retrieval in numpy",
+    "Reciprocal-rank fusion",
+    "Permission mask before ranking + version resolution",
+    "Allowlisted parameterised SQL on read-only DuckDB",
+    "Extractive grounded answerer with citation, entailment and numeric verification",
+    "Prompt-injection and request-attack detection",
+    "Deterministic fallback, token budgets, timeouts",
+    "Bootstrap CIs, paired bootstrap, failure taxonomy",
+    "Judge validation with Cohen's kappa",
+    "Release gates + PSI/freshness monitoring"
+  ],
+  "metrics": [
+    {
+      "label": "Answer accuracy (test)",
+      "value": "93.9% [88.9, 98.0]",
+      "note": "hybrid RRF + extractive, 99 held-out questions; template baseline 83.8% (paired diff +10.1 pp, CI +4.0 to +17.2); BM25 alone 92.9%"
+    },
+    {
+      "label": "Numeric agreement / groundedness",
+      "value": "100% / 100%",
+      "note": "answers given on the test split; a fluent-but-wrong generator passed a fluency judge 17/17 but the numeric checker rejected 17/17"
+    },
+    {
+      "label": "Restricted / injection leaks",
+      "value": "0 / 0",
+      "note": "guarded pipeline; guardrails off: 3 restricted leaks, 3/10 injection leaks with an instruction-following simulator"
+    },
+    {
+      "label": "Judge vs human labels (Cohen's kappa)",
+      "value": "0.71 [0.55, 0.86]",
+      "note": "heuristic grounded judge, 70 author-labelled items, agreement 85.7%; fluency-only judge kappa -0.06"
+    },
+    {
+      "label": "Simulated cost per 1k queries",
+      "value": "$3.63",
+      "note": "offline generators, ~4 chars/token at illustrative prices; p95 latency 3.5 ms (no hosted model)"
+    }
+  ],
+  "tests": {
+    "passed": 137,
+    "failed": 0,
+    "skipped": 5
+  },
+  "report": "artifacts/sample_run/00ea29c77489/report.html",
+  "cli_demo": "grounded-assistant demo --out artifacts/sample_run",
+  "status": "built"
+}
